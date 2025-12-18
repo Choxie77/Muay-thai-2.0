@@ -801,17 +801,7 @@ const BookingPage = () => {
                         duration={bookingData.duration}
                         startDate={bookingData.date}
                         endDate={bookingData.endDate}
-                        endDate={bookingData.endDate}
-                        totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))} // Hack to reuse existing formatted string or just pass raw and let summary handle it? Summary handles formatting.
-                        // Actually, convertPrice returns string with commas. BookingSummary expects number. 
-                        // Let's pass the raw converted value or modify BookingSummary to take string? 
-                        // BookingSummary takes number and formats it. 
-                        // Better: Pass raw converted number.
-                        // create a convertPriceRaw function or just do math inline
-                        // Let's just pass the raw calc and currency to summary.
-                        // But wait, the prop on BookingSummary is totalPrice: number.
-                        // And it does .toLocaleString().
-                        // So I should pass the CONVERTED value as a number.
+                        totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))}
                         currency={currency}
                     />
                 </div>
