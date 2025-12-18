@@ -1,5 +1,5 @@
 import React from 'react';
-import { partnersLogoBase64 } from './PartnersLogoData';
+
 
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -20,7 +20,7 @@ export const TrustedPartnersMarquee = () => {
                 {[...Array(4)].map((_, i) => (
                     <img
                         key={i}
-                        src={partnersLogoBase64}
+                        src="/images/partners.png"
                         alt="Trusted Partners: Lumpinee, Rajadamnern, ONE, Fairtex, Twins, Singha"
                         className="h-12 w-auto object-contain mx-0 px-0 opacity-50 hover:opacity-100 transition-opacity duration-300"
                     />

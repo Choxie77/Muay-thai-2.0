@@ -8,7 +8,7 @@ export const Footer = () => {
     return (
         <footer className="bg-[#050505] z-10 py-12 border-t border-muay-bone/10 text-center relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <h1 className="font-display font-bold text-[15vw] leading-none text-muay-charcoal select-none pointer-events-none opacity-50">
+                <h1 className="font-display font-bold text-[15vw] leading-none text-muay-bone select-none pointer-events-none opacity-10">
                     SASIPRAPA
                 </h1>
                 <div className="flex flex-col md:flex-row justify-between items-center mt-8 text-muay-dim text-sm font-sans uppercase tracking-widest">

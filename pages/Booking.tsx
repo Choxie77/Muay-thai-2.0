@@ -1,13 +1,56 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BookingSummary from '../components/BookingSummary';
-import { Calendar, User, CheckCircle, ArrowRight, ArrowLeft, Dumbbell, Home, Trophy, Sparkles, Crown, Zap, Swords } from 'lucide-react';
+import { Calendar, User, CheckCircle, ArrowRight, ArrowLeft, Dumbbell, Home, Trophy, Sparkles, Crown, Zap, Swords, DollarSign } from 'lucide-react';
 
 import { useLanguage } from '../contexts/LanguageContext';
 
 const BookingPage = () => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [step, setStep] = useState(1);
+
+    // --- Currency Logic ---
+    const exchangeRates: { [key: string]: number } = {
+        'THB': 1,
+        'USD': 0.028,
+        'EUR': 0.026,
+        'GBP': 0.022,
+        'AUD': 0.042,
+        'SGD': 0.038,
+        'CNY': 0.2,
+        'RUB': 2.5,
+        'JPY': 4.2,
+    };
+
+    const currencyMap: { [key: string]: string } = {
+        'EN': 'THB', // Default to THB even for English as per user request (or maybe USD? user said "if ... just in english then it shows the deafult which is thb")
+        'TH': 'THB',
+        'CN': 'CNY',
+        'RU': 'RUB',
+        'JP': 'JPY',
+    };
+
+    const [currency, setCurrency] = useState('THB');
+
+    // Sync currency with language
+    useEffect(() => {
+        if (language && currencyMap[language]) {
+            setCurrency(currencyMap[language]);
+        } else {
+            setCurrency('THB');
+        }
+    }, [language]);
+
+    const convertPrice = (priceInTHB: number) => {
+        const rate = exchangeRates[currency] || 1;
+        // Round to nice numbers
+        const converted = priceInTHB * rate;
+
+        if (currency === 'THB') return Math.round(converted).toLocaleString();
+
+        // For other currencies, maybe round to integers or 2 decimals
+        return converted.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    };
 
     // Date Logic
     const today = new Date();
@@ -107,16 +150,16 @@ const BookingPage = () => {
     };
 
     const dailyOptions = [
-        { id: 'beginner', title: t('booking.daily.beginner_title'), price: '500 THB', description: t('booking.daily.beginner_desc'), priceVal: 500, icon: <Dumbbell size={32} /> },
-        { id: 'advanced', title: t('booking.daily.advanced_title'), price: '700 THB', description: t('booking.daily.advanced_desc'), priceVal: 700, icon: <Zap size={32} /> },
-        { id: 'private', title: t('booking.daily.private_title'), price: '1,500 THB', description: t('booking.daily.private_desc'), priceVal: 1500, icon: <User size={32} /> },
+        { id: 'beginner', title: t('booking.daily.beginner_title'), price: `${convertPrice(500)} ${currency}`, description: t('booking.daily.beginner_desc'), priceVal: 500, icon: <Dumbbell size={32} /> },
+        { id: 'advanced', title: t('booking.daily.advanced_title'), price: `${convertPrice(700)} ${currency}`, description: t('booking.daily.advanced_desc'), priceVal: 700, icon: <Zap size={32} /> },
+        { id: 'private', title: t('booking.daily.private_title'), price: `${convertPrice(1500)} ${currency}`, description: t('booking.daily.private_desc'), priceVal: 1500, icon: <User size={32} /> },
     ];
 
     const campPackages = [
         {
             id: 'fighter',
             title: t('booking.camp.fighter_title'),
-            price: '15,000 THB',
+            price: `${convertPrice(15000)} ${currency}`,
             description: t('booking.camp.fighter_desc'),
             monthlyPrice: 15000,
             icon: <Swords size={32} />
@@ -125,7 +168,7 @@ const BookingPage = () => {
             id: 'camp',
             title: t('booking.camp.camp_title'),
             titleShort: 'The Camp',
-            price: '35,000 THB',
+            price: `${convertPrice(35000)} ${currency}`,
             description: t('booking.camp.camp_desc'),
             popular: true,
             monthlyPrice: 35000,
@@ -135,7 +178,7 @@ const BookingPage = () => {
             id: 'legacy',
             title: t('booking.camp.legacy_title'),
             titleShort: 'The Legacy',
-            price: '65,000 THB',
+            price: `${convertPrice(65000)} ${currency}`,
             description: t('booking.camp.legacy_desc'),
             monthlyPrice: 65000,
             icon: <Crown size={32} />
@@ -153,9 +196,9 @@ const BookingPage = () => {
     ];
 
     const addOnOptions = [
-        { id: 'airport', label: t('booking.addon_airport'), price: 1500 },
-        { id: 'gear', label: t('booking.addon_gear'), price: 2000 },
-        { id: 'visa', label: t('booking.addon_visa'), price: 0 },
+        { id: 'airport', label: t('booking.addon_airport'), price: 1500, priceDisplay: `${convertPrice(1500)} ${currency}` },
+        { id: 'gear', label: t('booking.addon_gear'), price: 2000, priceDisplay: `${convertPrice(2000)} ${currency}` },
+        { id: 'visa', label: t('booking.addon_visa'), price: 0, priceDisplay: 'Free' },
     ];
 
     const timeSlots = ['08:00', '10:00', '14:00', '16:00', '18:00'];
@@ -323,6 +366,22 @@ const BookingPage = () => {
                 <div className="absolute inset-0 bg-muay-red/10 mix-blend-overlay z-10" />
                 <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-muay-red/20 rounded-full blur-[120px] mix-blend-screen opacity-50" />
             </div>
+
+            {/* Currency Switcher - Floating Top Right */}
+            <div className="absolute top-24 right-6 z-30">
+                <div className="flex gap-2 bg-muay-black/80 backdrop-blur border border-muay-bone/10 p-1 rounded-lg">
+                    {Object.keys(exchangeRates).map((curr) => (
+                        <button
+                            key={curr}
+                            onClick={() => setCurrency(curr)}
+                            className={`px-3 py-1 text-xs font-bold rounded transition-colors ${currency === curr ? 'bg-muay-red text-white' : 'text-muay-dim hover:text-white'}`}
+                        >
+                            {curr}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
             <div className="container mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
                 <div className="lg:col-span-2 space-y-8">
 
@@ -547,7 +606,7 @@ const BookingPage = () => {
                                                         </div>
                                                         <div>
                                                             <p className="font-bold text-muay-bone text-sm">{option.label}</p>
-                                                            <p className="text-xs text-muay-red">{option.price === 0 ? 'Free' : `+${option.price} THB`}</p>
+                                                            <p className="text-xs text-muay-red">{option.price === 0 ? 'Free' : `+${option.priceDisplay || option.price}`}</p>
                                                         </div>
                                                     </div>
                                                 ))}
@@ -725,7 +784,7 @@ const BookingPage = () => {
                                                 : 'bg-muay-gradient text-white hover:brightness-110 animate-pulse shadow-[0_0_20px_rgba(220,38,38,0.5)]'
                                             }`}
                                     >
-                                        {isSubmitting ? t('booking.btn_processing') : `${t('booking.btn_confirm')} (${bookingData.totalPrice > 0 ? bookingData.totalPrice.toLocaleString() + ' THB' : 'Booking'})`}
+                                        {isSubmitting ? t('booking.btn_processing') : `${t('booking.btn_confirm')} (${bookingData.totalPrice > 0 ? convertPrice(bookingData.totalPrice) + ' ' + currency : 'Booking'})`}
                                     </button>
                                 )}
                             </div>
@@ -742,7 +801,18 @@ const BookingPage = () => {
                         duration={bookingData.duration}
                         startDate={bookingData.date}
                         endDate={bookingData.endDate}
-                        totalPrice={bookingData.totalPrice}
+                        endDate={bookingData.endDate}
+                        totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))} // Hack to reuse existing formatted string or just pass raw and let summary handle it? Summary handles formatting.
+                        // Actually, convertPrice returns string with commas. BookingSummary expects number. 
+                        // Let's pass the raw converted value or modify BookingSummary to take string? 
+                        // BookingSummary takes number and formats it. 
+                        // Better: Pass raw converted number.
+                        // create a convertPriceRaw function or just do math inline
+                        // Let's just pass the raw calc and currency to summary.
+                        // But wait, the prop on BookingSummary is totalPrice: number.
+                        // And it does .toLocaleString().
+                        // So I should pass the CONVERTED value as a number.
+                        currency={currency}
                     />
                 </div>
             </div >
