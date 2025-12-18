@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronUp, ChevronDown, CheckCircle, Calendar, Clock, CreditCard } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface BookingSummaryProps {
     packageName: string;
@@ -15,8 +16,10 @@ const BookingSummary = ({
     duration = '-',
     startDate = '-',
     endDate = '',
-    totalPrice = 0
+    totalPrice = 0,
+    // today = new Date(), // Unused but part of signature if needed
 }: BookingSummaryProps) => {
+    const { t } = useLanguage();
     const [isExpanded, setIsExpanded] = useState(false);
 
     const toggleExpand = () => setIsExpanded(!isExpanded);
@@ -30,18 +33,18 @@ const BookingSummary = ({
             <div className="hidden lg:block w-full">
                 <div className="bg-muay-charcoal/80 backdrop-blur-xl border border-muay-bone/10 p-8 sticky top-32">
                     <h3 className="font-display font-bold text-2xl text-muay-bone uppercase mb-6 border-b border-muay-bone/10 pb-4">
-                        Booking Summary
+                        {t('booking.title_main')}
                     </h3>
 
                     <div className="space-y-6">
                         <div>
-                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">Selected Package</p>
+                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">{t('booking.selected_package')}</p>
                             <p className="text-muay-red font-display font-bold text-xl uppercase">{packageName}</p>
                         </div>
 
                         <div className="flex gap-4">
                             <div className="flex-1">
-                                <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">Duration</p>
+                                <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">{t('booking.duration')}</p>
                                 <div className="flex items-center gap-2 text-muay-bone">
                                     <Clock size={16} className="text-muay-red" />
                                     <span className="font-sans font-bold">{duration}</span>
@@ -50,7 +53,7 @@ const BookingSummary = ({
                         </div>
 
                         <div>
-                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">Dates</p>
+                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">{t('booking.dates')}</p>
                             <div className="flex items-center gap-2 text-muay-bone">
                                 <Calendar size={16} className="text-muay-red" />
                                 <span className="font-sans font-bold text-sm">{dateDisplay}</span>
@@ -58,7 +61,7 @@ const BookingSummary = ({
                         </div>
 
                         <div className="pt-6 border-t border-muay-bone/10">
-                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">Total Estimated Price</p>
+                            <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">{t('booking.total_price')}</p>
                             <p className="text-muay-bone font-display font-bold text-3xl">{totalPrice.toLocaleString()} THB</p>
                         </div>
                     </div>
@@ -97,13 +100,13 @@ const BookingSummary = ({
                         className="px-6 py-4 flex items-center justify-between cursor-pointer bg-muay-charcoal"
                     >
                         <div className="flex flex-col">
-                            <span className="text-xs text-muay-red font-sans uppercase tracking-widest">Total Estimated Price</span>
+                            <span className="text-xs text-muay-red font-sans uppercase tracking-widest">{t('booking.total_price')}</span>
                             <span className="text-xl font-display font-bold text-muay-bone">{totalPrice.toLocaleString()} THB</span>
                         </div>
 
                         <div className="flex items-center gap-3">
                             <span className="text-sm font-sans text-muay-dim uppercase hidden sm:inline-block">
-                                {isExpanded ? 'Hide Details' : 'View Details'}
+                                {isExpanded ? t('booking.hide_details') : t('booking.view_details')}
                             </span>
                             <div className="w-8 h-8 rounded-full bg-muay-black/50 flex items-center justify-center border border-muay-bone/10">
                                 {isExpanded ? <ChevronDown size={16} className="text-muay-bone" /> : <ChevronUp size={16} className="text-muay-bone" />}
@@ -122,15 +125,15 @@ const BookingSummary = ({
                             >
                                 <div className="px-6 pb-8 pt-2 space-y-4 border-t border-muay-bone/5">
                                     <div className="flex justify-between items-center py-2 border-b border-muay-bone/5">
-                                        <span className="text-muay-dim font-sans text-sm uppercase">Package</span>
+                                        <span className="text-muay-dim font-sans text-sm uppercase">{t('booking.selected_package')}</span>
                                         <span className="text-muay-red font-display font-bold uppercase">{packageName}</span>
                                     </div>
                                     <div className="flex justify-between items-center py-2 border-b border-muay-bone/5">
-                                        <span className="text-muay-dim font-sans text-sm uppercase">Duration</span>
+                                        <span className="text-muay-dim font-sans text-sm uppercase">{t('booking.duration')}</span>
                                         <span className="text-muay-bone font-sans font-bold">{duration}</span>
                                     </div>
                                     <div className="flex justify-between items-center py-2">
-                                        <span className="text-muay-dim font-sans text-sm uppercase">Dates</span>
+                                        <span className="text-muay-dim font-sans text-sm uppercase">{t('booking.dates')}</span>
                                         <span className="text-muay-bone font-sans font-bold text-sm">{dateDisplay}</span>
                                     </div>
                                 </div>

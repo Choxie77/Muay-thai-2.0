@@ -16,7 +16,16 @@ export const Preloader = () => {
             handleLoad();
         } else {
             window.addEventListener('load', handleLoad);
-            return () => window.removeEventListener('load', handleLoad);
+
+            // Safety: Force disable loader after 3s max in case load event hangs
+            const safetyTimer = setTimeout(() => {
+                setIsLoading(false);
+            }, 3000);
+
+            return () => {
+                window.removeEventListener('load', handleLoad);
+                clearTimeout(safetyTimer);
+            };
         }
     }, []);
 

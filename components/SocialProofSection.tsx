@@ -2,6 +2,7 @@ import React from 'react';
 import Marquee from 'react-fast-marquee';
 import { Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const socialImages = [
     '/images/social-selfie.png',
@@ -15,8 +16,14 @@ const socialImages = [
 ];
 
 export const SocialProofSection = () => {
+    const { t } = useLanguage();
     return (
-        <section className="py-24 bg-muay-black relative border-t border-muay-bone/10 overflow-hidden">
+        <section
+            className="py-24 bg-muay-black relative border-t border-muay-bone/10 overflow-hidden"
+            style={{
+                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             <div className="max-w-7xl mx-auto px-6 mb-16">
                 <div className="flex items-center gap-4 mb-4">
                     <motion.div
@@ -31,7 +38,7 @@ export const SocialProofSection = () => {
                         transition={{ delay: 0.2 }}
                         className="font-sans font-bold text-muay-red uppercase tracking-widest text-sm"
                     >
-                        Community Highlights
+                        {t('social_proof.subtitle')}
                     </motion.span>
                 </div>
                 <motion.h2
@@ -40,14 +47,20 @@ export const SocialProofSection = () => {
                     transition={{ delay: 0.3 }}
                     className="font-display font-bold text-5xl md:text-7xl text-muay-bone uppercase"
                 >
-                    Live From <span className="text-transparent bg-clip-text bg-gradient-to-r from-muay-red to-red-600">The Camp</span>
+                    {t('social_proof.title_1')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-muay-red to-red-600">{t('social_proof.title_2')}</span>
                 </motion.h2>
             </div>
 
             <div className="relative w-full">
                 <Marquee gradient={false} speed={30} pauseOnHover={true}>
                     {socialImages.map((img, idx) => (
-                        <div key={idx} className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] mx-1 overflow-hidden group cursor-pointer border border-muay-bone/10">
+                        <a
+                            key={idx}
+                            href="https://www.instagram.com/sasiprapa_gym/?hl=en"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] mx-1 overflow-hidden group cursor-pointer border border-muay-bone/10 block"
+                        >
                             <img
                                 src={img}
                                 alt={`Social update ${idx + 1}`}
@@ -66,7 +79,7 @@ export const SocialProofSection = () => {
 
                             {/* Corner Accents */}
                             <div className="absolute top-4 right-4 w-2 h-2 bg-muay-red rounded-full opacity-0 group-hover:opacity-100 transition-opacity delay-100" />
-                        </div>
+                        </a>
                     ))}
                 </Marquee>
 

@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const StickyActionBar = () => {
+    const { t } = useLanguage();
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -33,7 +35,7 @@ export const StickyActionBar = () => {
                         className="flex-1 flex items-center justify-center gap-2 bg-muay-charcoal/90 text-muay-bone font-sans font-medium text-sm hover:bg-muay-charcoal transition-colors active:bg-muay-black"
                     >
                         <MessageCircle className="w-5 h-5 text-[#25D366] fill-[#25D366]/20" />
-                        <span>Chat on WhatsApp</span>
+                        <span>{t('sticky.chat')}</span>
                     </a>
 
                     {/* Right Button: Book Now */}
@@ -41,7 +43,7 @@ export const StickyActionBar = () => {
                         to="/book"
                         className="flex-1 flex items-center justify-center bg-muay-red/90 text-white font-display font-bold text-lg uppercase tracking-wider hover:bg-muay-red transition-colors active:bg-red-700"
                     >
-                        Book Now
+                        {t('sticky.book')}
                     </Link>
                 </motion.div>
             )}

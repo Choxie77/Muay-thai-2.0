@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, CheckCircle, MapPin } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const VisaAssessment = () => {
+    const { t } = useLanguage();
     const [activeInput, setActiveInput] = useState<string | null>(null);
 
     return (
-        <div className="bg-[#0a0a0a] min-h-screen text-muay-bone font-sans overflow-x-hidden pt-24 pb-20">
+        <div className="bg-transparent min-h-screen text-muay-bone font-sans overflow-x-hidden pt-24 pb-20">
             {/* Background with Radar Animation */}
             <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
                 <img
@@ -38,7 +40,7 @@ export const VisaAssessment = () => {
                         animate={{ opacity: 1, y: 0 }}
                         className="font-display text-5xl md:text-6xl font-bold uppercase tracking-tighter mb-4 text-white"
                     >
-                        OFFICIAL VISA ASSESSMENT PROTOCOL
+                        {t('visa_assessment.title')}
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0 }}
@@ -46,7 +48,7 @@ export const VisaAssessment = () => {
                         transition={{ delay: 0.2 }}
                         className="text-muay-dim text-lg md:text-xl max-w-2xl mx-auto mb-8"
                     >
-                        Thailand Ministry of Sports Certified Center. Determine your ability for the 180-Day DTV or 12-Month ED Visa.
+                        {t('visa_assessment.subtitle')}
                     </motion.p>
 
                     {/* Official Badges */}
@@ -60,7 +62,7 @@ export const VisaAssessment = () => {
                             <div className="w-8 h-8 rounded-full bg-muay-red/20 flex items-center justify-center text-muay-red">
                                 <Shield size={18} />
                             </div>
-                            <span className="text-sm font-display font-medium uppercase tracking-wider text-white">Ministry of Education Recognized</span>
+                            <span className="text-sm font-display font-medium uppercase tracking-wider text-white">{t('visa_assessment.badge_moe')}</span>
                         </motion.div>
 
                         <motion.div
@@ -72,7 +74,7 @@ export const VisaAssessment = () => {
                             <div className="w-8 h-8 rounded-full bg-muay-red/20 flex items-center justify-center text-muay-red">
                                 <Shield size={18} />
                             </div>
-                            <span className="text-sm font-display font-medium uppercase tracking-wider text-white">Sports Authority of Thailand Certified</span>
+                            <span className="text-sm font-display font-medium uppercase tracking-wider text-white">{t('visa_assessment.badge_sat')}</span>
                         </motion.div>
                     </div>
                 </header>
@@ -82,7 +84,7 @@ export const VisaAssessment = () => {
                     <div className="flex items-center justify-between mb-10 border-b border-white/10 pb-6">
                         <div className="flex items-center gap-4">
                             <div className="w-3 h-3 rounded-full bg-muay-red animate-pulse" />
-                            <span className="font-mono text-sm uppercase tracking-[0.2em] text-muay-red font-bold">Protocol Active: Assessing Qualifications</span>
+                            <span className="font-mono text-sm uppercase tracking-[0.2em] text-muay-red font-bold">{t('visa_assessment.active_protocol')}</span>
                         </div>
                         <span className="font-mono text-xs text-muay-dim uppercase hidden md:block">Ref: TH-VISA-DTV-BK-2024</span>
                     </div>
@@ -90,14 +92,14 @@ export const VisaAssessment = () => {
                     <form className="space-y-8">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div className="space-y-2">
-                                <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">Applicant Full Name</label>
+                                <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">{t('visa_assessment.label_name')}</label>
                                 <div className="relative">
                                     <input
                                         type="text"
                                         onFocus={() => setActiveInput('name')}
                                         onBlur={() => setActiveInput(null)}
                                         className="w-full bg-[#1a1a1a] border-none font-mono text-muay-bone p-4 focus:ring-0 outline-none placeholder:text-muay-dim/30"
-                                        placeholder="ENTER FULL NAME..."
+                                        placeholder={t('visa_assessment.placeholder_name')}
                                     />
                                     {activeInput === 'name' && (
                                         <div className="absolute bottom-0 left-0 w-full h-[2px] bg-muay-red/50 shadow-[0_0_10px_#DC0000]" />
@@ -107,14 +109,14 @@ export const VisaAssessment = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">Current Location</label>
+                                <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">{t('visa_assessment.label_location')}</label>
                                 <div className="relative">
                                     <input
                                         type="text"
                                         onFocus={() => setActiveInput('location')}
                                         onBlur={() => setActiveInput(null)}
                                         className="w-full bg-[#1a1a1a] border-none font-mono text-muay-bone p-4 focus:ring-0 outline-none placeholder:text-muay-dim/30"
-                                        placeholder="CITY, COUNTRY..."
+                                        placeholder={t('visa_assessment.placeholder_location')}
                                     />
                                     {activeInput === 'location' && (
                                         <div className="absolute bottom-0 left-0 w-full h-[2px] bg-muay-red/50 shadow-[0_0_10px_#DC0000]" />
@@ -125,9 +127,13 @@ export const VisaAssessment = () => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">Purpose of Stay</label>
+                            <label className="font-mono text-xs uppercase tracking-widest text-muay-dim">{t('visa_assessment.label_purpose')}</label>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {['Remote Work', 'Muay Thai Career', 'Fitness & Culture'].map((tag) => (
+                                {[
+                                    t('visa_assessment.purpose_remote'),
+                                    t('visa_assessment.purpose_career'),
+                                    t('visa_assessment.purpose_fitness')
+                                ].map((tag) => (
                                     <button
                                         key={tag}
                                         type="button"
@@ -146,11 +152,11 @@ export const VisaAssessment = () => {
                                 className="group relative px-12 py-5 bg-muay-red text-white flex items-center justify-center gap-4 overflow-hidden"
                             >
                                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_2s_infinite]" />
-                                <span className="font-display text-xl font-bold uppercase tracking-wider relative z-10">Initialize Verification</span>
+                                <span className="font-display text-xl font-bold uppercase tracking-wider relative z-10">{t('visa_assessment.btn_submit')}</span>
                                 <CheckCircle size={20} className="relative z-10" />
                             </button>
                             <p className="mt-4 font-mono text-[10px] text-muay-dim uppercase tracking-widest">
-                                Data handled under security protocol TH-S-2284
+                                {t('visa_assessment.footer_security')}
                             </p>
                         </div>
                     </form>

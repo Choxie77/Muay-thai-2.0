@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { useLanguage } from '../contexts/LanguageContext';
+
 export const NextIntakeBanner = () => {
+    const { t } = useLanguage();
     // In a real app, this would be dynamic
     const daysLeft = 4;
 
@@ -20,10 +23,11 @@ export const NextIntakeBanner = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="inline-flex items-center gap-2 bg-muay-black/30 backdrop-blur-md px-6 py-2 border border-white/20 mb-8"
                 >
-                    <Clock size={18} className="text-white animate-pulse" />
-                    <span className="font-sans font-bold text-white uppercase tracking-widest text-sm">Next Intake Starts in {daysLeft} Days</span>
+                    <Link to="/book" className="inline-flex items-center gap-2 bg-muay-black/30 backdrop-blur-md px-6 py-2 border border-white/20 mb-8 pointer-events-none">
+                        <Clock size={18} className="text-white animate-pulse" />
+                        <span className="font-sans font-bold text-white uppercase tracking-widest text-sm">{t('banner.days_left').replace('{days}', daysLeft.toString())}</span>
+                    </Link>
                 </motion.div>
 
                 <motion.h2
@@ -33,8 +37,8 @@ export const NextIntakeBanner = () => {
                     transition={{ delay: 0.1 }}
                     className="font-display font-bold text-5xl md:text-8xl text-white uppercase leading-[0.85] mb-8"
                 >
-                    Don't Wait for <br />
-                    <span className="text-muay-black">The Right Time</span>
+                    {t('banner.title_1')} <br />
+                    <span className="text-muay-black">{t('banner.title_2')}</span>
                 </motion.h2>
 
                 <motion.p
@@ -44,7 +48,7 @@ export const NextIntakeBanner = () => {
                     transition={{ delay: 0.2 }}
                     className="font-sans text-white/80 text-xl max-w-2xl mb-12"
                 >
-                    Only 3 spots remaining for the January Camp. Secure your position in the lineage of champions today.
+                    {t('banner.desc')}
                 </motion.p>
 
                 <motion.div
@@ -53,9 +57,9 @@ export const NextIntakeBanner = () => {
                     viewport={{ once: true }}
                     transition={{ delay: 0.3 }}
                 >
-                    <Link to="/booking">
+                    <Link to="/book">
                         <button className="group bg-muay-black text-white px-12 py-5 font-display font-bold text-2xl uppercase tracking-tighter hover:bg-white hover:text-muay-red transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center gap-4">
-                            Apply Now <ArrowRight size={28} className="group-hover:translate-x-2 transition-transform" />
+                            {t('banner.btn')} <ArrowRight size={28} className="group-hover:translate-x-2 transition-transform" />
                         </button>
                     </Link>
                 </motion.div>
@@ -64,7 +68,7 @@ export const NextIntakeBanner = () => {
             {/* Decorative huge text in background */}
             <div className="absolute -bottom-10 left-0 w-full overflow-hidden pointer-events-none opacity-10">
                 <span className="font-display font-bold text-[30vw] leading-none text-white whitespace-nowrap">
-                    JANUARY 2026
+                    {t('banner.bg_text')}
                 </span>
             </div>
         </section>

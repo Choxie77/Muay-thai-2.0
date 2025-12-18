@@ -13,6 +13,8 @@ import { GlobalAtmosphere } from './components/GlobalAtmosphere';
 import { Preloader } from './components/Preloader';
 
 
+import { LanguageProvider } from './contexts/LanguageContext';
+
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -50,7 +52,9 @@ const AppContent = () => {
 const App = () => {
   return (
     <Router>
-      <AppContent />
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
     </Router>
   );
 };

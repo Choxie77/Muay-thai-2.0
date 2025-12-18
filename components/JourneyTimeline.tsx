@@ -1,31 +1,35 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
-const timelineSteps = [
-    {
-        month: "01",
-        title: "The Foundation",
-        subtitle: "Break the Old You",
-        description: "First 30 days are about adaptation. Morning runs at 7 AM, 1,000 kicks a day, and mastering the basic stance. Your body will hurt, but your mind will sharpen.",
-        image: "/images/journey_foundation.png"
-    },
-    {
-        month: "02",
-        title: "The Craft",
-        subtitle: "Precision over Power",
-        description: "Month two shifts to the 'Art of 8 Limbs'. Clinching sessions, elbow entries, and sparring IQ. You stop hitting pads and start reading your opponent.",
-        image: "/images/journey_craft.png"
-    },
-    {
-        month: "03",
-        title: "The Warrior",
-        subtitle: "Stadium Ready",
-        description: "The final 30 days are peak conditioning. You are now part of the Sasiprapa fight team. Preparing for the stadium lights with 1-on-1 coaching and pro-sparring.",
-        image: "/images/journey_warrior.png"
-    }
-];
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const JourneyTimeline = () => {
+    const { t } = useLanguage();
+
+    const timelineSteps = [
+        {
+            month: "01",
+            title: t('timeline.step_1_title'),
+            subtitle: t('timeline.step_1_sub'),
+            description: t('timeline.step_1_desc'),
+            image: "/images/journey_foundation.png"
+        },
+        {
+            month: "02",
+            title: t('timeline.step_2_title'),
+            subtitle: t('timeline.step_2_sub'),
+            description: t('timeline.step_2_desc'),
+            image: "/images/journey_craft.png"
+        },
+        {
+            month: "03",
+            title: t('timeline.step_3_title'),
+            subtitle: t('timeline.step_3_sub'),
+            description: t('timeline.step_3_desc'),
+            image: "/images/journey_warrior.png"
+        }
+    ];
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -39,7 +43,13 @@ export const JourneyTimeline = () => {
     });
 
     return (
-        <section ref={containerRef} className="py-24 bg-muay-black relative overflow-hidden">
+        <section
+            ref={containerRef}
+            className="py-24 bg-muay-black relative overflow-hidden"
+            style={{
+                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             <div className="max-w-7xl mx-auto px-6">
                 <div className="mb-20 text-center">
                     <motion.h4
@@ -48,7 +58,7 @@ export const JourneyTimeline = () => {
                         viewport={{ once: true }}
                         className="text-muay-red font-sans font-semibold tracking-widest uppercase text-sm mb-4"
                     >
-                        The Path to Mastery
+                        {t('timeline.badge')}
                     </motion.h4>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
@@ -57,7 +67,7 @@ export const JourneyTimeline = () => {
                         transition={{ delay: 0.1 }}
                         className="font-display font-bold text-5xl md:text-7xl text-muay-bone uppercase leading-none"
                     >
-                        3-Month <span className="text-muay-red">Transformation</span>
+                        {t('timeline.title_1')} <span className="text-muay-red">{t('timeline.title_2')}</span>
                     </motion.h2>
                 </div>
 

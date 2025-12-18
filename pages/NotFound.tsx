@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const NotFound = () => {
+    const { t } = useLanguage();
     return (
         <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
             {/* Background Image */}
@@ -19,18 +21,18 @@ export const NotFound = () => {
             {/* Content */}
             <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
                 <h1 className="font-oswald text-6xl md:text-8xl lg:text-9xl text-white font-bold uppercase tracking-tighter mb-4 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] animate-fade-in-up">
-                    You Got <span className="text-muay-red">Knocked Out.</span>
+                    {t('not_found.title')}
                 </h1>
 
                 <p className="font-sans text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto drop-shadow-md animate-fade-in-up delay-100">
-                    This page doesn't exist, but the ring does.
+                    {t('not_found.subtitle')}
                 </p>
 
                 <Link
                     to="/"
                     className="inline-block bg-muay-red hover:bg-red-700 text-white font-oswald text-xl uppercase tracking-wider py-4 px-10 rounded-sm transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(220,38,38,0.6)] animate-fade-in-up delay-200"
                 >
-                    Get Back in the Fight
+                    {t('not_found.btn')}
                 </Link>
             </div>
 

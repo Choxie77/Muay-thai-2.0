@@ -25,6 +25,8 @@ import { JourneyTimeline } from '../components/JourneyTimeline';
 import { NextIntakeBanner } from '../components/NextIntakeBanner';
 import { BookingModal } from '../components/BookingModal';
 import { SocialProofSection } from '../components/SocialProofSection';
+import { TrustedPartnersMarquee } from '../components/TrustedPartnersMarquee';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // --- Local Components (can be further split if needed) ---
 
@@ -90,6 +92,7 @@ const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string })
 
 const Hero = () => {
     const { scrollY } = useScroll();
+    const { t } = useLanguage();
     const y = useTransform(scrollY, [0, 500], [0, 150]);
     const opacity = useTransform(scrollY, [0, 300], [1, 0]);
     const scale = useTransform(scrollY, [0, 500], [1, 1.1]);
@@ -117,6 +120,7 @@ const Hero = () => {
             {/* Content */}
             <div className="relative z-20 max-w-7xl mx-auto px-6 w-full mt-20">
                 {/* Subtitle */}
+                {/* Subtitle */}
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -124,7 +128,7 @@ const Hero = () => {
                     className="text-muay-red font-sans font-semibold tracking-[0.2em] text-sm md:text-base mb-4 flex items-center gap-2"
                 >
                     <span className="w-8 h-[2px] bg-muay-gradient inline-block"></span>
-                    BANGKOK, THAILAND
+                    {t('hero.subtitle')}
                 </motion.h2>
 
                 {/* Headline with Slam Animation */}
@@ -137,8 +141,8 @@ const Hero = () => {
                     }}
                     className="font-display font-bold text-6xl md:text-9xl text-muay-bone uppercase leading-[0.85] tracking-tight mb-8"
                 >
-                    Forged in <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-muay-red to-red-600">The Ring</span>
+                    {t('hero.headline_1')} <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-muay-red to-red-600">{t('hero.headline_highlight')}</span>
                 </motion.h1>
 
                 {/* Content Block */}
@@ -149,8 +153,7 @@ const Hero = () => {
                     className="flex flex-col md:flex-row gap-6 items-start md:items-center"
                 >
                     <p className="font-sans text-muay-dim max-w-md text-lg leading-relaxed border-l-2 border-muay-red/50 pl-4">
-                        Sasiprapa Gym represents the authentic soul of Muay Thai.
-                        Discipline, technique, and the warrior spirit since 1965.
+                        {t('hero.description')}
                     </p>
 
                     <Link to="/book">
@@ -161,7 +164,7 @@ const Hero = () => {
                         >
                             <div className="absolute inset-0 w-full h-full bg-muay-gradient translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out skew-x-[-20deg]" />
                             <span className="relative z-10 group-hover:text-white transition-colors flex items-center gap-2">
-                                Start Journey <ArrowRight size={20} />
+                                {t('hero.cta')} <ArrowRight size={20} />
                             </span>
                         </motion.button>
                     </Link>
@@ -174,7 +177,7 @@ const Hero = () => {
                 transition={{ repeat: Infinity, duration: 2 }}
                 className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
             >
-                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muay-dim">Scroll</span>
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muay-dim">{t('hero.scroll')}</span>
                 <div className="w-[1px] h-12 bg-gradient-to-b from-muay-red to-transparent" />
             </motion.div>
         </div>
@@ -182,17 +185,18 @@ const Hero = () => {
 };
 
 const Marquee = () => {
+    const { t } = useLanguage();
     return (
         <div className="w-full bg-muay-gradient py-4 overflow-hidden border-y border-muay-bone/10 relative z-30">
             <div className="flex whitespace-nowrap animate-marquee">
                 {[...Array(10)].map((_, i) => (
                     <div key={i} className="flex items-center gap-8 mx-4">
                         <span className="font-display font-bold text-2xl md:text-4xl text-muay-black uppercase italic">
-                            Legacy of Champions
+                            {t('hero.legacy')}
                         </span>
                         <Trophy className="text-muay-black/50" size={24} />
                         <span className="font-display font-bold text-2xl md:text-4xl text-transparent stroke-text uppercase italic">
-                            Authentic Muay Thai
+                            {t('hero.authentic')}
                         </span>
                         <Shield className="text-muay-black/50" size={24} />
                     </div>
@@ -215,35 +219,36 @@ const Marquee = () => {
 };
 
 const TrainingSection = () => {
+    const { t } = useLanguage();
     return (
         <section id="training" className="py-24 relative bg-transparent">
             <div className="max-w-7xl mx-auto px-6">
-                <SectionHeader title="Discipline & Power" subtitle="Our Programs" />
+                <SectionHeader title={t('training.title')} subtitle={t('training.subtitle')} />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <FeatureCard
                         index={0}
                         icon={<Target size={32} />}
-                        title="Beginner Course"
-                        description="Build the foundation. Learn proper stance, movement, and basic strikes in a controlled environment."
+                        title={t('training.beginner_title')}
+                        description={t('training.beginner_desc')}
                     />
                     <FeatureCard
                         index={1}
                         icon={<Zap size={32} />}
-                        title="Advanced Tactics"
-                        description="For experienced Nak Muay. Focus on clinching, sparring IQ, and fight-ready conditioning."
+                        title={t('training.advanced_title')}
+                        description={t('training.advanced_desc')}
                     />
                     <FeatureCard
                         index={2}
                         icon={<Dumbbell size={32} />}
-                        title="Strength & Conditioning"
-                        description="Traditional Thai-style conditioning mixed with modern sports science to build explosive power."
+                        title={t('training.strength_title')}
+                        description={t('training.strength_desc')}
                     />
                     <FeatureCard
                         index={3}
                         icon={<Trophy size={32} />}
-                        title="Fight Camp"
-                        description="Full immersion. Live, eat, and train like a professional fighter preparing for the stadium."
+                        title={t('training.camp_title')}
+                        description={t('training.camp_desc')}
                     />
                 </div>
             </div>
@@ -252,12 +257,13 @@ const TrainingSection = () => {
 };
 
 const TheDailyGrind = () => {
+    const { t } = useLanguage();
     const schedule = [
-        { time: "7:00 AM", activity: "Morning Run (Stadium/Park)." },
-        { time: "08:00 AM - 10:00 AM", activity: "Morning Session (Clinch Focus, Technique)." },
-        { time: "12:00 PM", activity: "Lunch & Recovery" },
-        { time: "15:00 PM - 17:00 PM", activity: "The Grind (Heavy Bag, Pads, Sparring)." },
-        { time: "17:30 PM", activity: "Strength & Conditioning (Optional)." }
+        { time: "7:00 AM", activity: t('daily.run') },
+        { time: "08:00 AM - 10:00 AM", activity: t('daily.morning') },
+        { time: "12:00 PM", activity: t('daily.lunch') },
+        { time: "15:00 PM - 17:00 PM", activity: t('daily.afternoon') },
+        { time: "17:30 PM", activity: t('daily.strength') }
     ];
 
     return (
@@ -268,7 +274,7 @@ const TheDailyGrind = () => {
             </div>
 
             <div className="max-w-4xl mx-auto px-6 relative z-10">
-                <SectionHeader title="The Daily Grind" subtitle="Routine of Champions" />
+                <SectionHeader title={t('daily.title')} subtitle={t('daily.subtitle')} />
 
                 <div className="relative mt-16">
                     {/* Vertical Line */}
@@ -315,6 +321,7 @@ const TheDailyGrind = () => {
 const DualSection = () => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
+    const { t } = useLanguage();
 
     return (
         <section id="history" className="py-0 relative flex flex-col md:flex-row h-auto md:h-[80vh]">
@@ -322,7 +329,7 @@ const DualSection = () => {
             <div className="w-full md:w-1/2 relative h-[50vh] md:h-full overflow-hidden group">
                 <div className="absolute inset-0 bg-muay-red/30 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-700" />
                 <img
-                    src="https://images.unsplash.com/photo-1589187151645-7f6c2c5c5e1e?q=80&w=2000&auto=format&fit=crop"
+                    src="/images/stadium_glory.png"
                     alt="Vintage Muay Thai"
                     loading="lazy"
                     decoding="async"
@@ -346,18 +353,17 @@ const DualSection = () => {
                 >
                     <div className="flex items-center gap-4 mb-6">
                         <div className="w-12 h-[1px] bg-muay-gradient" />
-                        <span className="font-sans text-muay-red uppercase tracking-widest text-sm font-semibold">The Heritage</span>
+                        <span className="font-sans text-muay-red uppercase tracking-widest text-sm font-semibold">{t('history.heritage')}</span>
                     </div>
                     <h2 className="font-display font-bold text-4xl md:text-5xl text-muay-bone mb-8 uppercase leading-tight">
-                        Half a Century of <br /> <span className="text-muay-red">Stadium Glory</span>
+                        {t('history.title_1')} <br /> <span className="text-muay-red">{t('history.title_highlight')}</span>
                     </h2>
                     <p className="font-sans text-muay-dim text-lg leading-relaxed mb-8">
-                        Sasiprapa is not just a gym; it is an institution. Founded by the legendary Chanai Pongsupha, we have produced champions across Rajadamnern and Lumpinee stadiums for decades.
-                        Here, you don't just hit pads—you inherit a legacy.
+                        {t('history.description')}
                     </p>
                     <Link to="/about">
                         <button className="flex items-center gap-3 text-muay-bone font-display font-bold uppercase tracking-wider hover:text-muay-red transition-colors group">
-                            Explore History <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+                            {t('history.cta')} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
                         </button>
                     </Link>
                 </motion.div>
@@ -372,6 +378,7 @@ const DualSection = () => {
 };
 
 const FightersGrid = () => {
+    const { t } = useLanguage();
     return (
         <section id="fighters" className="py-24 bg-transparent relative overflow-hidden">
             {/* Decorative Background */}
@@ -384,9 +391,9 @@ const FightersGrid = () => {
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="flex flex-col md:flex-row justify-between items-end mb-16">
-                    <SectionHeader title="Our Champions" subtitle="Hall of Fame" />
+                    <SectionHeader title={t('fighters.title')} subtitle={t('fighters.subtitle')} />
                     <button className="mb-16 md:mb-0 px-6 py-3 border border-muay-bone/20 text-muay-bone font-display uppercase tracking-widest hover:bg-muay-gradient hover:border-transparent transition-all duration-300">
-                        View All Fighters
+                        {t('fighters.cta')}
                     </button>
                 </div>
 
@@ -394,21 +401,21 @@ const FightersGrid = () => {
                     {[
                         {
                             name: "Saksri Sasiprapa",
-                            nickname: "The Jade Tiger",
+                            nickname: t('fighters.saksri_nick'),
                             img: "/images/champion1.png",
-                            stats: { fights: "200+", wins: "150", titles: "Lumpinee Champion" }
+                            stats: { fights: "200+", wins: "150", titles: t('fighters.saksri_title') }
                         },
                         {
                             name: "Rungravee",
-                            nickname: "Diamond Elbow",
+                            nickname: t('fighters.rungravee_nick'),
                             img: "/images/champion2.png",
-                            stats: { fights: "180+", wins: "135", titles: "Rajadamnern Champion" }
+                            stats: { fights: "180+", wins: "135", titles: t('fighters.rungravee_title') }
                         },
                         {
                             name: "Thongchai",
-                            nickname: "Iron Leg",
+                            nickname: t('fighters.thongchai_nick'),
                             img: "/images/champion3.png",
-                            stats: { fights: "250+", wins: "190", titles: "World Champion" }
+                            stats: { fights: "250+", wins: "190", titles: t('fighters.thongchai_title') }
                         }
                     ].map((fighter, idx) => (
                         <motion.div
@@ -433,7 +440,7 @@ const FightersGrid = () => {
                                 {/* Hover Overlay Button */}
                                 <div className="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
                                     <button className="flex items-center gap-3 px-6 py-3 bg-muay-red text-white font-display font-bold uppercase tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 border border-transparent hover:bg-white hover:text-muay-red">
-                                        <Zap size={20} className="fill-current" /> Watch Highlights
+                                        <Zap size={20} className="fill-current" /> {t('fighters.watch')}
                                     </button>
                                 </div>
                             </div>
@@ -447,15 +454,15 @@ const FightersGrid = () => {
 
                                 <div className="grid grid-cols-3 gap-4">
                                     <div className="text-center md:text-left">
-                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">Fights</span>
+                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">{t('fighters.fights')}</span>
                                         <span className="font-display font-bold text-xl text-muay-bone">{fighter.stats.fights}</span>
                                     </div>
                                     <div className="text-center md:text-left">
-                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">Wins</span>
+                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">{t('fighters.wins')}</span>
                                         <span className="font-display font-bold text-xl text-muay-bone">{fighter.stats.wins}</span>
                                     </div>
                                     <div className="text-center md:text-left">
-                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">Title</span>
+                                        <span className="block font-sans text-muay-dim text-xs uppercase tracking-wider mb-1">{t('fighters.titles')}</span>
                                         <span className="font-display font-bold text-xl text-muay-red leading-tight text-sm">{fighter.stats.titles}</span>
                                     </div>
                                 </div>
@@ -506,23 +513,24 @@ const FAQItem = ({ question, answer, isOpen, onClick }: { question: string, answ
 
 const FighterFAQ = () => {
     const [openIndex, setOpenIndex] = useState<string | null>(null);
+    const { t } = useLanguage();
 
     const toggleQuestion = (id: string) => {
         setOpenIndex(openIndex === id ? null : id);
     };
 
     const logisticsQuestions = [
-        { id: "visa", q: "Do you provide Visa letters?", a: "Yes, for 3+ month bookings. We provide all necessary documentation for your Non-Immigrant ED Visa application." },
-        { id: "pickup", q: "Is there airport pickup?", a: "Yes, available upon request. We can arrange a private driver to pick you up from BKK or DMK airports for 800 THB." },
-        { id: "payment", q: "What payment methods do you accept?", a: "We accept Thai Baht (THB) cash, credit cards (3% surcharge), and Wise transfers. ATMs are available a short walk away." },
-        { id: "insurance", q: "Do I need travel insurance?", a: "Yes, we highly recommend obtaining comprehensive travel insurance that covers contact sports before your trip." }
+        { id: "visa", q: t('faq.q_visa'), a: t('faq.a_visa') },
+        { id: "pickup", q: t('faq.q_pickup'), a: t('faq.a_pickup') },
+        { id: "payment", q: t('faq.q_payment'), a: t('faq.a_payment') },
+        { id: "insurance", q: t('faq.q_insurance'), a: t('faq.a_insurance') }
     ];
 
     const trainingQuestions = [
-        { id: "gear", q: "Do I need my own gear?", a: "We have a fully stocked shop on-site. You can also rent basic gear for free, but we recommend bringing your own mouthguard and groin guard." },
-        { id: "exp", q: "Do I need experience to join?", a: "No, we welcome all levels from absolute beginners to professional fighters. Our trainers will adjust the intensity to your skill level." },
-        { id: "scooter", q: "Can I rent a scooter nearby?", a: "Yes, there are several rental shops within walking distance. We can help you arrange a rental upon arrival, usually 3000-4000 THB/month." },
-        { id: "room", q: "What amenities are in the rooms?", a: "Our rooms come with AC, private bathroom, hot water, fridge, and high-speed WiFi. Cleaning service is provided twice a week." }
+        { id: "gear", q: t('faq.q_gear'), a: t('faq.a_gear') },
+        { id: "exp", q: t('faq.q_exp'), a: t('faq.a_exp') },
+        { id: "scooter", q: t('faq.q_scooter'), a: t('faq.a_scooter') },
+        { id: "room", q: t('faq.q_room'), a: t('faq.a_room') }
     ];
 
     return (
@@ -540,10 +548,10 @@ const FighterFAQ = () => {
                         viewport={{ once: true }}
                         className="font-display font-bold text-6xl md:text-8xl text-muay-bone uppercase leading-none tracking-tight mb-4"
                     >
-                        Plan Your <span className="text-muay-red">Trip</span>
+                        {t('faq.title').split(' ')[0]} <span className="text-muay-red">{t('faq.title').split(' ').slice(1).join(' ')}</span>
                     </motion.h2>
                     <p className="font-sans text-muay-dim text-lg max-w-2xl">
-                        Logistics, training, and living. Everything you need to know.
+                        {t('faq.subtitle')}
                     </p>
                 </div>
 
@@ -551,13 +559,13 @@ const FighterFAQ = () => {
                     {/* Left Column: Logistics */}
                     <div className="space-y-4">
                         <h3 className="font-display font-bold text-2xl text-muay-bone uppercase mb-6 flex items-center gap-3">
-                            <span className="w-8 h-1 bg-muay-red"></span> Logistics
+                            <span className="w-8 h-1 bg-muay-red"></span> {t('faq.logistics')}
                         </h3>
                         {logisticsQuestions.map((item) => (
                             <FAQItem
                                 key={item.id}
-                                question={item.q}
-                                answer={item.a}
+                                question={item.question || item.q}
+                                answer={item.answer || item.a}
                                 isOpen={openIndex === item.id}
                                 onClick={() => toggleQuestion(item.id)}
                             />
@@ -567,13 +575,13 @@ const FighterFAQ = () => {
                     {/* Right Column: Training */}
                     <div className="space-y-4">
                         <h3 className="font-display font-bold text-2xl text-muay-bone uppercase mb-6 flex items-center gap-3 md:justify-end">
-                            Training <span className="w-8 h-1 bg-muay-red"></span>
+                            {t('faq.training')} <span className="w-8 h-1 bg-muay-red"></span>
                         </h3>
                         {trainingQuestions.map((item) => (
                             <FAQItem
                                 key={item.id}
-                                question={item.q}
-                                answer={item.a}
+                                question={item.question || item.q}
+                                answer={item.answer || item.a}
                                 isOpen={openIndex === item.id}
                                 onClick={() => toggleQuestion(item.id)}
                             />
@@ -586,6 +594,7 @@ const FighterFAQ = () => {
 };
 
 const ContactSection = () => {
+    const { t } = useLanguage();
     return (
         <section id="contact" className="bg-transparent relative border-t border-muay-bone/10">
             <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -609,7 +618,7 @@ const ContactSection = () => {
                 <div className="p-12 lg:p-24 flex flex-col justify-between">
                     <div>
                         <h2 className="font-display font-bold text-5xl text-muay-bone uppercase mb-12">
-                            Join The <span className="text-muay-red">Family</span>
+                            {t('contact.join')} <span className="text-muay-red">{t('contact.family')}</span>
                         </h2>
 
                         <div className="space-y-8">
@@ -618,7 +627,7 @@ const ContactSection = () => {
                                     <MapPin className="text-muay-bone group-hover:text-muay-red" />
                                 </div>
                                 <div>
-                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">Location</h4>
+                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">{t('contact.location_title')}</h4>
                                     <p className="font-sans text-muay-dim">
                                         401 Lat Phrao 130, Khlong Chan,<br />Bang Kapi, Bangkok 10240
                                     </p>
@@ -628,7 +637,7 @@ const ContactSection = () => {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 mt-3 text-sm font-display font-bold text-muay-red hover:text-white transition-colors uppercase tracking-wider"
                                     >
-                                        Get Directions <ArrowRight size={16} />
+                                        {t('contact.directions')} <ArrowRight size={16} />
                                     </a>
                                 </div>
                             </div>
@@ -638,10 +647,10 @@ const ContactSection = () => {
                                     <Clock className="text-muay-bone group-hover:text-muay-red" />
                                 </div>
                                 <div>
-                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">Hours</h4>
+                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">{t('contact.hours_title')}</h4>
                                     <p className="font-sans text-muay-dim">
-                                        Mon - Sat: 07:00 - 19:00<br />
-                                        Sunday: Closed
+                                        {t('contact.hours_days')}<br />
+                                        {t('contact.hours_closed')}
                                     </p>
                                 </div>
                             </div>
@@ -651,7 +660,7 @@ const ContactSection = () => {
                                     <Zap className="text-muay-bone group-hover:text-muay-red" />
                                 </div>
                                 <div>
-                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">Contact</h4>
+                                    <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">{t('contact.contact_title')}</h4>
                                     <p className="font-sans text-muay-dim">
                                         +66 2 123 4567<br />
                                         info@sasiprapagym.com
@@ -662,9 +671,24 @@ const ContactSection = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-muay-bone/10 flex gap-6">
-                        <a href="#" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Instagram /></a>
-                        <a href="#" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Facebook /></a>
-                        <a href="#" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Youtube /></a>
+                        <a href="https://www.instagram.com/sasiprapa_gym/?hl=en" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Instagram /></a>
+                        <a href="https://www.facebook.com/sasiprapamuaythai/?locale=th_TH" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Facebook /></a>
+                        <a href="https://www.tiktok.com/@thakoonsasiprapa" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="lucide lucide-tiktok"
+                            >
+                                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                            </svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -673,6 +697,7 @@ const ContactSection = () => {
 };
 
 const FacilitiesSection = () => {
+    const { t } = useLanguage();
     // Staggered animation variants
     const container = {
         hidden: { opacity: 0 },
@@ -699,7 +724,7 @@ const FacilitiesSection = () => {
     return (
         <section id="facilities" className="py-24 bg-transparent relative">
             <div className="max-w-7xl mx-auto px-6">
-                <SectionHeader title="Camp Facilities & Living" subtitle="Sanctuary" />
+                <SectionHeader title={t('facilities.title')} subtitle={t('facilities.subtitle')} />
 
                 <motion.div
                     variants={container}
@@ -722,8 +747,8 @@ const FacilitiesSection = () => {
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute bottom-0 left-0 p-8 z-20">
-                            <h3 className="font-display font-bold text-3xl md:text-4xl text-white uppercase mb-2">Rest & Recover</h3>
-                            <p className="font-sans text-muay-dim text-lg">Queen size bed, En-suite bathroom, High-speed WiFi.</p>
+                            <h3 className="font-display font-bold text-3xl md:text-4xl text-white uppercase mb-2">{t('facilities.room_title')}</h3>
+                            <p className="font-sans text-muay-dim text-lg">{t('facilities.room_desc')}</p>
                         </div>
                     </motion.div>
 
@@ -741,8 +766,8 @@ const FacilitiesSection = () => {
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
-                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">Fuel</h3>
-                            <p className="font-sans text-muay-dim">2 Clean Meals included daily.</p>
+                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.fuel_title')}</h3>
+                            <p className="font-sans text-muay-dim">{t('facilities.fuel_desc')}</p>
                         </div>
                     </motion.div>
 
@@ -760,8 +785,8 @@ const FacilitiesSection = () => {
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
-                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">Stay Longer</h3>
-                            <p className="font-sans text-muay-dim">DTV & ED Visa Certified Gym</p>
+                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.visa_title')}</h3>
+                            <p className="font-sans text-muay-dim">{t('facilities.visa_desc')}</p>
                         </div>
                     </motion.div>
 
@@ -773,63 +798,64 @@ const FacilitiesSection = () => {
 
 const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string) => void }) => {
     const [pricingMode, setPricingMode] = useState<'daily' | 'camp'>('daily');
+    const { t } = useLanguage();
 
     const dailyPackages = [
         {
-            title: "Drop-In",
-            subtitle: "One Day",
+            title: t('packages.dropin_title'),
+            subtitle: t('packages.dropin_sub'),
             price: "500",
             currency: "THB",
-            features: ["Full Gym Access", "2x Group Training", "Equipment Rental Inc."],
-            buttonText: "Book Class",
+            features: [t('features.gym_access'), t('features.group_training'), t('features.rental')],
+            buttonText: t('packages.book_class'),
             highlight: false
         },
         {
-            title: "10-Class Pass",
-            subtitle: "Flexible",
+            title: t('packages.pass_title'),
+            subtitle: t('packages.pass_sub'),
             price: "4,500",
             currency: "THB",
-            features: ["Valid for 3 Months", "Shareable", "All Classes Included"],
-            buttonText: "Buy Pass",
+            features: [t('features.validity'), t('features.shareable'), t('features.all_classes')],
+            buttonText: t('packages.buy_pass'),
             highlight: false
         },
         {
-            title: "Private Session",
-            subtitle: "1-on-1",
+            title: t('packages.private_title'),
+            subtitle: t('packages.private_sub'),
             price: "1,500",
             currency: "THB",
-            features: ["Personalized Training", "Pad Work focus", "Technique Correction"],
-            buttonText: "Book Time",
+            features: [t('features.personalized'), t('features.pad_work'), t('features.technique')],
+            buttonText: t('packages.book_time'),
             highlight: false
         }
     ];
 
     const campPackages = [
         {
-            title: "The Fighter",
-            subtitle: "Economy",
+            title: t('packages.fighter_title'),
+            subtitle: t('packages.fighter_sub'),
             price: "15,000",
-            currency: "THB / Month", // Assuming THB for consistency, though prompt said ENB for some, will stick to THB for real world logic unless ENB is a crypto in this lore? Prompt said '4500 ENB' for pass but '500 THB' drop in. I'll normalize to THB or ENB based on context. Let's use THB for real money feel, or ENB if it's the specific lore. The previous code used ENB. I will use THB for consistency with the new prompt requirements (Drop In 500 THB).
-            features: ["Shared AC Room", "2x Training Daily", "Gym Access"],
-            buttonText: "Join Camp",
+            currency: "THB / Month",
+            features: [t('features.shared_room'), t('features.group_training'), t('features.gym_access')],
+            buttonText: t('packages.join_camp'),
             highlight: false
         },
         {
-            title: "The Standard",
-            subtitle: "Most Popular",
+            title: t('packages.standard_title'),
+            subtitle: t('packages.standard_sub'),
             price: "35,000",
             currency: "THB / Month",
-            features: ["Private AC Room", "2x Training Daily", "Airport Pickup"],
-            buttonText: "Book Standard",
+            features: [t('features.private_room'), t('features.group_training'), t('features.pickup')],
+            buttonText: t('packages.book_standard'),
             highlight: true
         },
         {
-            title: "The VIP",
-            subtitle: "Legacy",
+            title: t('packages.vip_title'),
+            subtitle: t('packages.vip_sub'),
             price: "65,000",
             currency: "THB / Month",
-            features: ["Suite Accommodation", "3x 1-on-1 Sessions/Wk", "DTV Visa Support"],
-            buttonText: "Apply for VIP",
+            features: [t('features.suite'), t('features.private_sessions'), t('features.visa_support')],
+            buttonText: t('packages.apply_vip'),
             highlight: false
         }
     ];
@@ -837,12 +863,18 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
     const currentPackages = pricingMode === 'daily' ? dailyPackages : campPackages;
 
     return (
-        <section id="packages" className="py-24 bg-muay-black relative overflow-hidden">
+        <section
+            id="packages"
+            className="py-24 bg-muay-black relative overflow-hidden"
+            style={{
+                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             {/* Background Texture/Gradient for subtle depth */}
-            <div className="absolute inset-0 bg-muay-red/5 mix-blend-overlay pointer-events-none" />
+            <div className="absolute inset-0 bg-black/10 mix-blend-overlay pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <SectionHeader title="Choose Your Path" subtitle="Join The Camp" />
+                <SectionHeader title={t('packages.title')} subtitle={t('packages.subtitle')} />
 
                 {/* Toggle Switch */}
                 <div className="flex justify-center mb-16">
@@ -863,13 +895,13 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                             onClick={() => setPricingMode('daily')}
                             className={`relative z-10 px-8 py-3 rounded-full font-display font-bold uppercase tracking-wider text-sm transition-colors duration-300 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
-                            Daily Training
+                            {t('packages.toggle_daily')}
                         </button>
                         <button
                             onClick={() => setPricingMode('camp')}
                             className={`relative z-10 px-8 py-3 rounded-full font-display font-bold uppercase tracking-wider text-sm transition-colors duration-300 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
-                            Full Camp Packages
+                            {t('packages.toggle_camp')}
                         </button>
                     </div>
                 </div>
@@ -898,7 +930,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                 >
                                     {pkg.highlight && (
                                         <div className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-1.5 uppercase tracking-widest translate-x-[1px] -translate-y-[1px] shadow-md z-30">
-                                            Most Popular
+                                            {t('packages.most_popular')}
                                         </div>
                                     )}
 
@@ -948,34 +980,35 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
 };
 
 const VisaSection = () => {
+    const { t } = useLanguage();
     return (
         <section id="visa-support" className="py-24 bg-muay-charcoal relative border-t border-muay-bone/5 overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {/* Left: Content */}
                     <div>
-                        <SectionHeader title="Visa Support" subtitle="Live in Bangkok" />
+                        <SectionHeader title={t('visa.title')} subtitle={t('visa.subtitle')} />
                         <h3 className="font-display font-bold text-4xl md:text-5xl text-white uppercase mb-6 leading-tight">
-                            Train for 6 to 12 Months <span className="text-muay-red">Legally.</span>
+                            {t('visa.headline_1')} <span className="text-muay-red">{t('visa.headline_highlight')}</span>
                         </h3>
                         <p className="font-sans text-muay-dim text-lg leading-relaxed mb-8">
-                            Don't rely on tourist visas. As a registered academy, we provide the official documents for:
+                            {t('visa.desc')}
                         </p>
 
                         <div className="space-y-6 mb-10">
                             <div className="flex flex-col">
-                                <h4 className="font-display font-bold text-2xl text-muay-bone uppercase mb-1">DTV Visa <span className="text-muay-red text-lg">(Destination Thailand Visa)</span></h4>
-                                <p className="font-sans text-muay-dim">180 Days + Extensions. Ideal for Digital Nomads.</p>
+                                <h4 className="font-display font-bold text-2xl text-muay-bone uppercase mb-1">{t('visa.dtv_title')} <span className="text-muay-red text-lg">{t('visa.dtv_sub')}</span></h4>
+                                <p className="font-sans text-muay-dim">{t('visa.dtv_desc')}</p>
                             </div>
                             <div className="flex flex-col">
-                                <h4 className="font-display font-bold text-2xl text-muay-bone uppercase mb-1">ED Visa <span className="text-muay-red text-lg">(Education)</span></h4>
-                                <p className="font-sans text-muay-dim">6 - 12 Months. Ideal for students.</p>
+                                <h4 className="font-display font-bold text-2xl text-muay-bone uppercase mb-1">{t('visa.ed_title')} <span className="text-muay-red text-lg">{t('visa.ed_sub')}</span></h4>
+                                <p className="font-sans text-muay-dim">{t('visa.ed_desc')}</p>
                             </div>
                         </div>
 
                         <Link to="/living-in-bangkok">
                             <button className="px-8 py-3 border border-muay-red text-muay-red font-display uppercase tracking-widest hover:bg-muay-red hover:text-white transition-all duration-300">
-                                Check Eligibility
+                                {t('visa.cta')}
                             </button>
                         </Link>
                     </div>
@@ -995,11 +1028,12 @@ const VisaSection = () => {
 };
 
 const ComparisonMatrix = () => {
+    const { t } = useLanguage();
     const features = [
-        { label: "Trainers", sasiprapa: "Stadium Champions (200+ Fights)", generic: "Certificate Holders" },
-        { label: "Focus", sasiprapa: "Fight IQ & Clinch", generic: "Cardio Kickboxing" },
-        { label: "Visa", sasiprapa: "Direct Ministry Support", generic: "3rd Party Agency" },
-        { label: "Crowd", sasiprapa: "Fighters & Digital Nomads", generic: "Tour Groups" }
+        { label: t('comparison.label.trainers'), sasiprapa: t('comparison.sasi.trainers'), generic: t('comparison.gen.trainers') },
+        { label: t('comparison.label.focus'), sasiprapa: t('comparison.sasi.focus'), generic: t('comparison.gen.focus') },
+        { label: t('comparison.label.visa'), sasiprapa: t('comparison.sasi.visa'), generic: t('comparison.gen.visa') },
+        { label: t('comparison.label.crowd'), sasiprapa: t('comparison.sasi.crowd'), generic: t('comparison.gen.crowd') }
     ];
 
     return (
@@ -1009,7 +1043,7 @@ const ComparisonMatrix = () => {
             <div className="max-w-5xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-16">
                     <h2 className="font-display font-bold text-3xl md:text-5xl text-white uppercase tracking-tight">
-                        Authenticity <span className="text-muay-red">VS.</span> Tourism
+                        {t('comparison.title_1')} <span className="text-muay-red">{t('comparison.title_vs')}</span> {t('comparison.title_2')}
                     </h2>
                 </div>
 
@@ -1022,10 +1056,10 @@ const ComparisonMatrix = () => {
                         className="bg-[#0f0f0f] border-2 border-muay-red relative p-8 md:p-12 shadow-[0_0_50px_rgba(220,0,0,0.2)] z-10 md:rounded-l-lg md:rounded-r-none rounded-lg"
                     >
                         <div className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-2 uppercase tracking-widest rounded-bl-lg">
-                            The Real Deal
+                            {t('comparison.sasi_tag')}
                         </div>
                         <h3 className="font-display font-bold text-3xl text-white uppercase mb-12 text-center">
-                            Sasiprapa <span className="block text-muay-red text-sm tracking-widest mt-2 opacity-80">(Stadium Legacy)</span>
+                            {t('comparison.sasi_title')} <span className="block text-muay-red text-sm tracking-widest mt-2 opacity-80">{t('comparison.sasi_sub')}</span>
                         </h3>
 
                         <div className="space-y-8">
@@ -1052,7 +1086,7 @@ const ComparisonMatrix = () => {
                         className="bg-muay-charcoal/20 border border-muay-bone/10 p-8 md:p-12 md:rounded-r-lg md:rounded-l-none rounded-lg grayscale opacity-80"
                     >
                         <h3 className="font-display font-bold text-3xl text-muay-dim uppercase mb-12 text-center">
-                            Generic Gyms <span className="block text-muay-dim/50 text-sm tracking-widest mt-2">(Fitness)</span>
+                            {t('comparison.generic_title')} <span className="block text-muay-dim/50 text-sm tracking-widest mt-2">{t('comparison.generic_sub')}</span>
                         </h3>
 
                         <div className="space-y-8">
@@ -1089,6 +1123,7 @@ export const Home = () => {
     return (
         <>
             <Hero />
+            <TrustedPartnersMarquee />
             <Marquee />
             <DualSection />
             <FightersGrid />

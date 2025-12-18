@@ -73,40 +73,43 @@ const FlagAustralia = () => (
     </svg>
 );
 
-const testimonials = [
-    {
-        text: "Old school style of training with long runs in the morning, shorter runs in the afternoon. You get a decent amount of attention from the padholders and they'll match you well if you're wanting to fight.",
-        author: "James W.",
-        country: "UK",
-        flag: <FlagUK />,
-    },
-    {
-        text: "I was a beginner at Muay Thai and they made me feel so welcome, had so much patience teaching me. They train many Muay Thai winners and are masters at the art. Highly recommend.",
-        author: "Sarah L.",
-        country: "USA",
-        flag: <FlagUSA />,
-    },
-    {
-        text: "Family oriented, family based! The training is authentic!! Son did a 4-week training, the amount he learnt and progressed in such a small time frame, is outstanding.",
-        author: "Maria G.",
-        country: "USA",
-        flag: <FlagUSA />,
-    },
-    {
-        text: "Took 10 private lessons, really good trainers, great facilities, they change the trainers each day so you are always learning something new. Lots of professional fighters train at the gym.",
-        author: "David R.",
-        country: "Canada",
-        flag: <FlagCanada />,
-    },
-    {
-        text: "The conditioning is brutal, but the technique instruction is world-class. Authentic experience, deep roots in Thailand's fighting culture. Best gym in Bangkok.",
-        author: "Kenji Y.",
-        country: "Japan",
-        flag: <FlagJapan />,
-    }
-];
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const TestimonialSlider = () => {
+    const { t } = useLanguage();
+
+    const testimonials = [
+        {
+            text: t('testimonials.review_1'),
+            author: "James W.",
+            country: "UK",
+            flag: <FlagUK />,
+        },
+        {
+            text: t('testimonials.review_2'),
+            author: "Sarah L.",
+            country: "USA",
+            flag: <FlagUSA />,
+        },
+        {
+            text: t('testimonials.review_3'),
+            author: "Maria G.",
+            country: "USA",
+            flag: <FlagUSA />,
+        },
+        {
+            text: t('testimonials.review_4'),
+            author: "David R.",
+            country: "Canada",
+            flag: <FlagCanada />,
+        },
+        {
+            text: t('testimonials.review_5'),
+            author: "Kenji Y.",
+            country: "Japan",
+            flag: <FlagJapan />,
+        }
+    ];
     const containerRef = useRef<HTMLElement>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const [isPaused, setIsPaused] = useState(false);
@@ -156,7 +159,7 @@ export const TestimonialSlider = () => {
             <div className="max-w-7xl mx-auto px-6 mb-12 flex items-end justify-between">
                 <div>
                     <h2 className="font-display font-bold text-3xl md:text-4xl text-muay-bone uppercase mb-2">
-                        What People Say
+                        {t('testimonials.title')}
                     </h2>
                     <div className="w-16 h-1 bg-muay-red mb-6" />
                 </div>

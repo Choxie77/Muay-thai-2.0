@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Trophy, Users, Shield, MapPin } from 'lucide-react';
+import { ArrowRight, Trophy, Users, Shield, MapPin, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string }) => (
     <div className="mb-12 border-l-4 border-muay-red pl-6">
@@ -26,8 +27,9 @@ const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string })
 );
 
 const About = () => {
+    const { t } = useLanguage();
     return (
-        <div className="pt-24 min-h-screen bg-muay-black text-muay-bone overflow-hidden">
+        <div className="pt-24 min-h-screen bg-transparent text-muay-bone overflow-hidden">
             {/* Header Section */}
             <section className="relative py-24 px-6 border-b border-muay-bone/10">
                 <div className="absolute inset-0 z-0 opacity-20">
@@ -40,8 +42,8 @@ const About = () => {
                         transition={{ duration: 0.8 }}
                         className="font-display font-bold text-5xl md:text-7xl uppercase mb-6"
                     >
-                        Authentic Thai Boxing <br />
-                        <span className="text-muay-red">In the Heart of Bangkok</span>
+                        {t('about.title_1')} <br />
+                        <span className="text-muay-red">{t('about.title_2')}</span>
                     </motion.h1>
                 </div>
             </section>
@@ -57,14 +59,14 @@ const About = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <SectionHeader title="A Living History" subtitle="Since 1965" />
+                        <SectionHeader title={t('about.history_title')} subtitle={t('about.history_sub')} />
                         <div className="flex flex-col md:flex-row gap-12 items-start">
                             <div className="flex-1">
                                 <p className="font-sans text-muay-dim text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-display first-letter:text-muay-red first-letter:mr-2 first-letter:float-left">
-                                    Walking into Sasiprapa Gym is walking into history. Founded in 1965 by Chanai Ponsupha, a decorated military officer, we have stood the test of time as one of Bangkok’s longest-running Muay Thai academies.
+                                    {t('about.history_text_1')}
                                 </p>
                                 <p className="font-sans text-muay-dim text-lg leading-relaxed">
-                                    For over half a century, we have transformed beginners into experts and fighters into champions. The walls here have absorbed the sweat and spirit of thousands who came before you.
+                                    {t('about.history_text_2')}
                                 </p>
                             </div>
 
@@ -74,7 +76,7 @@ const About = () => {
                                 <div className="absolute top-4 left-4 w-full h-full border border-muay-red/20 bg-muay-charcoal/50 z-10 transform rotate-2 transition-transform duration-500 group-hover:rotate-3"></div>
                                 <div className="relative z-20 overflow-hidden sepia-[.5] brightness-90 contrast-125 group-hover:sepia-0 group-hover:brightness-100 transition-all duration-700">
                                     <img
-                                        src="https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?q=80&w=2000&auto=format&fit=crop"
+                                        src="/images/vintage-history.png"
                                         alt="Vintage style Muay Thai fighters"
                                         loading="lazy"
                                         decoding="async"
@@ -85,7 +87,7 @@ const About = () => {
                                     <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-40 mix-blend-overlay pointer-events-none"></div>
                                 </div>
                                 <div className="absolute -bottom-6 -right-6 text-muay-red font-handwriting text-2xl -rotate-12 opacity-80">
-                                    Circa 1965
+                                    {t('about.image_tag')}
                                 </div>
                             </div>
                         </div>
@@ -105,7 +107,7 @@ const About = () => {
                             <div className="order-2 md:order-1 relative">
                                 <div className="aspect-[4/5] relative overflow-hidden grayscale contrast-110 border-l-4 border-muay-red">
                                     <img
-                                        src="https://images.unsplash.com/photo-1544367563-12123d8965cd?q=80&w=2070&auto=format&fit=crop"
+                                        src="/images/ritual-respect.png"
                                         alt="Respect and Tradition"
                                         loading="lazy"
                                         decoding="async"
@@ -116,12 +118,12 @@ const About = () => {
                             </div>
 
                             <div className="order-1 md:order-2">
-                                <SectionHeader title="Bridging Cultures" subtitle="Muay Thai For Everyone" />
+                                <SectionHeader title={t('about.philosophy_title')} subtitle={t('about.philosophy_sub')} />
                                 <p className="font-sans text-muay-dim text-lg leading-relaxed mb-6">
-                                    While we are deeply rooted in Thai tradition, Sasiprapa was one of the first authentic gyms in Bangkok to open its doors to international students. We believe Muay Thai is for everyone.
+                                    {t('about.philosophy_text')}
                                 </p>
                                 <div className="pl-6 border-l border-muay-bone/20 italic text-muay-bone/60">
-                                    "Whether you are a professional fighter looking to sharpen your clinch game or a beginner wanting to get fit, you join a family."
+                                    {t('about.quote')}
                                 </div>
                             </div>
                         </div>
@@ -133,12 +135,12 @@ const About = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <SectionHeader title="The Sasiprapa Standard" subtitle="Excellence" />
+                        <SectionHeader title={t('about.standard_title')} subtitle={t('about.standard_sub')} />
                         <div className="mb-12 relative h-[400px] w-full overflow-hidden group">
                             {/* Parallax-ish Image */}
                             <div className="absolute inset-0 bg-muay-black">
                                 <img
-                                    src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=2069&auto=format&fit=crop"
+                                    src="/images/gym-atmosphere.png"
                                     alt="Gym Atmosphere"
                                     loading="lazy"
                                     decoding="async"
@@ -149,10 +151,10 @@ const About = () => {
                             {/* Text Overlay */}
                             <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-black/20 backdrop-blur-[1px]">
                                 <h3 className="font-display font-bold text-4xl md:text-6xl text-transparent stroke-text uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity duration-500">
-                                    Old School <span className="text-muay-red">Toughness</span>
+                                    {t('about.toughness_1')} <span className="text-muay-red">{t('about.toughness_2')}</span>
                                 </h3>
                                 <p className="font-sans text-muay-bone text-lg md:text-xl max-w-2xl leading-relaxed drop-shadow-md">
-                                    Located in the Bang Kapi district, our gym maintains the open-air atmosphere that breeds mental resilience. Under the guidance of head trainer Thakoon Ponsupha, we maintain the standard that earned us the 2007 Gym of the Year award.
+                                    {t('about.standard_text')}
                                 </p>
                             </div>
                         </div>
@@ -160,7 +162,7 @@ const About = () => {
                         <div className="flex justify-center">
                             <Link to="/booking">
                                 <button className="px-12 py-5 bg-muay-red text-white font-display font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-muay-red transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
-                                    Inherit The Lineage
+                                    {t('about.cta')}
                                 </button>
                             </Link>
                         </div>
@@ -177,57 +179,57 @@ const About = () => {
                         className="bg-muay-charcoal p-8 border border-muay-bone/10 sticky top-32"
                     >
                         <h3 className="font-display font-bold text-2xl uppercase mb-8 pb-4 border-b border-muay-bone/10">
-                            Gym Facts
+                            {t('about.facts_title')}
                         </h3>
 
                         <ul className="space-y-8">
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Clock size={16} /> Founded
+                                    <Clock size={16} /> {t('about.fact_founded_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">1965 (Originally as Suan Miskwan)</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_founded_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Users size={16} /> Founder
+                                    <Users size={16} /> {t('about.fact_founder_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Grand Master Chanai Ponsupha</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_founder_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Shield size={16} /> Current Owner
+                                    <Shield size={16} /> {t('about.fact_owner_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Thakoon Ponsupha (2nd Generation)</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_owner_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <MapPin size={16} /> Location
+                                    <MapPin size={16} /> {t('about.fact_location_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Bang Kapi, Bangkok</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_location_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Users size={16} /> Famous Alumni
+                                    <Users size={16} /> {t('about.fact_alumni_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Malaipet Sasiprapa, Rungravee Sasiprapa, Nongmoon Chomphuthong</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_alumni_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Trophy size={16} /> Awards
+                                    <Trophy size={16} /> {t('about.fact_awards_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Official "Gym of the Year" (2007)</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_awards_val')}</div>
                             </li>
 
                             <li className="group">
                                 <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
-                                    <Users size={16} /> Signature Style
+                                    <Users size={16} /> {t('about.fact_style_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">Known for strong Clinch & Knee techniques and aggressive forward pressure.</div>
+                                <div className="text-muay-bone font-sans">{t('about.fact_style_val')}</div>
                             </li>
                         </ul>
                     </motion.div>
@@ -237,7 +239,5 @@ const About = () => {
         </div>
     );
 };
-
-import { Clock } from 'lucide-react';
 
 export default About;
