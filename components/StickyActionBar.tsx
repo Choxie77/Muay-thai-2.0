@@ -1,0 +1,50 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+export const StickyActionBar = () => {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsVisible(true);
+        }, 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    return (
+        <AnimatePresence>
+            {isVisible && (
+                <motion.div
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "100%" }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className="fixed bottom-0 left-0 right-0 z-[999] md:hidden h-16 flex shadow-[0_-4px_20px_rgba(0,0,0,0.4)]"
+                >
+                    <div className="absolute inset-0 backdrop-blur-[10px] -z-10" />
+
+                    {/* Left Button: WhatsApp */}
+                    <a
+                        href="https://wa.me/66812345678" // Placeholder number
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 bg-muay-charcoal/90 text-muay-bone font-sans font-medium text-sm hover:bg-muay-charcoal transition-colors active:bg-muay-black"
+                    >
+                        <MessageCircle className="w-5 h-5 text-[#25D366] fill-[#25D366]/20" />
+                        <span>Chat on WhatsApp</span>
+                    </a>
+
+                    {/* Right Button: Book Now */}
+                    <Link
+                        to="/book"
+                        className="flex-1 flex items-center justify-center bg-muay-red/90 text-white font-display font-bold text-lg uppercase tracking-wider hover:bg-muay-red transition-colors active:bg-red-700"
+                    >
+                        Book Now
+                    </Link>
+                </motion.div>
+            )}
+        </AnimatePresence>
+    );
+};
