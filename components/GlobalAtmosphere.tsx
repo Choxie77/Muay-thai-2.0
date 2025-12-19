@@ -20,7 +20,7 @@ export const GlobalAtmosphere = () => {
             <div
                 className="absolute inset-0 w-full h-full"
                 style={{
-                    background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                    background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
                 }}
             />
         </div>

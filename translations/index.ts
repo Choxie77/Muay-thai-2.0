@@ -6,6 +6,7 @@ export const translations = {
             living: "Living in Bangkok",
             fighters: "Fighters",
             history: "History",
+            visa: "Visa Assessment",
             book: "Book Now"
         },
         hero: {
@@ -312,11 +313,45 @@ export const translations = {
             placeholder_name: "ENTER FULL NAME...",
             label_location: "Current Location",
             placeholder_location: "CITY, COUNTRY...",
-            label_purpose: "Purpose of Stay",
-            purpose_remote: "Remote Work",
-            purpose_career: "Muay Thai Career",
-            purpose_fitness: "Fitness & Culture",
+
+            q_nationality: "What is your nationality?",
+            q_purpose: "What is your main purpose for staying in Thailand?",
+            purpose_remote: "Remote Work / Digital Nomad",
+            purpose_muaythai: "Muay Thai Training & Competition",
+            purpose_leisure: "Leisure & Fitness",
+
+            q_duration: "How long do you plan to stay?",
+            duration_short: "Under 3 Months",
+            duration_medium: "3 - 6 Months",
+            duration_long: "6 - 12 Months",
+            duration_extended: "More than 1 Year",
+
+            q_in_thailand: "Are you currently inside Thailand?",
+            yes: "Yes",
+            no: "No",
+
+            q_remote_job: "Do you have a remote job or income source outside Thailand?",
+
             btn_submit: "Initialize Verification",
+            btn_next: "Next Question",
+            btn_back: "Previous",
+            btn_restart: "Restart Protocol",
+
+            result_loading: "Analyzing Qualifications...",
+            result_ready: "Protocol Complete: Assessment Ready",
+
+            recommendation: "Recommended Visa Strategy",
+            dtv_title: "Destination Thailand Visa (DTV)",
+            dtv_desc: "Highly Recommended. Based on your remote work status and long-term plans, the DTV offers the best flexibility for up to 5 years (180 days per entry).",
+            ed_title: "Education Visa (ED)",
+            ed_desc: "Recommended. Ideal for 6-12 month stays focused on Muay Thai mastery. We handle all Ministry of Education documentation.",
+            tourist_title: "Tourist Visa / Visa Exempt",
+            tourist_desc: "For short-term stays. You can train with us for up to 60-90 days using standard entry protocols.",
+
+            next_steps: "Next Steps",
+            cta_book: "Book Your Camp Package",
+            cta_consult: "Talk to a Visa Specialist",
+
             footer_security: "Data handled under security protocol TH-S-2284"
         },
         footer: {
@@ -379,6 +414,7 @@ export const translations = {
             living: "Жизнь в Бангкоке",
             fighters: "Бойцы",
             history: "История",
+            visa: "Виза",
             book: "Забронировать"
         },
         hero: {
@@ -685,11 +721,45 @@ export const translations = {
             placeholder_name: "ВВЕДИТЕ ПОЛНОЕ ИМЯ...",
             label_location: "Текущее местоположение",
             placeholder_location: "ГОРОД, СТРАНА...",
-            label_purpose: "Цель пребывания",
-            purpose_remote: "Удаленная работа",
-            purpose_career: "Карьера в Муай Тай",
-            purpose_fitness: "Фитнес и культура",
+
+            q_nationality: "Ваше гражданство?",
+            q_purpose: "Какова ваша основная цель пребывания в Таиланде?",
+            purpose_remote: "Удаленная работа / Цифровой кочевник",
+            purpose_muaythai: "Тренировки Муай Тай и соревнования",
+            purpose_leisure: "Отдых и фитнес",
+
+            q_duration: "Как долго вы планируете оставаться?",
+            duration_short: "Менее 3 месяцев",
+            duration_medium: "3 - 6 месяцев",
+            duration_long: "6 - 12 месяцев",
+            duration_extended: "Более 1 года",
+
+            q_in_thailand: "Вы сейчас находитесь в Таиланде?",
+            yes: "Да",
+            no: "Нет",
+
+            q_remote_job: "У вас есть удаленная работа или источник дохода за пределами Таиланда?",
+
             btn_submit: "Начать проверку",
+            btn_next: "Следующий вопрос",
+            btn_back: "Назад",
+            btn_restart: "Начать заново",
+
+            result_loading: "Анализ квалификации...",
+            result_ready: "Протокол завершен: Результат готов",
+
+            recommendation: "Рекомендуемая визовая стратегия",
+            dtv_title: "Виза DTV (Destination Thailand Visa)",
+            dtv_desc: "Настоятельно рекомендуется. Основываясь на вашей удаленной работе и долгосрочных планах, DTV предлагает лучшую гибкость на срок до 5 лет.",
+            ed_title: "Образовательная виза (ED)",
+            ed_desc: "Рекомендуется. Идеально для пребывания от 6 до 12 месяцев с фокусом на Муай Тай. Мы берем на себя все документы для Министерства образования.",
+            tourist_title: "Туристическая виза",
+            tourist_desc: "Для краткосрочного пребывания. Вы можете тренироваться у нас до 60-90 дней по стандартным протоколам въезда.",
+
+            next_steps: "Дальнейшие шаги",
+            cta_book: "Забронировать пакет обучения",
+            cta_consult: "Связаться с визовым специалистом",
+
             footer_security: "Данные обрабатываются согласно протоколу безопасности TH-S-2284"
         },
         footer: {
@@ -752,6 +822,7 @@ export const translations = {
             living: "曼谷生活",
             fighters: "拳手",
             history: "历史",
+            visa: "签证评估",
             book: "立即预订"
         },
         hero: {

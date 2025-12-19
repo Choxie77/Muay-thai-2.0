@@ -39,7 +39,7 @@ const AppContent = () => {
           <Route path="/about" element={<About />} />
           <Route path="/book" element={<BookingPage />} />
           <Route path="/living-in-bangkok" element={<LivingInBangkok />} />
-          <Route path="/visa-eligibility" element={<VisaAssessment />} />
+          <Route path="/visa-assessment" element={<VisaAssessment />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

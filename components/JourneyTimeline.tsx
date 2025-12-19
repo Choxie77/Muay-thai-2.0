@@ -13,21 +13,21 @@ export const JourneyTimeline = () => {
             title: t('timeline.step_1_title'),
             subtitle: t('timeline.step_1_sub'),
             description: t('timeline.step_1_desc'),
-            image: "/images/journey_foundation.png"
+            image: "/images/journey-foundation.png"
         },
         {
             month: "02",
             title: t('timeline.step_2_title'),
             subtitle: t('timeline.step_2_sub'),
             description: t('timeline.step_2_desc'),
-            image: "/images/journey_craft.png"
+            image: "/images/journey-craft.png"
         },
         {
             month: "03",
             title: t('timeline.step_3_title'),
             subtitle: t('timeline.step_3_sub'),
             description: t('timeline.step_3_desc'),
-            image: "/images/journey_warrior.png"
+            image: "/images/journey-warrior.png"
         }
     ];
     const containerRef = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ export const JourneyTimeline = () => {
             ref={containerRef}
             className="py-24 bg-muay-black relative overflow-hidden"
             style={{
-                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
             }}
         >
             <div className="max-w-7xl mx-auto px-6">

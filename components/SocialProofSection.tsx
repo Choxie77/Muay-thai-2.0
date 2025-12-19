@@ -8,11 +8,11 @@ const socialImages = [
     '/images/social-selfie.png',
     '/images/social-training.png',
     '/images/social-group.png',
-    '/images/social-group.png',
+    '/images/social-gym-class.jpg',
     '/images/social-selfie.png',
     '/images/social-training.png',
     '/images/social-group.png',
-    '/images/social-community.png',
+    '/images/social-sparring.png',
 ];
 
 export const SocialProofSection = () => {
@@ -21,7 +21,7 @@ export const SocialProofSection = () => {
         <section
             className="py-24 bg-muay-black relative border-t border-muay-bone/10 overflow-hidden"
             style={{
-                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
             }}
         >
             <div className="max-w-7xl mx-auto px-6 mb-16">

@@ -406,7 +406,7 @@ const BookingPage = () => {
         <div
             className="min-h-screen bg-muay-black pt-32 pb-24 px-6 relative overflow-hidden"
             style={{
-                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
             }}
         >
             {/* Background Gradients */}
@@ -425,7 +425,7 @@ const BookingPage = () => {
                 />
             </div>
 
-            <div className="container mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
+            <div className="w-full max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">
                 <div className="lg:col-span-2 space-y-8">
 
                     {/* Main Content Render Logic */}
@@ -555,7 +555,7 @@ const BookingPage = () => {
                                 </h3>
 
                                 {bookingData.category === 'camp' ? (
-                                    <div className="space-y-10">
+                                    <>
                                         {/* Date Selection */}
                                         <div className="grid grid-cols-1 gap-6">
                                             <div className="flex justify-between items-end">
@@ -635,9 +635,9 @@ const BookingPage = () => {
                                         </div>
 
                                         {/* Add-Ons */}
-                                        <div>
+                                        <div className="mt-8">
                                             <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-4">{t('booking.addons_label')}</label>
-                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                 {addOnOptions.map(option => (
                                                     <div
                                                         key={option.id}
@@ -655,184 +655,184 @@ const BookingPage = () => {
                                                 ))}
                                             </div>
                                         </div>
-                                    </div>
-                                ) : (
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                        <div>
-                                            <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-3">{t('booking.date_label')}</label>
-                                            <div className="relative">
-                                                <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-muay-red" size={20} />
-                                                <input
-                                                    type="date"
-                                                    required
-                                                    value={bookingData.date}
-                                                    onClick={(e) => e.currentTarget.showPicker()}
-                                                    style={{ colorScheme: 'dark' }}
-                                                    onChange={(e) => setBookingData({ ...bookingData, date: e.target.value })}
-                                                    className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-red outline-none transition-colors appearance-none cursor-pointer"
-                                                />
+                                    </>
+                                        ) : (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                            <div>
+                                                <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-3">{t('booking.date_label')}</label>
+                                                <div className="relative">
+                                                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-muay-red" size={20} />
+                                                    <input
+                                                        type="date"
+                                                        required
+                                                        value={bookingData.date}
+                                                        onClick={(e) => e.currentTarget.showPicker()}
+                                                        style={{ colorScheme: 'dark' }}
+                                                        onChange={(e) => setBookingData({ ...bookingData, date: e.target.value })}
+                                                        className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-red outline-none transition-colors appearance-none cursor-pointer"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-3">{t('booking.time_label')}</label>
+                                                <div className="grid grid-cols-2 gap-3">
+                                                    {timeSlots.map(time => (
+                                                        <button
+                                                            key={time}
+                                                            type="button"
+                                                            onClick={() => setBookingData({ ...bookingData, time })}
+                                                            className={`py-3 border text-sm font-sans transition-all ${bookingData.time === time ? 'bg-muay-gradient text-white border-transparent' : 'border-muay-bone/10 text-muay-bone hover:border-muay-bone/30'}`}
+                                                        >
+                                                            {time}
+                                                        </button>
+                                                    ))}
+                                                </div>
                                             </div>
                                         </div>
-                                        <div>
-                                            <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-3">{t('booking.time_label')}</label>
-                                            <div className="grid grid-cols-2 gap-3">
-                                                {timeSlots.map(time => (
-                                                    <button
-                                                        key={time}
-                                                        type="button"
-                                                        onClick={() => setBookingData({ ...bookingData, time })}
-                                                        className={`py-3 border text-sm font-sans transition-all ${bookingData.time === time ? 'bg-muay-gradient text-white border-transparent' : 'border-muay-bone/10 text-muay-bone hover:border-muay-bone/30'}`}
-                                                    >
-                                                        {time}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
                                 )}
-                            </motion.div>
+                                    </motion.div>
                         )}
 
-                        {step === 4 && (
-                            <motion.div
-                                key="step4"
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                            >
-                                <h3 className="font-display font-bold text-2xl text-muay-bone uppercase mb-8 flex items-center gap-3">
-                                    <span className="w-8 h-8 rounded-full bg-muay-gradient text-white flex items-center justify-center text-sm">4</span>
-                                    {t('booking.step_4_title')}
-                                </h3>
-                                <div className="space-y-6">
-                                    <div>
-                                        <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_name')}</label>
-                                        <div className="relative">
-                                            <User className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors ${!errors.name && bookingData.name ? 'text-green-500' : 'text-muay-red'}`} size={20} />
-                                            <input
-                                                type="text"
-                                                name="name"
-                                                placeholder={t('booking.placeholder_name')}
-                                                required
-                                                value={bookingData.name}
-                                                onChange={handleInputChange}
-                                                onBlur={handleBlur}
-                                                className={`w-full bg-muay-black/50 border py-4 pl-12 pr-12 text-muay-bone outline-none transition-colors ${errors.name && touched.name
-                                                    ? 'border-red-500 focus:border-red-500'
-                                                    : !errors.name && bookingData.name
-                                                        ? 'border-green-500/50 focus:border-green-500'
-                                                        : 'border-muay-bone/10 focus:border-muay-red'
-                                                    }`}
-                                            />
-                                            {!errors.name && bookingData.name && (
-                                                <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
-                                            )}
-                                        </div>
-                                        {errors.name && touched.name && (
-                                            <p className="mt-2 text-xs text-red-500 font-sans">{errors.name}</p>
-                                        )}
-                                    </div>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        <div>
-                                            <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_email')}</label>
-                                            <div className="relative">
-                                                <input
-                                                    type="email"
-                                                    name="email"
-                                                    placeholder="john@example.com"
-                                                    required
-                                                    value={bookingData.email}
-                                                    onChange={handleInputChange}
-                                                    onBlur={handleBlur}
-                                                    className={`w-full bg-muay-black/50 border py-4 pl-4 pr-12 text-muay-bone outline-none transition-colors ${errors.email && touched.email
-                                                        ? 'border-red-500 focus:border-red-500'
-                                                        : !errors.email && bookingData.email
-                                                            ? 'border-green-500/50 focus:border-green-500'
-                                                            : 'border-muay-bone/10 focus:border-muay-red'
-                                                        }`}
-                                                />
-                                                {!errors.email && bookingData.email && (
-                                                    <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
+                                {step === 4 && (
+                                    <motion.div
+                                        key="step4"
+                                        initial={{ opacity: 0, x: 20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: -20 }}
+                                    >
+                                        <h3 className="font-display font-bold text-2xl text-muay-bone uppercase mb-8 flex items-center gap-3">
+                                            <span className="w-8 h-8 rounded-full bg-muay-gradient text-white flex items-center justify-center text-sm">4</span>
+                                            {t('booking.step_4_title')}
+                                        </h3>
+                                        <div className="space-y-6">
+                                            <div>
+                                                <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_name')}</label>
+                                                <div className="relative">
+                                                    <User className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors ${!errors.name && bookingData.name ? 'text-green-500' : 'text-muay-red'}`} size={20} />
+                                                    <input
+                                                        type="text"
+                                                        name="name"
+                                                        placeholder={t('booking.placeholder_name')}
+                                                        required
+                                                        value={bookingData.name}
+                                                        onChange={handleInputChange}
+                                                        onBlur={handleBlur}
+                                                        className={`w-full bg-muay-black/50 border py-4 pl-12 pr-12 text-muay-bone outline-none transition-colors ${errors.name && touched.name
+                                                            ? 'border-red-500 focus:border-red-500'
+                                                            : !errors.name && bookingData.name
+                                                                ? 'border-green-500/50 focus:border-green-500'
+                                                                : 'border-muay-bone/10 focus:border-muay-red'
+                                                            }`}
+                                                    />
+                                                    {!errors.name && bookingData.name && (
+                                                        <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
+                                                    )}
+                                                </div>
+                                                {errors.name && touched.name && (
+                                                    <p className="mt-2 text-xs text-red-500 font-sans">{errors.name}</p>
                                                 )}
                                             </div>
-                                            {errors.email && touched.email && (
-                                                <p className="mt-2 text-xs text-red-500 font-sans">{errors.email}</p>
-                                            )}
-                                        </div>
-                                        <div>
-                                            <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_phone')}</label>
-                                            <div className="relative">
-                                                <input
-                                                    type="tel"
-                                                    name="phone"
-                                                    placeholder="+66 81 234 5678"
-                                                    required
-                                                    value={bookingData.phone}
-                                                    onChange={handleInputChange}
-                                                    onBlur={handleBlur}
-                                                    className={`w-full bg-muay-black/50 border py-4 pl-4 pr-12 text-muay-bone outline-none transition-colors ${errors.phone && touched.phone
-                                                        ? 'border-red-500 focus:border-red-500'
-                                                        : !errors.phone && bookingData.phone
-                                                            ? 'border-green-500/50 focus:border-green-500'
-                                                            : 'border-muay-bone/10 focus:border-muay-red'
-                                                        }`}
-                                                />
-                                                {!errors.phone && bookingData.phone && (
-                                                    <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
-                                                )}
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                <div>
+                                                    <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_email')}</label>
+                                                    <div className="relative">
+                                                        <input
+                                                            type="email"
+                                                            name="email"
+                                                            placeholder="john@example.com"
+                                                            required
+                                                            value={bookingData.email}
+                                                            onChange={handleInputChange}
+                                                            onBlur={handleBlur}
+                                                            className={`w-full bg-muay-black/50 border py-4 pl-4 pr-12 text-muay-bone outline-none transition-colors ${errors.email && touched.email
+                                                                ? 'border-red-500 focus:border-red-500'
+                                                                : !errors.email && bookingData.email
+                                                                    ? 'border-green-500/50 focus:border-green-500'
+                                                                    : 'border-muay-bone/10 focus:border-muay-red'
+                                                                }`}
+                                                        />
+                                                        {!errors.email && bookingData.email && (
+                                                            <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
+                                                        )}
+                                                    </div>
+                                                    {errors.email && touched.email && (
+                                                        <p className="mt-2 text-xs text-red-500 font-sans">{errors.email}</p>
+                                                    )}
+                                                </div>
+                                                <div>
+                                                    <label className="block font-sans text-muay-dim text-sm uppercase tracking-widest mb-2">{t('booking.label_phone')}</label>
+                                                    <div className="relative">
+                                                        <input
+                                                            type="tel"
+                                                            name="phone"
+                                                            placeholder="+66 81 234 5678"
+                                                            required
+                                                            value={bookingData.phone}
+                                                            onChange={handleInputChange}
+                                                            onBlur={handleBlur}
+                                                            className={`w-full bg-muay-black/50 border py-4 pl-4 pr-12 text-muay-bone outline-none transition-colors ${errors.phone && touched.phone
+                                                                ? 'border-red-500 focus:border-red-500'
+                                                                : !errors.phone && bookingData.phone
+                                                                    ? 'border-green-500/50 focus:border-green-500'
+                                                                    : 'border-muay-bone/10 focus:border-muay-red'
+                                                                }`}
+                                                        />
+                                                        {!errors.phone && bookingData.phone && (
+                                                            <CheckCircle className="absolute right-4 top-1/2 -translate-y-1/2 text-green-500" size={20} />
+                                                        )}
+                                                    </div>
+                                                    {errors.phone && touched.phone && (
+                                                        <p className="mt-2 text-xs text-red-500 font-sans">{errors.phone}</p>
+                                                    )}
+                                                </div>
                                             </div>
-                                            {errors.phone && touched.phone && (
-                                                <p className="mt-2 text-xs text-red-500 font-sans">{errors.phone}</p>
-                                            )}
                                         </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        )}
+                                    </motion.div>
+                                )}
 
-                    </AnimatePresence >
+                            </AnimatePresence >
 
                     {/* Navigation Buttons */}
-                    {
-                        !isSuccess && (
-                            <div className="flex justify-between mt-12 pt-8 border-t border-muay-bone/10">
-                                <button
-                                    onClick={handleBack}
-                                    disabled={step === 1 && !bookingData.category}
-                                    className={`flex items-center gap-2 font-display font-bold uppercase tracking-wider transition-colors ${step === 1 && !bookingData.category ? 'opacity-0 pointer-events-none' : 'text-muay-dim hover:text-muay-bone'}`}
-                                >
-                                    <ArrowLeft size={20} /> {t('booking.btn_back')}
-                                </button>
+                        {
+                            !isSuccess && (
+                                <div className="flex justify-between mt-12 pt-8 border-t border-muay-bone/10">
+                                    <button
+                                        onClick={handleBack}
+                                        disabled={step === 1 && !bookingData.category}
+                                        className={`flex items-center gap-2 font-display font-bold uppercase tracking-wider transition-colors ${step === 1 && !bookingData.category ? 'opacity-0 pointer-events-none' : 'text-muay-dim hover:text-muay-bone'}`}
+                                    >
+                                        <ArrowLeft size={20} /> {t('booking.btn_back')}
+                                    </button>
 
-                                {step < 4 ? (
-                                    <button
-                                        onClick={handleNext}
-                                        disabled={
-                                            (step === 1 && !bookingData.category) ||
-                                            (step === 2 && !bookingData.classType) ||
-                                            (step === 3 && bookingData.category === 'camp' && !bookingData.date) ||
-                                            (step === 3 && bookingData.category === 'daily' && (!bookingData.date || !bookingData.time))
-                                        }
-                                        className="flex items-center gap-2 bg-muay-bone text-muay-black px-8 py-3 font-display font-bold uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                                    >
-                                        {t('booking.btn_next')} <ArrowRight size={20} />
-                                    </button>
-                                ) : (
-                                    <button
-                                        onClick={handleSubmit}
-                                        disabled={isSubmitting || !isFormValid}
-                                        className={`flex items-center gap-2 px-8 py-3 font-display font-bold uppercase tracking-wider transition-all
+                                    {step < 4 ? (
+                                        <button
+                                            onClick={handleNext}
+                                            disabled={
+                                                (step === 1 && !bookingData.category) ||
+                                                (step === 2 && !bookingData.classType) ||
+                                                (step === 3 && bookingData.category === 'camp' && !bookingData.date) ||
+                                                (step === 3 && bookingData.category === 'daily' && (!bookingData.date || !bookingData.time))
+                                            }
+                                            className="flex items-center gap-2 bg-muay-bone text-muay-black px-8 py-3 font-display font-bold uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                        >
+                                            {t('booking.btn_next')} <ArrowRight size={20} />
+                                        </button>
+                                    ) : (
+                                        <button
+                                            onClick={handleSubmit}
+                                            disabled={isSubmitting || !isFormValid}
+                                            className={`flex items-center gap-2 px-8 py-3 font-display font-bold uppercase tracking-wider transition-all
                                         ${isSubmitting || !isFormValid
-                                                ? 'bg-muay-charcoal text-muay-dim opacity-50 cursor-not-allowed'
-                                                : 'bg-muay-gradient text-white hover:brightness-110 animate-pulse shadow-[0_0_20px_rgba(220,38,38,0.5)]'
-                                            }`}
-                                    >
-                                        {isSubmitting ? t('booking.btn_processing') : `${t('booking.btn_confirm')} (${bookingData.totalPrice > 0 ? convertPrice(bookingData.totalPrice) + ' ' + currency : 'Booking'})`}
-                                    </button>
-                                )}
-                            </div>
-                        )
-                    }
+                                                    ? 'bg-muay-charcoal text-muay-dim opacity-50 cursor-not-allowed'
+                                                    : 'bg-muay-gradient text-white hover:brightness-110 animate-pulse shadow-[0_0_20px_rgba(220,38,38,0.5)]'
+                                                }`}
+                                        >
+                                            {isSubmitting ? t('booking.btn_processing') : `${t('booking.btn_confirm')} (${bookingData.totalPrice > 0 ? convertPrice(bookingData.totalPrice) + ' ' + currency : 'Booking'})`}
+                                        </button>
+                                    )}
+                                </div>
+                            )
+                        }
                 </div >
 
 

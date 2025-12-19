@@ -9,7 +9,7 @@ export const NotFound = () => {
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
                 <img
-                    src="/images/knockout_bg.png"
+                    src="/images/knockout-bg.png"
                     alt="Muay Thai Knockout"
                     className="w-full h-full object-cover filter grayscale contrast-125 brightness-75"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}

@@ -24,7 +24,7 @@ export const TrustedPartnersMarquee = () => {
                         key={i}
                         src={logo}
                         alt="Trusted Partner"
-                        className="h-12 w-auto object-contain mx-12 opacity-50 hover:opacity-100 transition-opacity duration-300"
+                        className="h-14 w-auto object-contain mx-16 opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-pointer"
                         onError={(e) => { e.currentTarget.style.display = 'none'; }}
                     />
                 ))}

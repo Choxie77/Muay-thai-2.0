@@ -29,7 +29,7 @@ export const Navbar = () => {
     const navItems = [
         { label: t('nav.camp'), to: '/#packages' },
         { label: t('nav.living'), to: '/living-in-bangkok' },
-        { label: t('nav.fighters'), to: '/#fighters' },
+        { label: t('nav.visa'), to: '/visa-assessment' },
         { label: t('nav.history'), to: '/about' },
     ];
 
@@ -44,7 +44,7 @@ export const Navbar = () => {
                 </Link>
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden lg:flex items-center lg:gap-4 xl:gap-8">
                     {navItems.map((item) => (
                         <Link
                             key={item.label}
@@ -82,15 +82,20 @@ export const Navbar = () => {
                             </>
                         )}
                     </div>
-                    <Link to="/book">
+                    <Link to="/book" className="hidden xl:block">
                         <button className="bg-muay-bone text-muay-black px-6 py-2 font-display font-bold text-sm uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all duration-300 skew-x-[-10deg]">
+                            <span className="skew-x-[10deg] inline-block">{t('nav.book')}</span>
+                        </button>
+                    </Link>
+                    <Link to="/book" className="xl:hidden">
+                        <button className="bg-muay-bone text-muay-black px-4 py-2 font-display font-bold text-xs uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all duration-300 skew-x-[-10deg]">
                             <span className="skew-x-[10deg] inline-block">{t('nav.book')}</span>
                         </button>
                     </Link>
                 </div>
 
                 {/* Mobile Language & Toggle */}
-                <div className="flex items-center gap-4 md:hidden">
+                <div className="flex items-center gap-4 lg:hidden">
                     <div className="relative">
                         <button
                             className="text-muay-bone hover:text-white transition-colors"
@@ -132,7 +137,7 @@ export const Navbar = () => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="absolute top-full left-0 right-0 bg-muay-black border-b border-muay-red/20 p-6 flex flex-col gap-4 md:hidden"
+                        className="absolute top-full left-0 right-0 bg-muay-black border-b border-muay-red/20 p-6 flex flex-col gap-4 lg:hidden"
                     >
                         {navItems.map((item) => (
                             <Link

@@ -9,7 +9,12 @@ import { useLanguage } from '../contexts/LanguageContext';
 const LivingInBangkok = () => {
     const { t } = useLanguage();
     return (
-        <div className="min-h-screen bg-transparent pt-32 pb-24">
+        <div
+            className="min-h-screen bg-muay-black pt-32 pb-24"
+            style={{
+                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             <div className="max-w-7xl mx-auto px-6">
                 {/* Hero Header */}
                 <div className="mb-20">
@@ -33,16 +38,14 @@ const LivingInBangkok = () => {
 
                 {/* Visa Section */}
                 <section className="mb-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="order-2 lg:order-1">
-                        <img
-                            src="/images/bangkok_cityscape.png"
-                            alt="Bangkok Cityscape"
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-[600px] object-cover grayscale border border-muay-bone/10"
-                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                        />
-                    </div>
+                    <img
+                        src="/images/bangkok-cityscape.png"
+                        alt="Bangkok Cityscape"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-500 border border-muay-bone/10"
+                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
                     <div className="order-1 lg:order-2">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="w-12 h-[1px] bg-muay-gradient" />
@@ -120,7 +123,7 @@ const LivingInBangkok = () => {
 
                         <div className="w-px h-16 bg-gradient-to-b from-muay-red/0 via-muay-red to-muay-red/0"></div>
 
-                        <Link to="/booking">
+                        <Link to="/book">
                             <button className="group relative px-12 py-5 bg-transparent overflow-hidden transition-all hover:scale-105">
                                 <div className="absolute inset-0 border border-muay-bone/20 group-hover:border-muay-red/50 transition-colors duration-300"></div>
                                 <div className="absolute inset-0 bg-muay-red/10 scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>

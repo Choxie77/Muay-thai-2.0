@@ -32,7 +32,7 @@ const About = () => {
         <div
             className="pt-24 min-h-screen bg-muay-black text-muay-bone overflow-hidden"
             style={{
-                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
             }}
         >
             {/* Header Section */}
@@ -249,7 +249,7 @@ const About = () => {
                         </p>
 
                         <div className="pl-7">
-                            <Link to="/booking">
+                            <Link to="/book">
                                 <button className="px-10 py-5 bg-muay-red text-white font-display font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-muay-red transition-all shadow-lg hover:translate-x-1">
                                     {t('about.cta')}
                                 </button>

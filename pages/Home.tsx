@@ -16,7 +16,9 @@ import {
     Minus,
     ChevronRight,
     Check,
-    X
+    X,
+    Calendar,
+    Users
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -26,6 +28,7 @@ import { NextIntakeBanner } from '../components/NextIntakeBanner';
 import { BookingModal } from '../components/BookingModal';
 import { SocialProofSection } from '../components/SocialProofSection';
 import { TrustedPartnersMarquee } from '../components/TrustedPartnersMarquee';
+import { VideoSelectionModal, ChampionData } from '../components/VideoSelectionModal';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // --- Local Components (can be further split if needed) ---
@@ -110,7 +113,7 @@ const Hero = () => {
                     src="/images/hero-image.png"
                     alt="Muay Thai Fighter executing flying knee"
                     loading="eager"
-                    className="w-full h-full object-cover object-right-top grayscale contrast-125 brightness-75"
+                    className="w-full h-full object-cover object-center md:object-right-top grayscale contrast-125 brightness-75 transition-all duration-500"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
             </motion.div>
@@ -298,7 +301,7 @@ const DualSection = () => {
             <div className="w-full md:w-1/2 relative h-[50vh] md:h-full overflow-hidden group">
                 <div className="absolute inset-0 bg-muay-red/30 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-700" />
                 <img
-                    src="/images/stadium_glory.png"
+                    src="/images/stadium-glory.png"
                     alt="Vintage Muay Thai"
                     loading="lazy"
                     decoding="async"
@@ -349,6 +352,77 @@ const DualSection = () => {
 
 const FightersGrid = () => {
     const { t } = useLanguage();
+    const [selectedChampion, setSelectedChampion] = useState<ChampionData | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const handleOpenModal = (champion: ChampionData) => {
+        setSelectedChampion(champion);
+        setIsModalOpen(true);
+    };
+
+    const fighters: (ChampionData & { nickname: string, img: string, stats: any })[] = [
+        {
+            name: "Malaipet 'The Diamond' Sasiprapa",
+            nickname: t('fighters.saksri_nick'), // Keeping translation key for nickname or using fallback? User prompt implies specific names. Let's use the prompt's name structure but keep nickname field if needed for UI.
+            img: "/images/champion-malaipet.png",
+            stats: { fights: "200+", wins: "150", titles: t('fighters.saksri_title') },
+            highlights: [
+                {
+                    "title": "The Diamond - Career Highlights",
+                    "url": "https://www.youtube.com/watch?v=qAsFH0lDB0s"
+                },
+                {
+                    "title": "vs. Sean Kearney (World Stand Off)",
+                    "url": "https://www.youtube.com/watch?v=9tZ2DH-R6vw"
+                },
+                {
+                    "title": "Lion Fight 23 Main Event",
+                    "url": "https://www.youtube.com/watch?v=TxnnaWBzCJg"
+                }
+            ]
+        },
+        {
+            name: "Rungravee Sasiprapa",
+            nickname: t('fighters.rungravee_nick'),
+            img: "/images/champion-rungravee.png",
+            stats: { fights: "180+", wins: "135", titles: t('fighters.rungravee_title') },
+            highlights: [
+                {
+                    "title": "Aggressive Style Highlights",
+                    "url": "https://www.youtube.com/watch?v=GR2DseUgQ8A"
+                },
+                {
+                    "title": "UK Classic vs. Damien Trainor",
+                    "url": "https://www.youtube.com/watch?v=r8k5NIozGIs"
+                },
+                {
+                    "title": "Training Session with Saenchai",
+                    "url": "https://www.youtube.com/watch?v=02-Ievphgj8"
+                }
+            ]
+        },
+        {
+            name: "Nakrob Fairtex", // formerly Kaensuan Sasiprapa
+            nickname: t('fighters.thongchai_nick'),
+            img: "/images/champion-nakrob.png",
+            stats: { fights: "250+", wins: "190", titles: t('fighters.thongchai_title') },
+            highlights: [
+                {
+                    "title": "Modern Era Highlights",
+                    "url": "https://www.youtube.com/watch?v=VRcWDwgAToU"
+                },
+                {
+                    "title": "ONE Friday Fights KO",
+                    "url": "https://www.youtube.com/watch?v=tyTZsGidsRE"
+                },
+                {
+                    "title": "Wild Battle vs. Jaosuayai",
+                    "url": "https://www.youtube.com/watch?v=ikaHXWU3xAM"
+                }
+            ]
+        }
+    ];
+
     return (
         <section id="fighters" className="py-24 bg-transparent relative overflow-hidden">
             {/* Decorative Background */}
@@ -368,26 +442,7 @@ const FightersGrid = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {[
-                        {
-                            name: "Saksri Sasiprapa",
-                            nickname: t('fighters.saksri_nick'),
-                            img: "/images/champion1.png",
-                            stats: { fights: "200+", wins: "150", titles: t('fighters.saksri_title') }
-                        },
-                        {
-                            name: "Rungravee",
-                            nickname: t('fighters.rungravee_nick'),
-                            img: "/images/champion2.png",
-                            stats: { fights: "180+", wins: "135", titles: t('fighters.rungravee_title') }
-                        },
-                        {
-                            name: "Thongchai",
-                            nickname: t('fighters.thongchai_nick'),
-                            img: "/images/champion3.png",
-                            stats: { fights: "250+", wins: "190", titles: t('fighters.thongchai_title') }
-                        }
-                    ].map((fighter, idx) => (
+                    {fighters.map((fighter, idx) => (
                         <motion.div
                             key={idx}
                             initial={{ opacity: 0, y: 30 }}
@@ -410,7 +465,10 @@ const FightersGrid = () => {
 
                                 {/* Hover Overlay Button */}
                                 <div className="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-                                    <button className="flex items-center gap-3 px-6 py-3 bg-muay-red text-white font-display font-bold uppercase tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 border border-transparent hover:bg-white hover:text-muay-red">
+                                    <button
+                                        onClick={() => handleOpenModal(fighter)}
+                                        className="flex items-center gap-3 px-6 py-3 bg-muay-red text-white font-display font-bold uppercase tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 border border-transparent hover:bg-white hover:text-muay-red"
+                                    >
                                         <Zap size={20} className="fill-current" /> {t('fighters.watch')}
                                     </button>
                                 </div>
@@ -442,6 +500,12 @@ const FightersGrid = () => {
                     ))}
                 </div>
             </div>
+
+            <VideoSelectionModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                champion={selectedChampion}
+            />
         </section>
     );
 };
@@ -580,11 +644,8 @@ const ContactSection = () => {
                         <img
                             src="/images/map-placeholder.png"
                             alt="Map Placeholder"
-                            className="w-full h-full object-cover opacity-50"
+                            className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-8 h-8 border-2 border-muay-red border-t-transparent rounded-full animate-spin"></div>
-                        </div>
                     </div>
 
                     {isInView && (
@@ -722,7 +783,7 @@ const FacilitiesSection = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-auto md:h-[600px]"
+                    className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-auto md:h-[600px] auto-rows-fr"
                 >
                     {/* Block 1 (Large - Left) */}
                     <motion.div
@@ -731,7 +792,7 @@ const FacilitiesSection = () => {
                     >
                         <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-transparent to-transparent z-10 opacity-80" />
                         <img
-                            src="/images/camp_room.png"
+                            src="/images/camp-room-authentic.jpg"
                             alt="Luxury Private AC Accommodation at Muay Thai Camp Bangkok"
                             loading="lazy"
                             decoding="async"
@@ -751,7 +812,7 @@ const FacilitiesSection = () => {
                     >
                         <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-transparent to-transparent z-10 opacity-80" />
                         <img
-                            src="/images/camp_canteen.png"
+                            src="/images/camp-food-authentic.jpg"
                             alt="Healthy Thai Food"
                             loading="lazy"
                             decoding="async"
@@ -771,7 +832,7 @@ const FacilitiesSection = () => {
                     >
                         <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-transparent to-transparent z-10 opacity-80" />
                         <img
-                            src="/images/camp_visa.png"
+                            src="/images/camp-visa-support-realistic.png"
                             alt="Visa Support"
                             loading="lazy"
                             decoding="async"
@@ -872,39 +933,44 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
     };
 
     const cardVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 30, scale: 0.95 },
         show: {
             opacity: 1,
             y: 0,
-            transition: { type: "spring", stiffness: 50 }
+            scale: 1,
+            transition: { type: "spring", stiffness: 40, damping: 15 }
         },
-        exit: { opacity: 0, y: -20 }
+        exit: { opacity: 0, y: -20, scale: 0.95 }
     };
 
     return (
         <section
             id="packages"
-            className="py-24 bg-muay-black relative overflow-hidden"
-            style={{
-                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
-            }}
+            className="py-32 bg-muay-black relative overflow-hidden"
         >
-            {/* Background Texture/Gradient for subtle depth */}
-            <div className="absolute inset-0 bg-black/10 mix-blend-overlay pointer-events-none" />
+            {/* Dynamic Background */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-muay-red/10 via-muay-black to-muay-black pointer-events-none" />
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay pointer-events-none" />
+
+            {/* Glowing Orbs for atmosphere */}
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-muay-red/20 rounded-full blur-[100px] pointer-events-none animate-pulse" style={{ animationDuration: '4s' }} />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <SectionHeader title={t('packages.title')} subtitle={t('packages.subtitle')} />
+                <div className="text-center mb-16">
+                    <SectionHeader title={t('packages.title')} subtitle={t('packages.subtitle')} />
+                </div>
 
-                {/* Toggle Switch */}
-                <div className="flex justify-center mb-16">
-                    <div className="bg-muay-charcoal p-1 rounded-full border border-muay-bone/10 relative flex">
+                {/* Styled Toggle Switch */}
+                <div className="flex justify-center mb-20">
+                    <div className="bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10 relative flex shadow-2xl">
                         {/* Sliding Background */}
                         <motion.div
-                            className="absolute top-1 bottom-1 bg-muay-red rounded-full z-0"
+                            className="absolute top-1.5 bottom-1.5 bg-muay-red rounded-full z-0 shadow-[0_0_20px_rgba(220,38,38,0.5)]"
                             initial={false}
                             animate={{
-                                left: pricingMode === 'daily' ? '4px' : '50%',
-                                width: 'calc(50% - 4px)',
+                                left: pricingMode === 'daily' ? '6px' : '50%',
+                                width: 'calc(50% - 6px)',
                                 x: pricingMode === 'daily' ? 0 : 0
                             }}
                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -912,14 +978,16 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
 
                         <button
                             onClick={() => setPricingMode('daily')}
-                            className={`relative z-10 px-8 py-3 rounded-full font-display font-bold uppercase tracking-wider text-sm transition-colors duration-300 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-10 py-4 rounded-full font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
+                            <Calendar size={18} className={pricingMode === 'daily' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_daily')}
                         </button>
                         <button
                             onClick={() => setPricingMode('camp')}
-                            className={`relative z-10 px-8 py-3 rounded-full font-display font-bold uppercase tracking-wider text-sm transition-colors duration-300 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-10 py-4 rounded-full font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
+                            <Users size={18} className={pricingMode === 'camp' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_camp')}
                         </button>
                     </div>
@@ -933,49 +1001,64 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                             initial="hidden"
                             animate="show"
                             exit="exit"
-                            className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center"
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10 items-stretch"
                         >
                             {currentPackages.map((pkg, idx) => (
                                 <motion.div
                                     key={pkg.title}
                                     variants={cardVariants}
                                     whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                                    className={`relative p-8 border backdrop-blur-md flex flex-col h-full rounded-sm group transition-colors duration-300
+                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group overflow-hidden
                                         ${pkg.highlight
-                                            ? 'border-2 border-muay-red bg-muay-charcoal/80 shadow-[0_0_40px_rgba(220,0,0,0.2)] md:scale-110 z-20'
-                                            : 'border-muay-bone/10 bg-muay-charcoal/30 hover:bg-muay-charcoal/50 hover:border-muay-bone/30'
-                                        }`}
+                                            ? 'md:-mt-8 md:-mb-8 z-20 bg-muay-charcoal/80 border-muay-red/50 shadow-[0_0_50px_rgba(220,38,38,0.15)] rounded-2xl'
+                                            : 'bg-muay-charcoal/30 border-white/5 hover:border-white/10 hover:bg-muay-charcoal/50 rounded-xl'
+                                        } border backdrop-blur-xl`}
                                 >
+                                    {/* Highlihght Badge */}
                                     {pkg.highlight && (
-                                        <>
-                                            <div className="absolute inset-0 border-2 border-muay-red rounded-sm animate-pulse opacity-50 pointer-events-none" />
-                                            <div className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-1.5 uppercase tracking-widest translate-x-[1px] -translate-y-[1px] shadow-md z-30">
-                                                {t('packages.most_popular')}
-                                            </div>
-                                        </>
+                                        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-muay-red to-transparent opacity-80" />
                                     )}
 
-                                    <h3 className="font-display font-bold text-3xl text-muay-bone uppercase mb-2">{pkg.title}</h3>
-                                    <div className={`font-sans font-bold text-xl mb-6 uppercase tracking-wider ${pkg.highlight ? 'text-muay-red' : 'text-muay-dim'}`}>
-                                        {pkg.subtitle}
-                                    </div>
-                                    <div className="mb-8">
-                                        <span className="text-4xl font-display font-bold text-white">{pkg.price}</span>
-                                        <span className="text-muay-dim ml-2 text-sm uppercase tracking-wide">{pkg.currency}</span>
-                                    </div>
+                                    {/* Background Noise for Cards */}
+                                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none" />
 
-                                    <ul className="space-y-4 mb-8 flex-grow">
-                                        {pkg.features.map((feature, i) => (
-                                            <li key={i} className={`flex items-center gap-3 ${pkg.highlight ? 'text-white' : 'text-muay-dim'}`}>
-                                                <span className="w-1.5 h-1.5 bg-muay-red rounded-full" /> {feature}
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    <div className="relative z-10">
+                                        <h3 className={`font-display font-bold text-2xl uppercase mb-2 ${pkg.highlight ? 'text-muay-red' : 'text-white/70'}`}>
+                                            {pkg.title}
+                                        </h3>
+                                        <div className="font-sans font-medium text-muay-dim text-sm tracking-widest uppercase mb-8 h-6">
+                                            {pkg.subtitle}
+                                        </div>
 
-                                    <div className="w-full">
+                                        <div className="mb-10 flex items-baseline gap-2">
+                                            <span className={`font-display font-bold text-5xl lg:text-6xl tracking-tight ${pkg.highlight ? 'text-white' : 'text-white/90'}`}>
+                                                {pkg.price}
+                                            </span>
+                                            <div className="flex flex-col items-start leading-none">
+                                                <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">THB</span>
+                                                {pkg.currency.includes('/') && <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">/ Month</span>}
+                                            </div>
+                                        </div>
+
+                                        {/* Divider */}
+                                        <div className={`h-px w-full mb-8 ${pkg.highlight ? 'bg-gradient-to-r from-muay-red/50 to-transparent' : 'bg-white/10'}`} />
+
+                                        <ul className="space-y-5 mb-10 flex-grow">
+                                            {pkg.features.map((feature, i) => (
+                                                <li key={i} className="flex items-center gap-4 group/item">
+                                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${pkg.highlight ? 'bg-muay-red text-white' : 'bg-white/10 text-muay-dim group-hover/item:text-white transition-colors'}`}>
+                                                        <Check size={14} strokeWidth={3} />
+                                                    </div>
+                                                    <span className={`${pkg.highlight ? 'text-white' : 'text-muay-dim group-hover/item:text-white/80 transition-colors'} font-sans text-sm md:text-base`}>
+                                                        {feature}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+
                                         <motion.button
                                             whileHover={{ scale: 1.02 }}
-                                            whileTap={{ scale: 0.95 }}
+                                            whileTap={{ scale: 0.98 }}
                                             onClick={() => {
                                                 if (pricingMode === 'daily') {
                                                     onDropIn(pkg.title, `${pkg.price} ${pkg.currency}`);
@@ -983,13 +1066,20 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                                     window.location.href = '/book';
                                                 }
                                             }}
-                                            className={`w-full py-3 font-display uppercase tracking-widest transition-all duration-300 border
+                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn
                                                 ${pkg.highlight
-                                                    ? 'bg-muay-red text-white border-transparent hover:bg-red-700 shadow-lg shadow-muay-red/20'
-                                                    : 'border-white text-white hover:bg-white hover:text-muay-black bg-transparent'
-                                                }`}
+                                                    ? 'bg-muay-red text-white shadow-[0_10px_30px_rgba(220,38,38,0.3)] hover:shadow-[0_10px_40px_rgba(220,38,38,0.5)]'
+                                                    : 'bg-white/5 text-white hover:bg-white hover:text-muay-black border border-white/10 hover:border-white'
+                                                } rounded-lg`}
                                         >
-                                            {pkg.buttonText}
+                                            <span className="relative z-10 flex items-center justify-center gap-2">
+                                                {pkg.buttonText} <ArrowRight size={16} className={`transition-transform duration-300 group-hover/btn:translate-x-1 ${pkg.highlight ? '' : 'text-muay-red group-hover/btn:text-muay-black'}`} />
+                                            </span>
+
+                                            {/* Shine Effect */}
+                                            {pkg.highlight && (
+                                                <div className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
+                                            )}
                                         </motion.button>
                                     </div>
                                 </motion.div>
@@ -1005,7 +1095,11 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
 const VisaSection = () => {
     const { t } = useLanguage();
     return (
-        <section id="visa-support" className="py-24 bg-muay-charcoal relative border-t border-muay-bone/5 overflow-hidden">
+        <section
+            id="visa-support"
+            className="py-24 relative border-t border-muay-bone/5 overflow-hidden"
+            style={{ backgroundColor: 'rgb(10 10 10 / var(--tw-bg-opacity, 1))' }}
+        >
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {/* Left: Content */}
@@ -1029,19 +1123,26 @@ const VisaSection = () => {
                             </div>
                         </div>
 
-                        <Link to="/living-in-bangkok">
-                            <button className="px-8 py-3 border border-muay-red text-muay-red font-display uppercase tracking-widest hover:bg-muay-red hover:text-white transition-all duration-300">
-                                {t('visa.cta')}
-                            </button>
-                        </Link>
+                        <div className="flex flex-wrap gap-4">
+                            <Link to="/visa-assessment">
+                                <button className="px-8 py-4 bg-muay-red text-white font-display font-bold uppercase tracking-widest hover:brightness-110 transition-all duration-300 flex items-center gap-2">
+                                    {t('visa.cta')} <ChevronRight size={20} />
+                                </button>
+                            </Link>
+                            <Link to="/living-in-bangkok">
+                                <button className="px-8 py-4 border border-white/10 text-white font-display font-bold uppercase tracking-widest hover:bg-white/5 transition-all duration-300">
+                                    {t('living.hero_badge')}
+                                </button>
+                            </Link>
+                        </div>
                     </div>
 
                     {/* Right: Graphic */}
                     <div className="relative flex justify-center items-center">
                         <img
-                            src="/images/visa_passport.png"
+                            src="/images/visa-passport2.png"
                             alt="Visa Support Verified"
-                            className="w-full max-w-md object-contain drop-shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500"
+                            className="w-full max-w-xl object-contain drop-shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500"
                         />
                     </div>
                 </div>
@@ -1152,100 +1253,102 @@ const ComparisonMatrix = () => {
                     </motion.div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0">
-                    {/* Sasiprapa Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-[#0f0f0f] border-2 border-muay-red relative p-8 md:p-12 shadow-[0_0_50px_rgba(220,0,0,0.2)] z-10 md:rounded-l-lg md:rounded-r-none rounded-lg overflow-hidden group/card"
-                    >
-                        {/* Subtle pulse effect */}
-                        <div className="absolute inset-0 bg-muay-red/5 animate-pulse pointer-events-none" />
-
+                <div className="overflow-x-auto pb-8 -mx-6 px-6 md:mx-0 md:px-0 scrollbar-hide">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 min-w-[600px] md:min-w-0">
+                        {/* Sasiprapa Column */}
                         <motion.div
-                            variants={tagVariants}
-                            initial="hidden"
-                            whileInView="show"
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-2 uppercase tracking-widest rounded-bl-lg z-10"
+                            transition={{ duration: 0.6 }}
+                            className="bg-[#0f0f0f] border-2 border-muay-red relative p-8 md:p-12 shadow-[0_0_50px_rgba(220,0,0,0.2)] z-10 md:rounded-l-lg md:rounded-r-none rounded-lg overflow-hidden group/card"
                         >
-                            {t('comparison.sasi_tag')}
-                        </motion.div>
-                        <h3 className="font-display font-bold text-3xl text-white uppercase mb-12 text-center relative z-10">
-                            {t('comparison.sasi_title')} <span className="block text-muay-red text-sm tracking-widest mt-2 opacity-80">{t('comparison.sasi_sub')}</span>
-                        </h3>
+                            {/* Subtle pulse effect */}
+                            <div className="absolute inset-0 bg-muay-red/5 animate-pulse pointer-events-none" />
 
+                            <motion.div
+                                variants={tagVariants}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true }}
+                                className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-2 uppercase tracking-widest rounded-bl-lg z-10"
+                            >
+                                {t('comparison.sasi_tag')}
+                            </motion.div>
+                            <h3 className="font-display font-bold text-3xl text-white uppercase mb-12 text-center relative z-10">
+                                {t('comparison.sasi_title')} <span className="block text-muay-red text-sm tracking-widest mt-2 opacity-80">{t('comparison.sasi_sub')}</span>
+                            </h3>
+
+                            <motion.div
+                                variants={containerVariants}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true }}
+                                className="space-y-8 relative z-10"
+                            >
+                                {features.map((item, idx) => (
+                                    <motion.div
+                                        key={idx}
+                                        variants={itemVariants}
+                                        whileHover={{ scale: 1.02, x: 5 }}
+                                        className="flex flex-col items-center text-center border-b border-white/5 pb-6 last:border-0 last:pb-0 transition-colors hover:bg-white/5 rounded-lg p-2 -mx-2"
+                                    >
+                                        <span className="font-sans text-muay-dim text-xs uppercase tracking-widest mb-2 opacity-60">{item.label}</span>
+                                        <div className="flex items-center justify-center gap-3 text-white font-display font-bold text-xl uppercase">
+                                            <motion.div
+                                                variants={checkVariants}
+                                                className="p-1 rounded-full bg-green-500/20 text-green-500 shrink-0"
+                                            >
+                                                <Check size={20} strokeWidth={3} />
+                                            </motion.div>
+                                            {item.sasiprapa}
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </motion.div>
+                        </motion.div>
+
+                        {/* Generic Column */}
                         <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            whileInView="show"
+                            initial={{ opacity: 0, x: 30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="space-y-8 relative z-10"
+                            transition={{ delay: 0.2, duration: 0.6 }}
+                            className="bg-muay-charcoal/20 border border-muay-bone/10 p-8 md:p-12 md:rounded-r-lg md:rounded-l-none rounded-lg grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
                         >
-                            {features.map((item, idx) => (
-                                <motion.div
-                                    key={idx}
-                                    variants={itemVariants}
-                                    whileHover={{ scale: 1.02, x: 5 }}
-                                    className="flex flex-col items-center text-center border-b border-white/5 pb-6 last:border-0 last:pb-0 transition-colors hover:bg-white/5 rounded-lg p-2 -mx-2"
-                                >
-                                    <span className="font-sans text-muay-dim text-xs uppercase tracking-widest mb-2 opacity-60">{item.label}</span>
-                                    <div className="flex items-center justify-center gap-3 text-white font-display font-bold text-xl uppercase">
-                                        <motion.div
-                                            variants={checkVariants}
-                                            className="p-1 rounded-full bg-green-500/20 text-green-500 shrink-0"
-                                        >
-                                            <Check size={20} strokeWidth={3} />
-                                        </motion.div>
-                                        {item.sasiprapa}
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </motion.div>
+                            <h3 className="font-display font-bold text-3xl text-muay-dim uppercase mb-12 text-center">
+                                {t('comparison.generic_title')} <span className="block text-muay-dim/50 text-sm tracking-widest mt-2">{t('comparison.generic_sub')}</span>
+                            </h3>
 
-                    {/* Generic Column */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2, duration: 0.6 }}
-                        className="bg-muay-charcoal/20 border border-muay-bone/10 p-8 md:p-12 md:rounded-r-lg md:rounded-l-none rounded-lg grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
-                    >
-                        <h3 className="font-display font-bold text-3xl text-muay-dim uppercase mb-12 text-center">
-                            {t('comparison.generic_title')} <span className="block text-muay-dim/50 text-sm tracking-widest mt-2">{t('comparison.generic_sub')}</span>
-                        </h3>
-
-                        <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className="space-y-8"
-                        >
-                            {features.map((item, idx) => (
-                                <motion.div
-                                    key={idx}
-                                    variants={itemVariants}
-                                    whileHover="hover"
-                                    className="flex flex-col items-center text-center border-b border-white/5 pb-6 last:border-0 last:pb-0 group/item"
-                                >
-                                    <span className="font-sans text-muay-dim/50 text-xs uppercase tracking-widest mb-2 opacity-40">{item.label}</span>
-                                    <div className="flex items-center justify-center gap-3 text-muay-dim font-display font-bold text-xl uppercase group-hover/item:text-muay-bone transition-colors">
-                                        <motion.div
-                                            variants={xVariants}
-                                            className="p-1 rounded-full bg-muay-red/10 shrink-0"
-                                        >
-                                            <X size={20} strokeWidth={3} />
-                                        </motion.div>
-                                        <span className="line-through decoration-muay-red/50 decoration-2">{item.generic}</span>
-                                    </div>
-                                </motion.div>
-                            ))}
+                            <motion.div
+                                variants={containerVariants}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true }}
+                                className="space-y-8"
+                            >
+                                {features.map((item, idx) => (
+                                    <motion.div
+                                        key={idx}
+                                        variants={itemVariants}
+                                        whileHover="hover"
+                                        className="flex flex-col items-center text-center border-b border-white/5 pb-6 last:border-0 last:pb-0 group/item"
+                                    >
+                                        <span className="font-sans text-muay-dim/50 text-xs uppercase tracking-widest mb-2 opacity-40">{item.label}</span>
+                                        <div className="flex items-center justify-center gap-3 text-muay-dim font-display font-bold text-xl uppercase group-hover/item:text-muay-bone transition-colors">
+                                            <motion.div
+                                                variants={xVariants}
+                                                className="p-1 rounded-full bg-muay-red/10 shrink-0"
+                                            >
+                                                <X size={20} strokeWidth={3} />
+                                            </motion.div>
+                                            <span className="line-through decoration-muay-red/50 decoration-2">{item.generic}</span>
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </motion.div>
                         </motion.div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>
