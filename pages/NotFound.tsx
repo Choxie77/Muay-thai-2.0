@@ -12,6 +12,7 @@ export const NotFound = () => {
                     src="/images/knockout_bg.png"
                     alt="Muay Thai Knockout"
                     className="w-full h-full object-cover filter grayscale contrast-125 brightness-75"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
                 {/* Gritty Overlay */}
                 <div className="absolute inset-0 bg-black/60 mix-blend-multiply"></div>

@@ -1,9 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BookingSummary from '../components/BookingSummary';
-import { Calendar, User, CheckCircle, ArrowRight, ArrowLeft, Dumbbell, Home, Trophy, Sparkles, Crown, Zap, Swords, DollarSign } from 'lucide-react';
+import { Calendar, User, CheckCircle, ArrowRight, ArrowLeft, Dumbbell, Home, Trophy, Sparkles, Crown, Zap, Swords, DollarSign, ChevronDown } from 'lucide-react';
 
 import { useLanguage } from '../contexts/LanguageContext';
+
+const CurrencyDropdown = ({ current, rates, onChange }: { current: string, rates: any, onChange: (c: string) => void }) => {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <div className="relative">
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex items-center gap-2 bg-muay-black/80 backdrop-blur-md border border-muay-bone/10 px-4 py-2 rounded-full text-muay-bone hover:border-muay-red transition-all shadow-[0_4px_20px_rgba(0,0,0,0.3)] group"
+            >
+                <DollarSign size={16} className="text-muay-red group-hover:scale-110 transition-transform" />
+                <span className="font-display font-bold tracking-wider">{current}</span>
+                <ChevronDown size={14} className={`text-muay-dim transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                        className="absolute right-0 mt-2 w-48 bg-muay-charcoal border border-muay-bone/10 rounded-xl shadow-2xl overflow-hidden z-50 py-1"
+                    >
+                        <div className="max-h-60 overflow-y-auto custom-scrollbar">
+                            {Object.keys(rates).map((code) => (
+                                <button
+                                    key={code}
+                                    onClick={() => {
+                                        onChange(code);
+                                        setIsOpen(false);
+                                    }}
+                                    className={`w-full text-left px-4 py-3 text-sm font-sans font-bold flex items-center justify-between hover:bg-white/5 transition-colors ${current === code ? 'text-muay-red bg-muay-red/5' : 'text-muay-bone'}`}
+                                >
+                                    <span>{code}</span>
+                                    {current === code && <CheckCircle size={14} />}
+                                </button>
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+};
 
 const BookingPage = () => {
     const { t, language } = useLanguage();
@@ -359,7 +403,12 @@ const BookingPage = () => {
 
 
     return (
-        <div className="min-h-screen bg-transparent pt-32 pb-24 px-6 relative overflow-hidden">
+        <div
+            className="min-h-screen bg-muay-black pt-32 pb-24 px-6 relative overflow-hidden"
+            style={{
+                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             {/* Background Gradients */}
             <div className="absolute inset-0 z-0 pointer-events-none">
                 <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-muay-black/50 to-transparent z-10" />
@@ -367,19 +416,13 @@ const BookingPage = () => {
                 <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-muay-red/20 rounded-full blur-[120px] mix-blend-screen opacity-50" />
             </div>
 
-            {/* Currency Switcher - Floating Top Right */}
-            <div className="absolute top-24 right-6 z-30">
-                <div className="flex gap-2 bg-muay-black/80 backdrop-blur border border-muay-bone/10 p-1 rounded-lg">
-                    {Object.keys(exchangeRates).map((curr) => (
-                        <button
-                            key={curr}
-                            onClick={() => setCurrency(curr)}
-                            className={`px-3 py-1 text-xs font-bold rounded transition-colors ${currency === curr ? 'bg-muay-red text-white' : 'text-muay-dim hover:text-white'}`}
-                        >
-                            {curr}
-                        </button>
-                    ))}
-                </div>
+            {/* Currency Switcher - Floating Dropdown */}
+            <div className="absolute top-6 right-6 lg:top-32 lg:right-10 z-30">
+                <CurrencyDropdown
+                    current={currency}
+                    rates={exchangeRates}
+                    onChange={setCurrency}
+                />
             </div>
 
             <div className="container mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12 relative z-10">

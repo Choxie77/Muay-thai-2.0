@@ -40,6 +40,7 @@ const LivingInBangkok = () => {
                             loading="lazy"
                             decoding="async"
                             className="w-full h-[600px] object-cover grayscale border border-muay-bone/10"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                     </div>
                     <div className="order-1 lg:order-2">
@@ -98,16 +99,37 @@ const LivingInBangkok = () => {
                     </div>
                 </section>
 
-                {/* CTA */}
-                <div className="bg-muay-red p-12 text-center">
-                    <h2 className="font-display font-bold text-4xl text-white uppercase mb-8">{t('living.cta_title')}</h2>
-                    <Link to="/booking">
-                        <button className="relative overflow-hidden px-8 py-4 font-display font-bold uppercase tracking-widest text-white transition-all bg-transparent border-2 border-gradient-to-r from-red-start to-red-end hover:shadow-lg hover:scale-105">
-                            <span className="bg-gradient-to-r from-red-start to-red-end bg-clip-text text-transparent">
-                                {t('living.cta_btn')}
-                            </span>
-                        </button>
-                    </Link>
+                {/* CTA - Integrated Section */}
+                <div className="relative py-24 border-t border-muay-bone/5 mt-32">
+                    {/* Decorative Watermark */}
+                    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center pointer-events-none overflow-hidden select-none">
+                        <span className="font-display font-black text-[10rem] md:text-[14rem] text-muay-bone/10 opacity-100 whitespace-nowrap leading-none tracking-tighter">
+                            BANGKOK
+                        </span>
+                    </div>
+
+                    <div className="relative z-10 flex flex-col items-center justify-center text-center space-y-10">
+                        <div className="space-y-4">
+                            <h2 className="font-display font-light text-4xl md:text-6xl text-white uppercase tracking-tight">
+                                {t('living.cta_title')}
+                            </h2>
+                            <p className="font-sans text-muay-red text-lg uppercase tracking-[0.2em]">
+                                Your Journey Starts Here
+                            </p>
+                        </div>
+
+                        <div className="w-px h-16 bg-gradient-to-b from-muay-red/0 via-muay-red to-muay-red/0"></div>
+
+                        <Link to="/booking">
+                            <button className="group relative px-12 py-5 bg-transparent overflow-hidden transition-all hover:scale-105">
+                                <div className="absolute inset-0 border border-muay-bone/20 group-hover:border-muay-red/50 transition-colors duration-300"></div>
+                                <div className="absolute inset-0 bg-muay-red/10 scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>
+                                <span className="relative font-display font-bold text-xl text-white uppercase tracking-widest group-hover:text-muay-red transition-colors duration-300">
+                                    {t('living.cta_btn')}
+                                </span>
+                            </button>
+                        </Link>
+                    </div>
                 </div>
             </div>
         </div>

@@ -7,8 +7,17 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 export const NextIntakeBanner = () => {
     const { t } = useLanguage();
-    // In a real app, this would be dynamic
-    const daysLeft = 4;
+
+    // Dynamic Date Logic
+    const today = new Date();
+    // Get next month's 1st date
+    const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+    const diffTime = Math.abs(nextMonth.getTime() - today.getTime());
+    const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    // Get month name for display
+    const nextMonthName = nextMonth.toLocaleString('default', { month: 'long' });
+    const nextMonthYear = nextMonth.getFullYear();
 
     return (
         <section className="relative py-24 overflow-hidden">
@@ -48,7 +57,7 @@ export const NextIntakeBanner = () => {
                     transition={{ delay: 0.2 }}
                     className="font-sans text-white/80 text-xl max-w-2xl mb-12"
                 >
-                    {t('banner.desc')}
+                    {t('banner.desc').replace('{month}', nextMonthName)}
                 </motion.p>
 
                 <motion.div
@@ -67,8 +76,8 @@ export const NextIntakeBanner = () => {
 
             {/* Decorative huge text in background */}
             <div className="absolute -bottom-10 left-0 w-full overflow-hidden pointer-events-none opacity-10">
-                <span className="font-display font-bold text-[30vw] leading-none text-white whitespace-nowrap">
-                    {t('banner.bg_text')}
+                <span className="font-display font-bold text-[30vw] leading-none text-white whitespace-nowrap uppercase">
+                    {t('banner.bg_text').replace('{month}', nextMonthName).replace('{year}', nextMonthYear.toString())}
                 </span>
             </div>
         </section>

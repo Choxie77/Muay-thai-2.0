@@ -30,14 +30,14 @@ export const Navbar = () => {
         { label: t('nav.camp'), to: '/#packages' },
         { label: t('nav.living'), to: '/living-in-bangkok' },
         { label: t('nav.fighters'), to: '/#fighters' },
-        { label: t('nav.history'), to: '/#history' },
+        { label: t('nav.history'), to: '/about' },
     ];
 
     return (
         <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? 'bg-black border-muay-red/20 py-4' : 'bg-transparent border-transparent py-6'}`}>
             <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
                 <Link to="/" className="flex items-center gap-2 group cursor-pointer">
-                    <img src="/images/logo-icon.png" alt="Sasiprapa Gym" loading="lazy" decoding="async" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-200" />
+                    <img src="/images/logo-icon.png" alt="Sasiprapa Gym" loading="lazy" decoding="async" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-200" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                     <span className="font-display font-bold text-2xl tracking-tighter text-muay-bone group-hover:text-white transition-colors">
                         SASIPRAPA
                     </span>

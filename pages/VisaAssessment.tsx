@@ -17,6 +17,7 @@ export const VisaAssessment = () => {
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover grayscale brightness-50"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a]" />
 

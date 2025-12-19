@@ -111,6 +111,7 @@ const Hero = () => {
                     alt="Muay Thai Fighter executing flying knee"
                     loading="eager"
                     className="w-full h-full object-cover object-right-top grayscale contrast-125 brightness-75"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
             </motion.div>
 
@@ -184,39 +185,7 @@ const Hero = () => {
     );
 };
 
-const Marquee = () => {
-    const { t } = useLanguage();
-    return (
-        <div className="w-full bg-muay-gradient py-4 overflow-hidden border-y border-muay-bone/10 relative z-30">
-            <div className="flex whitespace-nowrap animate-marquee">
-                {[...Array(10)].map((_, i) => (
-                    <div key={i} className="flex items-center gap-8 mx-4">
-                        <span className="font-display font-bold text-2xl md:text-4xl text-muay-black uppercase italic">
-                            {t('hero.legacy')}
-                        </span>
-                        <Trophy className="text-muay-black/50" size={24} />
-                        <span className="font-display font-bold text-2xl md:text-4xl text-transparent stroke-text uppercase italic">
-                            {t('hero.authentic')}
-                        </span>
-                        <Shield className="text-muay-black/50" size={24} />
-                    </div>
-                ))}
-            </div>
-            <style>{`
-          .stroke-text {
-            -webkit-text-stroke: 1px #0a0a0a;
-          }
-          @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-marquee {
-            animation: marquee 20s linear infinite;
-          }
-        `}</style>
-        </div>
-    );
-};
+
 
 const TrainingSection = () => {
     const { t } = useLanguage();
@@ -334,6 +303,7 @@ const DualSection = () => {
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover grayscale contrast-125 transition-transform duration-700 group-hover:scale-105"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
                     <h2 className="font-display font-bold text-8xl md:text-[10rem] text-transparent stroke-text-white opacity-20">
@@ -435,6 +405,7 @@ const FightersGrid = () => {
                                     loading="lazy"
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-110"
+                                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                 />
 
                                 {/* Hover Overlay Button */}
@@ -595,23 +566,43 @@ const FighterFAQ = () => {
 
 const ContactSection = () => {
     const { t } = useLanguage();
+    const containerRef = useRef(null);
+    const isInView = useInView(containerRef, { once: true, margin: "200px" });
+    const [isMapLoaded, setIsMapLoaded] = useState(false);
+
     return (
         <section id="contact" className="bg-transparent relative border-t border-muay-bone/10">
             <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Map Area */}
-                <div className="h-[400px] lg:h-full bg-muay-black relative group overflow-hidden">
-                    <iframe
-                        width="100%"
-                        height="100%"
-                        className="absolute inset-0 w-full h-full grayscale invert brightness-90 contrast-125 opacity-70 hover:opacity-100 hover:invert-0 hover:grayscale-0 transition-all duration-500"
-                        frameBorder="0"
-                        title="Sasiprapa Gym Location"
-                        marginHeight={0}
-                        marginWidth={0}
-                        scrolling="no"
-                        src="https://maps.google.com/maps?q=401+Lat+Phrao+130,+Khlong+Chan,+Bang+Kapi,+Bangkok+10240&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    >
-                    </iframe>
+                <div ref={containerRef} className="h-[400px] lg:h-full bg-muay-black relative group overflow-hidden flex items-center justify-center">
+                    {/* Placeholder / Loading State */}
+                    <div className={`absolute inset-0 z-0 flex items-center justify-center bg-muay-black transition-opacity duration-500 ${isMapLoaded ? 'opacity-0' : 'opacity-100'}`}>
+                        <img
+                            src="/images/map-placeholder.png"
+                            alt="Map Placeholder"
+                            className="w-full h-full object-cover opacity-50"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="w-8 h-8 border-2 border-muay-red border-t-transparent rounded-full animate-spin"></div>
+                        </div>
+                    </div>
+
+                    {isInView && (
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            className={`absolute inset-0 w-full h-full grayscale invert brightness-90 contrast-125 opacity-70 hover:opacity-100 hover:invert-0 hover:grayscale-0 transition-all duration-500 ${isMapLoaded ? 'visible' : 'invisible'}`}
+                            frameBorder="0"
+                            title="Sasiprapa Gym Location"
+                            marginHeight={0}
+                            marginWidth={0}
+                            scrolling="no"
+                            src="https://maps.google.com/maps?q=401+Lat+Phrao+130,+Khlong+Chan,+Bang+Kapi,+Bangkok+10240&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            onLoad={() => setIsMapLoaded(true)}
+                        >
+                        </iframe>
+                    )}
                 </div>
 
                 {/* Info Area */}
@@ -745,6 +736,7 @@ const FacilitiesSection = () => {
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-8 z-20">
                             <h3 className="font-display font-bold text-3xl md:text-4xl text-white uppercase mb-2">{t('facilities.room_title')}</h3>
@@ -764,6 +756,7 @@ const FacilitiesSection = () => {
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
                             <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.fuel_title')}</h3>
@@ -783,6 +776,7 @@ const FacilitiesSection = () => {
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
                             <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.visa_title')}</h3>
@@ -862,6 +856,31 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
 
     const currentPackages = pricingMode === 'daily' ? dailyPackages : campPackages;
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        show: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.1
+            }
+        },
+        exit: {
+            opacity: 0,
+            transition: { staggerChildren: 0.05, staggerDirection: -1 }
+        }
+    };
+
+    const cardVariants = {
+        hidden: { opacity: 0, y: 20 },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: { type: "spring", stiffness: 50 }
+        },
+        exit: { opacity: 0, y: -20 }
+    };
+
     return (
         <section
             id="packages"
@@ -910,28 +929,30 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={pricingMode}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.3 }}
+                            variants={containerVariants}
+                            initial="hidden"
+                            animate="show"
+                            exit="exit"
                             className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center"
                         >
                             {currentPackages.map((pkg, idx) => (
                                 <motion.div
                                     key={pkg.title}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: idx * 0.1 }}
-                                    className={`relative p-8 border backdrop-blur-md flex flex-col h-full rounded-sm group transition-all duration-300
+                                    variants={cardVariants}
+                                    whileHover={{ y: -10, transition: { duration: 0.3 } }}
+                                    className={`relative p-8 border backdrop-blur-md flex flex-col h-full rounded-sm group transition-colors duration-300
                                         ${pkg.highlight
                                             ? 'border-2 border-muay-red bg-muay-charcoal/80 shadow-[0_0_40px_rgba(220,0,0,0.2)] md:scale-110 z-20'
-                                            : 'border-muay-bone/10 bg-muay-charcoal/30 hover:bg-muay-charcoal/50'
+                                            : 'border-muay-bone/10 bg-muay-charcoal/30 hover:bg-muay-charcoal/50 hover:border-muay-bone/30'
                                         }`}
                                 >
                                     {pkg.highlight && (
-                                        <div className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-1.5 uppercase tracking-widest translate-x-[1px] -translate-y-[1px] shadow-md z-30">
-                                            {t('packages.most_popular')}
-                                        </div>
+                                        <>
+                                            <div className="absolute inset-0 border-2 border-muay-red rounded-sm animate-pulse opacity-50 pointer-events-none" />
+                                            <div className="absolute top-0 right-0 bg-muay-red text-white text-xs font-bold px-4 py-1.5 uppercase tracking-widest translate-x-[1px] -translate-y-[1px] shadow-md z-30">
+                                                {t('packages.most_popular')}
+                                            </div>
+                                        </>
                                     )}
 
                                     <h3 className="font-display font-bold text-3xl text-muay-bone uppercase mb-2">{pkg.title}</h3>
@@ -952,7 +973,9 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                     </ul>
 
                                     <div className="w-full">
-                                        <button
+                                        <motion.button
+                                            whileHover={{ scale: 1.02 }}
+                                            whileTap={{ scale: 0.95 }}
                                             onClick={() => {
                                                 if (pricingMode === 'daily') {
                                                     onDropIn(pkg.title, `${pkg.price} ${pkg.currency}`);
@@ -967,7 +990,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                                 }`}
                                         >
                                             {pkg.buttonText}
-                                        </button>
+                                        </motion.button>
                                     </div>
                                 </motion.div>
                             ))}
@@ -1244,12 +1267,13 @@ export const Home = () => {
         <>
             <Hero />
             <TrustedPartnersMarquee />
-            <Marquee />
+
             <DualSection />
             <FightersGrid />
             <FacilitiesSection />
             <JourneyTimeline />
-            <ComparisonMatrix />
+            {/* Comparison Section - Temporarily Removed */}
+            {/* <ComparisonMatrix /> */}
             <PackagesSection onDropIn={openDropIn} />
             <VisaSection />
             <FighterFAQ />

@@ -29,11 +29,22 @@ const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string })
 const About = () => {
     const { t } = useLanguage();
     return (
-        <div className="pt-24 min-h-screen bg-transparent text-muay-bone overflow-hidden">
+        <div
+            className="pt-24 min-h-screen bg-muay-black text-muay-bone overflow-hidden"
+            style={{
+                background: `radial-gradient(circle at center, rgba(50, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+            }}
+        >
             {/* Header Section */}
             <section className="relative py-24 px-6 border-b border-muay-bone/10">
                 <div className="absolute inset-0 z-0 opacity-20">
                     <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-overlay"></div>
+                </div>
+                <div className="max-w-7xl mx-auto px-6 mb-8 relative z-20">
+                    <Link to="/" className="inline-flex items-center gap-2 text-muay-dim hover:text-muay-red transition-colors uppercase tracking-widest text-sm font-bold group">
+                        <ArrowRight className="rotate-180 group-hover:-translate-x-1 transition-transform" size={16} />
+                        Back to Home
+                    </Link>
                 </div>
                 <div className="max-w-7xl mx-auto text-center relative z-10">
                     <motion.h1
@@ -81,6 +92,7 @@ const About = () => {
                                         loading="lazy"
                                         decoding="async"
                                         className="w-full h-auto object-cover grayscale"
+                                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                     />
                                     <div className="absolute inset-0 bg-muay-red/10 mix-blend-multiply pointer-events-none"></div>
                                     {/* Scratch/Grain Overlay simulated with opacity */}
@@ -112,6 +124,7 @@ const About = () => {
                                         loading="lazy"
                                         decoding="async"
                                         className="w-full h-full object-cover opacity-80"
+                                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-tr from-muay-black via-transparent to-transparent"></div>
                                 </div>
@@ -126,45 +139,6 @@ const About = () => {
                                     {t('about.quote')}
                                 </div>
                             </div>
-                        </div>
-                    </motion.div>
-
-                    {/* Standard - Atmospheric */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <SectionHeader title={t('about.standard_title')} subtitle={t('about.standard_sub')} />
-                        <div className="mb-12 relative h-[400px] w-full overflow-hidden group">
-                            {/* Parallax-ish Image */}
-                            <div className="absolute inset-0 bg-muay-black">
-                                <img
-                                    src="/images/gym-atmosphere.png"
-                                    alt="Gym Atmosphere"
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="w-full h-full object-cover grayscale contrast-125 opacity-60 group-hover:scale-105 group-hover:opacity-40 transition-all duration-1000"
-                                />
-                            </div>
-
-                            {/* Text Overlay */}
-                            <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-black/20 backdrop-blur-[1px]">
-                                <h3 className="font-display font-bold text-4xl md:text-6xl text-transparent stroke-text uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity duration-500">
-                                    {t('about.toughness_1')} <span className="text-muay-red">{t('about.toughness_2')}</span>
-                                </h3>
-                                <p className="font-sans text-muay-bone text-lg md:text-xl max-w-2xl leading-relaxed drop-shadow-md">
-                                    {t('about.standard_text')}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="flex justify-center">
-                            <Link to="/booking">
-                                <button className="px-12 py-5 bg-muay-red text-white font-display font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-muay-red transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
-                                    {t('about.cta')}
-                                </button>
-                            </Link>
                         </div>
                     </motion.div>
                 </div>
@@ -236,6 +210,54 @@ const About = () => {
                 </aside>
 
             </div>
+
+            {/* Standard - Atmospheric - Full Width */}
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="relative w-full group min-h-[600px] overflow-hidden"
+            >
+                {/* Background Image with Gradient */}
+                <div className="absolute inset-0 bg-muay-black">
+                    <img
+                        src="/images/gym-atmosphere.png"
+                        alt="Gym Atmosphere"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-50 transition-all duration-1000 grayscale"
+                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                    {/* Strong gradient overlay for text readability */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-muay-black via-muay-black/90 to-transparent"></div>
+                </div>
+
+                <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center min-h-[600px]">
+                    <div className="max-w-2xl">
+                        <div className="mb-6 border-l-4 border-muay-red pl-6">
+                            <h4 className="text-muay-red font-sans font-semibold tracking-widest uppercase text-xs mb-2">
+                                {t('about.standard_sub')}
+                            </h4>
+                            <h2 className="font-display font-bold text-4xl md:text-6xl text-white uppercase leading-tight">
+                                {t('about.toughness_1')} <br />
+                                <span className="text-muay-red">{t('about.toughness_2')}</span>
+                            </h2>
+                        </div>
+
+                        <p className="font-sans text-gray-300 text-lg leading-relaxed mb-10 pl-7">
+                            {t('about.standard_text')}
+                        </p>
+
+                        <div className="pl-7">
+                            <Link to="/booking">
+                                <button className="px-10 py-5 bg-muay-red text-white font-display font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-muay-red transition-all shadow-lg hover:translate-x-1">
+                                    {t('about.cta')}
+                                </button>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </motion.div>
         </div>
     );
 };
