@@ -92,23 +92,23 @@ export const VisaAssessment = () => {
                                 className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-white uppercase leading-[0.9] tracking-tight mb-6 drop-shadow-lg"
                             >
                                 {step === 0 && t('visa_assessment.title')}
-                                {step === 1 && "Who Are You?"}
-                                {step === 2 && "Your Purpose"}
-                                {step === 3 && "How Long?"}
-                                {step === 4 && "Current Location"}
-                                {step === 5 && "Employment"}
-                                {step === 6 && "Your Match"}
+                                {step === 1 && t('visa_assessment.step_who')}
+                                {step === 2 && t('visa_assessment.step_purpose')}
+                                {step === 3 && t('visa_assessment.step_duration')}
+                                {step === 4 && t('visa_assessment.step_location')}
+                                {step === 5 && t('visa_assessment.step_employment')}
+                                {step === 6 && t('visa_assessment.step_match')}
                             </motion.h1>
                         </AnimatePresence>
 
                         <p className="text-muay-dim font-sans text-lg leading-relaxed max-w-md border-l-2 border-muay-red/30 pl-6">
-                            {step === 0 && "Navigate the complexities of Thai immigration with our automated assessment tool. Secure your stay in the Land of Smiles."}
-                            {step === 1 && "We need a few details to tailor the best visa options specifically for your nationality."}
-                            {step === 2 && "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you."}
-                            {step === 3 && "The length of your stay significantly impacts which visa types are available to you."}
-                            {step === 4 && "Are you already enjoying the Thai heat, or planning your journey from abroad?"}
-                            {step === 5 && "Digital nomads have special privileges in Thailand. Let's see if you qualify."}
-                            {step === 6 && "Based on your profile, we've identified the optimal visa strategy for your stay."}
+                            {step === 0 && t('visa_assessment.intro_text_0')}
+                            {step === 1 && t('visa_assessment.intro_text_1')}
+                            {step === 2 && t('visa_assessment.intro_text_2')}
+                            {step === 3 && t('visa_assessment.intro_text_3')}
+                            {step === 4 && t('visa_assessment.intro_text_4')}
+                            {step === 5 && t('visa_assessment.intro_text_5')}
+                            {step === 6 && t('visa_assessment.intro_text_6')}
                         </p>
                     </motion.div>
 
@@ -146,11 +146,11 @@ export const VisaAssessment = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-12">
                                         <div className="p-4 rounded-2xl bg-muay-black/50 border border-muay-bone/10 flex items-center gap-3 group hover:border-muay-red/30 transition-colors">
                                             <div className="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
-                                            <span className="text-sm text-muay-dim font-sans uppercase tracking-wider group-hover:text-white transition-colors">2024 Rules Updated</span>
+                                            <span className="text-sm text-muay-dim font-sans uppercase tracking-wider group-hover:text-white transition-colors">{t('visa_assessment.rules_updated')}</span>
                                         </div>
                                         <div className="p-4 rounded-2xl bg-muay-black/50 border border-muay-bone/10 flex items-center gap-3 group hover:border-muay-red/30 transition-colors">
                                             <div className="w-3 h-3 rounded-full bg-muay-red shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
-                                            <span className="text-sm text-muay-dim font-sans uppercase tracking-wider group-hover:text-white transition-colors">Muay Thai & DTV Ready</span>
+                                            <span className="text-sm text-muay-dim font-sans uppercase tracking-wider group-hover:text-white transition-colors">{t('visa_assessment.ready_badge')}</span>
                                         </div>
                                     </div>
 
@@ -209,9 +209,9 @@ export const VisaAssessment = () => {
                             {step === 2 && (
                                 <motion.div key="step2" {...fadeIn} className="space-y-4">
                                     {[
-                                        { id: 'purpose_muaythai', icon: Shield, label: 'Muay Thai / Education', desc: 'Learning skills or culture' },
-                                        { id: 'purpose_remote', icon: Briefcase, label: 'Work & Travel', desc: 'Digital Nomad lifestyle' },
-                                        { id: 'purpose_leisure', icon: Sun, label: 'Vacation', desc: 'Pure tourism & relaxation' }
+                                        { id: 'purpose_muaythai', icon: Shield, label: t('visa_assessment.purpose_career'), desc: 'Learning skills or culture' },
+                                        { id: 'purpose_remote', icon: Briefcase, label: t('visa_assessment.purpose_remote'), desc: 'Digital Nomad lifestyle' },
+                                        { id: 'purpose_leisure', icon: Sun, label: t('visa_assessment.purpose_fitness'), desc: 'Pure tourism & relaxation' }
                                     ].map((opt) => (
                                         <button
                                             key={opt.id}
@@ -300,7 +300,7 @@ export const VisaAssessment = () => {
                             {step === 5 && (
                                 <motion.div key="step5" {...fadeIn} className="space-y-6 py-6">
                                     <div className="text-center mb-6">
-                                        <p className="text-muay-dim font-sans">Do you work remotely or have a digital business?</p>
+                                        <p className="text-muay-dim font-sans">{t('visa_assessment.q_remote_job')}</p>
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         {[true, false].map((val) => (
@@ -345,9 +345,9 @@ export const VisaAssessment = () => {
                                         </div>
                                     </div>
                                     <h3 className="text-2xl font-display font-medium text-white mb-2 uppercase tracking-wide">
-                                        Finding Your Visa...
+                                        {t('visa_assessment.analyzing_title')}
                                     </h3>
-                                    <p className="text-muay-red font-sans text-sm animate-pulse tracking-widest">VALIDATING PROTOCOLS</p>
+                                    <p className="text-muay-red font-sans text-sm animate-pulse tracking-widest">{t('visa_assessment.analyzing_text')}</p>
                                 </motion.div>
                             )}
 
@@ -358,7 +358,7 @@ export const VisaAssessment = () => {
                                             <CheckCircle size={32} />
                                         </div>
                                         <div>
-                                            <p className="text-green-500 font-medium uppercase tracking-widest text-xs mb-1">Perfect Match Found</p>
+                                            <p className="text-green-500 font-medium uppercase tracking-widest text-xs mb-1">{t('visa_assessment.match_found')}</p>
                                             <h3 className="text-3xl font-display font-medium text-white uppercase italic">{t('visa_assessment.recommendation')}</h3>
                                         </div>
                                     </div>
@@ -369,13 +369,13 @@ export const VisaAssessment = () => {
                                                 <div className="absolute top-0 right-0 p-3 opacity-10">
                                                     <Briefcase size={80} />
                                                 </div>
-                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4 drop-shadow-md">Destination Thailand Visa (DTV)</h4>
+                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4 drop-shadow-md">{t('visa_assessment.dtv_title')}</h4>
                                                 <p className="text-white/80 leading-relaxed text-sm mb-6 font-sans">
-                                                    The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.
+                                                    {t('visa_assessment.dtv_desc')}
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
-                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">5 Year Validity</span>
-                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">Work Allowed</span>
+                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.dtv_features_1')}</span>
+                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.dtv_features_2')}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -385,13 +385,13 @@ export const VisaAssessment = () => {
                                                 <div className="absolute top-0 right-0 p-3 opacity-10">
                                                     <GraduationCap size={80} />
                                                 </div>
-                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4 drop-shadow-md">Education Visa (ED)</h4>
+                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4 drop-shadow-md">{t('visa_assessment.ed_title')}</h4>
                                                 <p className="text-white/80 leading-relaxed text-sm mb-6 font-sans">
-                                                    Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.
+                                                    {t('visa_assessment.ed_desc')}
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
-                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">6-12 Months</span>
-                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">Study Focus</span>
+                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.ed_features_1')}</span>
+                                                    <span className="px-3 py-1 bg-muay-red/20 border border-muay-red/40 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.ed_features_2')}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -401,13 +401,13 @@ export const VisaAssessment = () => {
                                                 <div className="absolute top-0 right-0 p-3 opacity-10">
                                                     <Plane size={80} />
                                                 </div>
-                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4">Tourist Visa (TR/Exemption)</h4>
+                                                <h4 className="text-3xl font-display font-medium text-white uppercase italic mb-4">{t('visa_assessment.tourist_title')}</h4>
                                                 <p className="text-muay-dim leading-relaxed text-sm mb-6 font-sans">
-                                                    Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.
+                                                    {t('visa_assessment.tourist_desc')}
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
-                                                    <span className="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white rounded-lg">60-90 Days</span>
-                                                    <span className="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white rounded-lg">Easy Entry</span>
+                                                    <span className="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.tourist_features_1')}</span>
+                                                    <span className="px-3 py-1 bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white rounded-lg">{t('visa_assessment.tourist_features_2')}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -418,11 +418,11 @@ export const VisaAssessment = () => {
                                             Start Booking
                                         </Link>
                                         <a href="https://wa.me/66000000000" className="flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:bg-white/10 hover:border-white transition-all">
-                                            Chat Support
+                                            {t('visa_assessment.btn_chat')}
                                         </a>
                                     </div>
                                     <button onClick={() => setStep(0)} className="w-full text-center text-muay-dim hover:text-white text-xs uppercase tracking-widest mt-8 py-2 transition-colors flex justify-center items-center gap-2">
-                                        <RefreshCw size={12} /> Start Over
+                                        <RefreshCw size={12} /> {t('visa_assessment.btn_start_over')}
                                     </button>
                                 </motion.div>
                             )}

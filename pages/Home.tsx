@@ -20,7 +20,7 @@ import {
     Calendar,
     Users
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { TestimonialSlider } from '../components/TestimonialSlider';
 import { JourneyTimeline } from '../components/JourneyTimeline';
@@ -72,7 +72,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, ind
 };
 
 const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string }) => (
-    <div className="mb-16 border-l-4 border-muay-red pl-6">
+    <div className="mb-16 text-center md:text-left md:border-l-4 md:border-muay-red md:pl-6">
         <motion.h4
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -131,7 +131,7 @@ const Hero = () => {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="text-muay-red font-sans font-semibold tracking-[0.2em] text-sm md:text-base mb-4 flex items-center gap-2"
                 >
-                    <span className="w-8 h-[2px] bg-muay-gradient inline-block"></span>
+                    <span className="hidden md:inline-block w-8 h-[2px] bg-muay-gradient"></span>
                     {t('hero.subtitle')}
                 </motion.h2>
 
@@ -434,7 +434,7 @@ const FightersGrid = () => {
             <div className="absolute top-0 right-1/4 w-[1px] h-full bg-white/5" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-16">
                     <SectionHeader title={t('fighters.title')} subtitle={t('fighters.subtitle')} />
                     <button className="mb-16 md:mb-0 px-6 py-3 border border-muay-bone/20 text-muay-bone font-display uppercase tracking-widest hover:bg-muay-gradient hover:border-transparent transition-all duration-300">
                         {t('fighters.cta')}
@@ -555,17 +555,17 @@ const FighterFAQ = () => {
     };
 
     const logisticsQuestions = [
-        { id: "visa", q: t('faq.q_visa'), a: t('faq.a_visa') },
-        { id: "pickup", q: t('faq.q_pickup'), a: t('faq.a_pickup') },
-        { id: "payment", q: t('faq.q_payment'), a: t('faq.a_payment') },
-        { id: "insurance", q: t('faq.q_insurance'), a: t('faq.a_insurance') }
+        { id: "visa", question: t('faq.q_visa'), answer: t('faq.a_visa') },
+        { id: "pickup", question: t('faq.q_pickup'), answer: t('faq.a_pickup') },
+        { id: "payment", question: t('faq.q_payment'), answer: t('faq.a_payment') },
+        { id: "insurance", question: t('faq.q_insurance'), answer: t('faq.a_insurance') }
     ];
 
     const trainingQuestions = [
-        { id: "gear", q: t('faq.q_gear'), a: t('faq.a_gear') },
-        { id: "exp", q: t('faq.q_exp'), a: t('faq.a_exp') },
-        { id: "scooter", q: t('faq.q_scooter'), a: t('faq.a_scooter') },
-        { id: "room", q: t('faq.q_room'), a: t('faq.a_room') }
+        { id: "gear", question: t('faq.q_gear'), answer: t('faq.a_gear') },
+        { id: "exp", question: t('faq.q_exp'), answer: t('faq.a_exp') },
+        { id: "scooter", question: t('faq.q_scooter'), answer: t('faq.a_scooter') },
+        { id: "room", question: t('faq.q_room'), answer: t('faq.a_room') }
     ];
 
     return (
@@ -599,8 +599,8 @@ const FighterFAQ = () => {
                         {logisticsQuestions.map((item) => (
                             <FAQItem
                                 key={item.id}
-                                question={item.question || item.q}
-                                answer={item.answer || item.a}
+                                question={item.question}
+                                answer={item.answer}
                                 isOpen={openIndex === item.id}
                                 onClick={() => toggleQuestion(item.id)}
                             />
@@ -615,8 +615,8 @@ const FighterFAQ = () => {
                         {trainingQuestions.map((item) => (
                             <FAQItem
                                 key={item.id}
-                                question={item.question || item.q}
-                                answer={item.answer || item.a}
+                                question={item.question}
+                                answer={item.answer}
                                 isOpen={openIndex === item.id}
                                 onClick={() => toggleQuestion(item.id)}
                             />
@@ -854,6 +854,7 @@ const FacilitiesSection = () => {
 const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string) => void }) => {
     const [pricingMode, setPricingMode] = useState<'daily' | 'camp'>('daily');
     const { t } = useLanguage();
+    const navigate = useNavigate();
 
     const dailyPackages = [
         {
@@ -933,14 +934,13 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
     };
 
     const cardVariants = {
-        hidden: { opacity: 0, y: 30, scale: 0.95 },
+        hidden: { opacity: 0, y: 30 },
         show: {
             opacity: 1,
             y: 0,
-            scale: 1,
             transition: { type: "spring", stiffness: 40, damping: 15 }
         },
-        exit: { opacity: 0, y: -20, scale: 0.95 }
+        exit: { opacity: 0, y: -20 }
     };
 
     return (
@@ -949,43 +949,40 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
             className="py-32 bg-muay-black relative overflow-hidden"
         >
             {/* Dynamic Background */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-muay-red/10 via-muay-black to-muay-black pointer-events-none" />
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay pointer-events-none" />
+            <div className="absolute inset-0 bg-[#0A0A0A]" />
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-30 mix-blend-overlay pointer-events-none" />
 
-            {/* Glowing Orbs for atmosphere */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-muay-red/20 rounded-full blur-[100px] pointer-events-none animate-pulse" style={{ animationDuration: '4s' }} />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none" />
+
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-16">
                     <SectionHeader title={t('packages.title')} subtitle={t('packages.subtitle')} />
                 </div>
 
-                {/* Styled Toggle Switch */}
+                {/* Combat UI Toggle Switch */}
                 <div className="flex justify-center mb-20">
-                    <div className="bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10 relative flex shadow-2xl">
-                        {/* Sliding Background */}
+                    <div className="bg-muay-charcoal border-2 border-white/10 relative flex shadow-2xl p-1">
+                        {/* Selected Indicator */}
                         <motion.div
-                            className="absolute top-1.5 bottom-1.5 bg-muay-red rounded-full z-0 shadow-[0_0_20px_rgba(220,38,38,0.5)]"
+                            className="absolute top-1 bottom-1 bg-muay-red z-0"
                             initial={false}
                             animate={{
-                                left: pricingMode === 'daily' ? '6px' : '50%',
-                                width: 'calc(50% - 6px)',
-                                x: pricingMode === 'daily' ? 0 : 0
+                                left: pricingMode === 'daily' ? '4px' : '50%',
+                                width: 'calc(50% - 4px)',
                             }}
                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
                         />
 
                         <button
                             onClick={() => setPricingMode('daily')}
-                            className={`relative z-10 px-10 py-4 rounded-full font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-10 py-4 font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
                             <Calendar size={18} className={pricingMode === 'daily' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_daily')}
                         </button>
                         <button
                             onClick={() => setPricingMode('camp')}
-                            className={`relative z-10 px-10 py-4 rounded-full font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-10 py-4 font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
                             <Users size={18} className={pricingMode === 'camp' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_camp')}
@@ -1001,32 +998,26 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                             initial="hidden"
                             animate="show"
                             exit="exit"
-                            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10 items-stretch"
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
                         >
                             {currentPackages.map((pkg, idx) => (
                                 <motion.div
                                     key={pkg.title}
                                     variants={cardVariants}
-                                    whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group overflow-hidden
-                                        ${pkg.highlight
-                                            ? 'md:-mt-8 md:-mb-8 z-20 bg-muay-charcoal/80 border-muay-red/50 shadow-[0_0_50px_rgba(220,38,38,0.15)] rounded-2xl'
-                                            : 'bg-muay-charcoal/30 border-white/5 hover:border-white/10 hover:bg-muay-charcoal/50 rounded-xl'
-                                        } border backdrop-blur-xl`}
+                                    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group rounded-xl ${pkg.highlight ? 'md:-mt-4 md:-mb-4 z-20 bg-muay-charcoal border-2 border-muay-red' : 'bg-muay-charcoal/70 border border-white/10 hover:border-muay-red/50'}`}
                                 >
-                                    {/* Highlihght Badge */}
-                                    {pkg.highlight && (
-                                        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-muay-red to-transparent opacity-80" />
-                                    )}
+                                    {/* Corner Brackets */}
 
-                                    {/* Background Noise for Cards */}
-                                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none" />
+
+
 
                                     <div className="relative z-10">
-                                        <h3 className={`font-display font-bold text-2xl uppercase mb-2 ${pkg.highlight ? 'text-muay-red' : 'text-white/70'}`}>
+                                        <h3 className={`font-display font-bold text-2xl uppercase mb-2 ${pkg.highlight ? 'text-white' : 'text-white/70'}`}>
                                             {pkg.title}
                                         </h3>
-                                        <div className="font-sans font-medium text-muay-dim text-sm tracking-widest uppercase mb-8 h-6">
+                                        <div className="font-sans font-medium text-muay-dim text-sm tracking-widest uppercase mb-8 h-6 flex items-center gap-2">
+                                            <div className={`h-[1px] flex-grow ${pkg.highlight ? 'bg-muay-red' : 'bg-white/10'}`} />
                                             {pkg.subtitle}
                                         </div>
 
@@ -1036,20 +1027,15 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                             </span>
                                             <div className="flex flex-col items-start leading-none">
                                                 <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">THB</span>
-                                                {pkg.currency.includes('/') && <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">/ Month</span>}
+                                                {pkg.currency.includes('/') && <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">/ Mo</span>}
                                             </div>
                                         </div>
 
-                                        {/* Divider */}
-                                        <div className={`h-px w-full mb-8 ${pkg.highlight ? 'bg-gradient-to-r from-muay-red/50 to-transparent' : 'bg-white/10'}`} />
-
-                                        <ul className="space-y-5 mb-10 flex-grow">
+                                        <ul className="space-y-4 mb-10 flex-grow">
                                             {pkg.features.map((feature, i) => (
                                                 <li key={i} className="flex items-center gap-4 group/item">
-                                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${pkg.highlight ? 'bg-muay-red text-white' : 'bg-white/10 text-muay-dim group-hover/item:text-white transition-colors'}`}>
-                                                        <Check size={14} strokeWidth={3} />
-                                                    </div>
-                                                    <span className={`${pkg.highlight ? 'text-white' : 'text-muay-dim group-hover/item:text-white/80 transition-colors'} font-sans text-sm md:text-base`}>
+                                                    <div className={`w-1 h-full min-h-[1.5em] ${pkg.highlight ? 'bg-muay-red' : 'bg-white/20 group-hover/item:bg-muay-red transition-colors'}`} />
+                                                    <span className={`${pkg.highlight ? 'text-white' : 'text-muay-dim group-hover/item:text-white transition-colors'} font-sans text-sm font-medium uppercase tracking-wide`}>
                                                         {feature}
                                                     </span>
                                                 </li>
@@ -1063,23 +1049,17 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                                 if (pricingMode === 'daily') {
                                                     onDropIn(pkg.title, `${pkg.price} ${pkg.currency}`);
                                                 } else {
-                                                    window.location.href = '/book';
+                                                    navigate('/book');
                                                 }
                                             }}
-                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn
-                                                ${pkg.highlight
-                                                    ? 'bg-muay-red text-white shadow-[0_10px_30px_rgba(220,38,38,0.3)] hover:shadow-[0_10px_40px_rgba(220,38,38,0.5)]'
-                                                    : 'bg-white/5 text-white hover:bg-white hover:text-muay-black border border-white/10 hover:border-white'
-                                                } rounded-lg`}
+                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight
+                                                ? 'bg-muay-red text-white hover:bg-red-700'
+                                                : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'
+                                                }`}
                                         >
                                             <span className="relative z-10 flex items-center justify-center gap-2">
-                                                {pkg.buttonText} <ArrowRight size={16} className={`transition-transform duration-300 group-hover/btn:translate-x-1 ${pkg.highlight ? '' : 'text-muay-red group-hover/btn:text-muay-black'}`} />
+                                                {pkg.buttonText} <ArrowRight size={16} className={`transition-transform duration-300 group-hover/btn:translate-x-1`} />
                                             </span>
-
-                                            {/* Shine Effect */}
-                                            {pkg.highlight && (
-                                                <div className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
-                                            )}
                                         </motion.button>
                                     </div>
                                 </motion.div>
@@ -1088,7 +1068,8 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                     </AnimatePresence>
                 </div>
             </div>
-        </section>
+
+        </section >
     );
 };
 

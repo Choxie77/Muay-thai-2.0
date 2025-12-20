@@ -352,7 +352,45 @@ export const translations = {
             cta_book: "Book Your Camp Package",
             cta_consult: "Talk to a Visa Specialist",
 
-            footer_security: "Data handled under security protocol TH-S-2284"
+            footer_security: "Data handled under security protocol TH-S-2284",
+
+            step_who: "Who Are You?",
+            step_purpose: "Your Purpose",
+            step_duration: "How Long?",
+            step_location: "Current Location",
+            step_employment: "Employment",
+            step_match: "Your Match",
+
+            intro_text_0: "Navigate the complexities of Thai immigration with our automated assessment tool. Secure your stay in the Land of Smiles.",
+            intro_text_1: "We need a few details to tailor the best visa options specifically for your nationality.",
+            intro_text_2: "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you.",
+            intro_text_3: "The length of your stay significantly impacts which visa types are available to you.",
+            intro_text_4: "Are you already enjoying the Thai heat, or planning your journey from abroad?",
+            intro_text_5: "Digital nomads have special privileges in Thailand. Let's see if you qualify.",
+            intro_text_6: "Based on your profile, we've identified the optimal visa strategy for your stay.",
+
+            rules_updated: "2024 Rules Updated",
+            ready_badge: "Muay Thai & DTV Ready",
+            analyzing_title: "Finding Your Visa...",
+            analyzing_text: "VALIDATING PROTOCOLS",
+            match_found: "Perfect Match Found",
+
+            dtv_title: "Destination Thailand Visa (DTV)",
+            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
+            ed_title: "Education Visa (ED)",
+            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
+            tourist_title: "Tourist Visa (TR/Exemption)",
+            tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
+
+            dtv_features_1: "5 Year Validity",
+            dtv_features_2: "Work Allowed",
+            ed_features_1: "6-12 Months",
+            ed_features_2: "Study Focus",
+            tourist_features_1: "60-90 Days",
+            tourist_features_2: "Easy Entry",
+
+            btn_chat: "Chat Support",
+            btn_start_over: "Start Over"
         },
         footer: {
             rights: "Sasiprapa Gym. All Rights Reserved.",
@@ -760,7 +798,45 @@ export const translations = {
             cta_book: "Забронировать пакет обучения",
             cta_consult: "Связаться с визовым специалистом",
 
-            footer_security: "Данные обрабатываются согласно протоколу безопасности TH-S-2284"
+            footer_security: "Данные обрабатываются согласно протоколу безопасности TH-S-2284",
+
+            step_who: "Кто вы?",
+            step_purpose: "Ваша цель",
+            step_duration: "Как долго?",
+            step_location: "Местоположение",
+            step_employment: "Работа",
+            step_match: "Результат",
+
+            intro_text_0: "Разберитесь в сложностях тайской иммиграции с помощью нашего автоматического инструмента. Обеспечьте свое пребывание в Стране Улыбок.",
+            intro_text_1: "Нам нужно несколько деталей, чтобы подобрать лучшие варианты визы для вашего гражданства.",
+            intro_text_2: "Расскажите, что привело вас в Таиланд. Тренировки, работа или отдых — для вас найдется виза.",
+            intro_text_3: "Длительность вашего пребывания существенно влияет на доступные типы виз.",
+            intro_text_4: "Вы уже наслаждаетесь тайской жарой или планируете поездку из-за границы?",
+            intro_text_5: "Цифровые кочевники имеют особые привилегии в Таиланде. Давайте проверим, подходите ли вы.",
+            intro_text_6: "На основе вашего профиля мы определили оптимальную визовую стратегию для вас.",
+
+            rules_updated: "Правила 2024 обновлены",
+            ready_badge: "Муай Тай и DTV Готовы",
+            analyzing_title: "Подбор визы...",
+            analyzing_text: "ПРОВЕРКА ПРОТОКОЛОВ",
+            match_found: "Идеальное совпадение",
+
+            dtv_title: "Destination Thailand Visa (DTV)",
+            dtv_desc: "Идеальная виза для цифровых кочевников. Оставайтесь до 5 лет (180 дней за въезд), работая удаленно или тренируясь.",
+            ed_title: "Студенческая Виза (ED)",
+            ed_desc: "Идеально для студентов. Пребывание 6-12 месяцев при обучении в нашем зале. Без виза-ранов.",
+            tourist_title: "Туристическая Виза",
+            tourist_desc: "Лучше всего для коротких отпусков. 60 дней (продление +30) для большинства граждан.",
+
+            dtv_features_1: "5 лет действия",
+            dtv_features_2: "Работа разрешена",
+            ed_features_1: "6-12 Месяцев",
+            ed_features_2: "Учеба",
+            tourist_features_1: "60-90 Дней",
+            tourist_features_2: "Легкий въезд",
+
+            btn_chat: "Чат поддержки",
+            btn_start_over: "Начать заново"
         },
         footer: {
             rights: "Sasiprapa Gym. Все права защищены.",
@@ -1134,7 +1210,45 @@ export const translations = {
             purpose_career: "泰拳职业生涯",
             purpose_fitness: "健身与文化",
             btn_submit: "开始验证",
-            footer_security: "数据处理符合安全协议 TH-S-2284"
+            footer_security: "数据处理符合安全协议 TH-S-2284",
+
+            step_who: "基本信息",
+            step_purpose: "您的目的",
+            step_duration: "停留时长",
+            step_location: "当前位置",
+            step_employment: "工作情况",
+            step_match: "最佳匹配",
+
+            intro_text_0: "使用我们的自动评估工具，轻松搞定复杂的泰国签证。确保您在微笑之国的合法停留。",
+            intro_text_1: "我们需要一些详细信息，以便为您量身定制最佳签证方案。",
+            intro_text_2: "告诉我们您来泰国的目的。无论是训练、工作还是放松，总有一款签证适合您。",
+            intro_text_3: "您的停留时间将直接影响您可以申请的签证类型。",
+            intro_text_4: "您是已经在享受泰国的热浪，还是正在计划出国之旅？",
+            intro_text_5: "数字游民在泰国享有特权。让我们看看您是否符合资格。",
+            intro_text_6: "根据您的个人资料，我们为您确定了最佳签证策略。",
+
+            rules_updated: "2024新规已更新",
+            ready_badge: "泰拳 & DTV 就绪",
+            analyzing_title: "正在寻找您的签证...",
+            analyzing_text: "验证协议中",
+            match_found: "找到完美匹配",
+
+            dtv_title: "DTV 签证 (Destination Thailand Visa)",
+            dtv_desc: "数字游民的终极签证。停留长达 5 年（每次入境 180 天），同时远程工作或训练泰拳。",
+            ed_title: "教育签证 (ED)",
+            ed_desc: "专心学习的首选。通过注册我们的泰拳课程长期停留（6-12 个月）。无需出境跑签。",
+            tourist_title: "旅游签证 (TR/Exemption)",
+            tourist_desc: "适合短期假期和训练营。大多数国籍 60 天（可延期 +30）。",
+
+            dtv_features_1: "5年有效期",
+            dtv_features_2: "允许工作",
+            ed_features_1: "6-12 个月",
+            ed_features_2: "专注学习",
+            tourist_features_1: "60-90 天",
+            tourist_features_2: "入境简单",
+
+            btn_chat: "在线咨询",
+            btn_start_over: "重新开始"
         },
         footer: {
             rights: "Sasiprapa Gym. 保留所有权利。",
@@ -1507,7 +1621,46 @@ export const translations = {
             purpose_career: "ムエタイキャリア",
             purpose_fitness: "フィットネスと文化",
             btn_submit: "検証を開始",
-            footer_security: "データはセキュリティプロトコルTH-S-2284に基づいて処理されます"
+            footer_security: "データはセキュリティプロトコルTH-S-2284に基づいて処理されます",
+
+            // Fallback to English for new keys
+            step_who: "Who Are You?",
+            step_purpose: "Your Purpose",
+            step_duration: "How Long?",
+            step_location: "Current Location",
+            step_employment: "Employment",
+            step_match: "Your Match",
+
+            intro_text_0: "Navigate the complexities of Thai immigration with our automated assessment tool.",
+            intro_text_1: "We need a few details to tailor the best visa options specifically for your nationality.",
+            intro_text_2: "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you.",
+            intro_text_3: "The length of your stay significantly impacts which visa types are available to you.",
+            intro_text_4: "Are you already enjoying the Thai heat, or planning your journey from abroad?",
+            intro_text_5: "Digital nomads have special privileges in Thailand. Let's see if you qualify.",
+            intro_text_6: "Based on your profile, we've identified the optimal visa strategy for your stay.",
+
+            rules_updated: "2024 Rules Updated",
+            ready_badge: "Muay Thai & DTV Ready",
+            analyzing_title: "Finding Your Visa...",
+            analyzing_text: "VALIDATING PROTOCOLS",
+            match_found: "Perfect Match Found",
+
+            dtv_title: "Destination Thailand Visa (DTV)",
+            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
+            ed_title: "Education Visa (ED)",
+            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
+            tourist_title: "Tourist Visa (TR/Exemption)",
+            tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
+
+            dtv_features_1: "5 Year Validity",
+            dtv_features_2: "Work Allowed",
+            ed_features_1: "6-12 Months",
+            ed_features_2: "Study Focus",
+            tourist_features_1: "60-90 Days",
+            tourist_features_2: "Easy Entry",
+
+            btn_chat: "Chat Support",
+            btn_start_over: "Start Over"
         },
         footer: {
             rights: "Sasiprapa Gym. All Rights Reserved.",
@@ -1880,7 +2033,46 @@ export const translations = {
             purpose_career: "อาชีพนักมวยไทย",
             purpose_fitness: "ฟิตเนสและวัฒนธรรม",
             btn_submit: "เริ่มการตรวจสอบ",
-            footer_security: "ข้อมูลถูกจัดการภายใต้ระเบียบความปลอดภัย TH-S-2284"
+            footer_security: "ข้อมูลถูกจัดการภายใต้ระเบียบความปลอดภัย TH-S-2284",
+
+            // Fallback to English for new keys
+            step_who: "Who Are You?",
+            step_purpose: "Your Purpose",
+            step_duration: "How Long?",
+            step_location: "Current Location",
+            step_employment: "Employment",
+            step_match: "Your Match",
+
+            intro_text_0: "Navigate the complexities of Thai immigration with our automated assessment tool. Secure your stay in the Land of Smiles.",
+            intro_text_1: "We need a few details to tailor the best visa options specifically for your nationality.",
+            intro_text_2: "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you.",
+            intro_text_3: "The length of your stay significantly impacts which visa types are available to you.",
+            intro_text_4: "Are you already enjoying the Thai heat, or planning your journey from abroad?",
+            intro_text_5: "Digital nomads have special privileges in Thailand. Let's see if you qualify.",
+            intro_text_6: "Based on your profile, we've identified the optimal visa strategy for your stay.",
+
+            rules_updated: "2024 Rules Updated",
+            ready_badge: "Muay Thai & DTV Ready",
+            analyzing_title: "Finding Your Visa...",
+            analyzing_text: "VALIDATING PROTOCOLS",
+            match_found: "Perfect Match Found",
+
+            dtv_title: "Destination Thailand Visa (DTV)",
+            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
+            ed_title: "Education Visa (ED)",
+            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
+            tourist_title: "Tourist Visa (TR/Exemption)",
+            tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
+
+            dtv_features_1: "5 Year Validity",
+            dtv_features_2: "Work Allowed",
+            ed_features_1: "6-12 Months",
+            ed_features_2: "Study Focus",
+            tourist_features_1: "60-90 Days",
+            tourist_features_2: "Easy Entry",
+
+            btn_chat: "Chat Support",
+            btn_start_over: "Start Over"
         },
         footer: {
             rights: "ศศิประภายิม สงวนลิขสิทธิ์",
