@@ -418,7 +418,7 @@ const BookingPage = () => {
 
 
 
-            <div className={`w-full max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 ${step < 3 ? 'lg:grid-cols-1 place-items-center' : 'lg:grid-cols-3'} gap-12 relative z-10`}>
+            <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 30 }} className={`w-full max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 ${step < 3 ? 'lg:grid-cols-1 place-items-center' : 'lg:grid-cols-3'} gap-12 relative z-10`}>
                 {/* Currency Switcher - Grid Aligned */}
                 <div className="absolute top-0 right-6 z-30">
                     <CurrencyDropdown
@@ -427,7 +427,7 @@ const BookingPage = () => {
                         onChange={setCurrency}
                     />
                 </div>
-                <div className={`${step === 1 ? 'w-full max-w-4xl' : step === 2 ? 'w-full max-w-6xl' : 'lg:col-span-2'} space-y-8`}>
+                <motion.div layout className={`${step === 1 ? 'w-full max-w-4xl' : step === 2 ? 'w-full max-w-6xl' : 'lg:col-span-2'} space-y-8`}>
 
                     {/* Main Content Render Logic */}
                     {/* ... (Keep Progress Bar & Success State) ... */}
@@ -834,24 +834,34 @@ const BookingPage = () => {
                             </div>
                         )
                     }
-                </div >
+                </motion.div >
 
 
                 {/* Sidebar */}
-                <div className={`lg:col-span-1 ${step < 3 ? 'hidden' : 'block'}`}>
-                    {/* Booking Summary - Desktop & Mobile */}
-                    {bookingData.classType && (
-                        <BookingSummary
-                            packageName={getPackageTitle(bookingData.classType)}
-                            duration={bookingData.duration}
-                            startDate={bookingData.date}
-                            endDate={bookingData.endDate}
-                            totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))}
-                            currency={currency}
-                        />
+                <AnimatePresence>
+                    {step >= 3 && (
+                        <motion.div
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: 20 }}
+                            transition={{ duration: 0.4, ease: "easeInOut" }}
+                            className="lg:col-span-1"
+                        >
+                            {/* Booking Summary - Desktop & Mobile */}
+                            {bookingData.classType && (
+                                <BookingSummary
+                                    packageName={getPackageTitle(bookingData.classType)}
+                                    duration={bookingData.duration}
+                                    startDate={bookingData.date}
+                                    endDate={bookingData.endDate}
+                                    totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))}
+                                    currency={currency}
+                                />
+                            )}
+                        </motion.div>
                     )}
-                </div>
-            </div >
+                </AnimatePresence>
+            </motion.div >
         </div >
     );
 };
