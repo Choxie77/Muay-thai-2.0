@@ -18,7 +18,8 @@ import {
     Check,
     X,
     Calendar,
-    Users
+    Users,
+    MessageCircle
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -723,6 +724,7 @@ const ContactSection = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-muay-bone/10 flex gap-6">
+                        <a href="https://api.whatsapp.com/send?phone=%2B66818566684" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><MessageCircle /></a>
                         <a href="https://www.instagram.com/sasiprapa_gym/?hl=en" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Instagram /></a>
                         <a href="https://www.facebook.com/sasiprapamuaythai/?locale=th_TH" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all"><Facebook /></a>
                         <a href="https://www.tiktok.com/@thakoonsasiprapa" target="_blank" rel="noopener noreferrer" className="p-2 bg-muay-black hover:bg-muay-gradient text-muay-bone hover:text-white transition-all">

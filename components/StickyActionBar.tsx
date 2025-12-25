@@ -29,7 +29,7 @@ export const StickyActionBar = () => {
 
                     {/* Left Button: WhatsApp */}
                     <a
-                        href="https://wa.me/66818566684"
+                        href="https://api.whatsapp.com/send?phone=%2B66818566684"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex-1 flex items-center justify-center gap-2 bg-muay-charcoal/90 text-muay-bone font-sans font-medium text-sm hover:bg-muay-charcoal transition-colors active:bg-muay-black"

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook } from 'lucide-react';
+import { Instagram, Facebook, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export const Footer = () => {
@@ -22,6 +22,9 @@ export const Footer = () => {
 
                 {/* Social Links */}
                 <div className="flex justify-center gap-6 mt-8 relative z-20">
+                    <a href="https://api.whatsapp.com/send?phone=%2B66818566684" target="_blank" rel="noopener noreferrer" className="text-muay-bone hover:text-muay-red transition-colors">
+                        <MessageCircle size={24} />
+                    </a>
                     <a href="https://www.instagram.com/sasiprapa_gym/?hl=en" target="_blank" rel="noopener noreferrer" className="text-muay-bone hover:text-muay-red transition-colors">
                         <Instagram size={24} />
                     </a>
