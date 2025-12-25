@@ -840,14 +840,16 @@ const BookingPage = () => {
                 {/* Sidebar */}
                 <div className="lg:col-span-1">
                     {/* Booking Summary - Desktop & Mobile */}
-                    <BookingSummary
-                        packageName={getPackageTitle(bookingData.classType)}
-                        duration={bookingData.duration}
-                        startDate={bookingData.date}
-                        endDate={bookingData.endDate}
-                        totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))}
-                        currency={currency}
-                    />
+                    {bookingData.classType && (
+                        <BookingSummary
+                            packageName={getPackageTitle(bookingData.classType)}
+                            duration={bookingData.duration}
+                            startDate={bookingData.date}
+                            endDate={bookingData.endDate}
+                            totalPrice={Number(convertPrice(bookingData.totalPrice).replace(/,/g, ''))}
+                            currency={currency}
+                        />
+                    )}
                 </div>
             </div >
         </div >
