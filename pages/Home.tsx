@@ -714,8 +714,8 @@ const ContactSection = () => {
                                 <div>
                                     <h4 className="font-display font-bold text-xl text-muay-bone uppercase mb-2">{t('contact.contact_title')}</h4>
                                     <p className="font-sans text-muay-dim">
-                                        +66 2 123 4567<br />
-                                        info@sasiprapagym.com
+                                        +66 81 856 6684<br />
+                                        sasiprapamuaythai@gmail.com
                                     </p>
                                 </div>
                             </div>
@@ -1052,10 +1052,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                                     navigate('/book');
                                                 }
                                             }}
-                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight
-                                                ? 'bg-muay-red text-white hover:bg-red-700'
-                                                : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'
-                                                }`}
+                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight ? 'bg-muay-red text-white hover:bg-red-700' : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'}`}
                                         >
                                             <span className="relative z-10 flex items-center justify-center gap-2">
                                                 {pkg.buttonText} <ArrowRight size={16} className={`transition-transform duration-300 group-hover/btn:translate-x-1`} />
@@ -1069,7 +1066,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                 </div>
             </div>
 
-        </section >
+        </section>
     );
 };
 

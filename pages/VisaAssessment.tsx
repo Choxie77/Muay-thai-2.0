@@ -417,7 +417,7 @@ export const VisaAssessment = () => {
                                         <Link to="/book" className="flex items-center justify-center gap-2 bg-gradient-to-r from-muay-red to-red-600 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:brightness-110 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-all">
                                             Start Booking
                                         </Link>
-                                        <a href="https://wa.me/66000000000" className="flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:bg-white/10 hover:border-white transition-all">
+                                        <a href="https://wa.me/66818566684" className="flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:bg-white/10 hover:border-white transition-all">
                                             {t('visa_assessment.btn_chat')}
                                         </a>
                                     </div>
