@@ -154,7 +154,7 @@ export const translations = {
             desc: "Don't rely on tourist visas. As a registered academy, we provide the official documents for:",
             dtv_title: "DTV Visa",
             dtv_sub: "(Destination Thailand Visa)",
-            dtv_desc: "180 Days + Extensions. Ideal for Digital Nomads.",
+            dtv_desc: "180 Days + Extensions. Ideal for Digital Nomads (Requires 500k THB savings).",
             ed_title: "ED Visa",
             ed_sub: "(Education)",
             ed_desc: "6 - 12 Months. Ideal for students.",
@@ -289,7 +289,7 @@ export const translations = {
             visa_badge: "The paperwork",
             visa_title: "Visa Certification & Support",
             dtv_title: "DTV (Destination Thailand Visa)",
-            dtv_desc: "The new 5-year visa for Digital Nomads and Muay Thai athletes. Stay for 180 days per entry. We provide the certified invitation letter and training schedule required for the application.",
+            dtv_desc: "The new 5-year visa for Digital Nomads and Muay Thai athletes. Stay for 180 days per entry. We provide the certified invitation letter and training schedule required for the application. Requires proof of 500,000 THB savings.",
             ed_title: "ED (Education) Visa",
             ed_desc: "Stay for 6 to 12 months with a dedicated education visa. Requires 3+ month booking at Sasiprapa. We handle the Ministry of Sport documentation for you.",
             guide_title: "Neighborhood Intel",
@@ -341,12 +341,7 @@ export const translations = {
             result_ready: "Protocol Complete: Assessment Ready",
 
             recommendation: "Recommended Visa Strategy",
-            dtv_title: "Destination Thailand Visa (DTV)",
-            dtv_desc: "Highly Recommended. Based on your remote work status and long-term plans, the DTV offers the best flexibility for up to 5 years (180 days per entry).",
-            ed_title: "Education Visa (ED)",
-            ed_desc: "Recommended. Ideal for 6-12 month stays focused on Muay Thai mastery. We handle all Ministry of Education documentation.",
-            tourist_title: "Tourist Visa / Visa Exempt",
-            tourist_desc: "For short-term stays. You can train with us for up to 60-90 days using standard entry protocols.",
+
 
             next_steps: "Next Steps",
             cta_book: "Book Your Camp Package",
@@ -376,16 +371,16 @@ export const translations = {
             match_found: "Perfect Match Found",
 
             dtv_title: "Destination Thailand Visa (DTV)",
-            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
+            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai. Requires proof of 500,000 THB savings.",
             ed_title: "Education Visa (ED)",
-            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
+            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No exit required (Standard reporting applies).",
             tourist_title: "Tourist Visa (TR/Exemption)",
             tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
 
             dtv_features_1: "5 Year Validity",
             dtv_features_2: "Work Allowed",
             ed_features_1: "6-12 Months",
-            ed_features_2: "Study Focus",
+            ed_features_2: "Study Focus (No Work)",
             tourist_features_1: "60-90 Days",
             tourist_features_2: "Easy Entry",
 
@@ -787,12 +782,7 @@ export const translations = {
             result_ready: "Протокол завершен: Результат готов",
 
             recommendation: "Рекомендуемая визовая стратегия",
-            dtv_title: "Виза DTV (Destination Thailand Visa)",
-            dtv_desc: "Настоятельно рекомендуется. Основываясь на вашей удаленной работе и долгосрочных планах, DTV предлагает лучшую гибкость на срок до 5 лет.",
-            ed_title: "Образовательная виза (ED)",
-            ed_desc: "Рекомендуется. Идеально для пребывания от 6 до 12 месяцев с фокусом на Муай Тай. Мы берем на себя все документы для Министерства образования.",
-            tourist_title: "Туристическая виза",
-            tourist_desc: "Для краткосрочного пребывания. Вы можете тренироваться у нас до 60-90 дней по стандартным протоколам въезда.",
+
 
             next_steps: "Дальнейшие шаги",
             cta_book: "Забронировать пакет обучения",
