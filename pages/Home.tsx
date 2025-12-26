@@ -111,9 +111,10 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-muay-black/50 to-transparent z-10" />
                 <div className="absolute inset-0 bg-muay-red/20 mix-blend-overlay z-10" />
                 <img
-                    src="/images/hero-image.png"
+                    src="/images/hero-image.webp"
                     alt="Muay Thai Fighter executing flying knee"
                     loading="eager"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-center md:object-right-top grayscale contrast-125 brightness-75 transition-all duration-500"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
@@ -302,7 +303,7 @@ const DualSection = () => {
             <div className="w-full md:w-1/2 relative h-[50vh] md:h-full overflow-hidden group">
                 <div className="absolute inset-0 bg-muay-red/30 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-700" />
                 <img
-                    src="/images/stadium-glory.png"
+                    src="/images/stadium-glory.webp"
                     alt="Vintage Muay Thai"
                     loading="lazy"
                     decoding="async"
@@ -365,7 +366,7 @@ const FightersGrid = () => {
         {
             name: t('fighters.saksri_name'),
             nickname: t('fighters.saksri_nick'),
-            img: "/images/champion-malaipet.png",
+            img: "/images/champion-malaipet.webp",
             stats: { fights: "200+", wins: "150", titles: t('fighters.saksri_title') },
             highlights: [
                 {
@@ -385,7 +386,7 @@ const FightersGrid = () => {
         {
             name: t('fighters.rungravee_name'),
             nickname: t('fighters.rungravee_nick'),
-            img: "/images/champion-rungravee.png",
+            img: "/images/champion-rungravee.webp",
             stats: { fights: "180+", wins: "135", titles: t('fighters.rungravee_title') },
             highlights: [
                 {
@@ -405,7 +406,7 @@ const FightersGrid = () => {
         {
             name: t('fighters.thongchai_name'), // formerly Kaensuan Sasiprapa
             nickname: t('fighters.thongchai_nick'),
-            img: "/images/champion-nakrob.png",
+            img: "/images/champion-nakrob.webp",
             stats: { fights: "250+", wins: "190", titles: t('fighters.thongchai_title') },
             highlights: [
                 {
@@ -643,7 +644,7 @@ const ContactSection = () => {
                     {/* Placeholder / Loading State */}
                     <div className={`absolute inset-0 z-0 flex items-center justify-center bg-muay-black transition-opacity duration-500 ${isMapLoaded ? 'opacity-0' : 'opacity-100'}`}>
                         <img
-                            src="/images/map-placeholder.png"
+                            src="/images/map-placeholder.webp"
                             alt="Map Placeholder"
                             className="w-full h-full object-cover"
                         />
@@ -1058,6 +1059,7 @@ const PackagesSection = () => {
                                         <motion.button
                                             whileHover={{ scale: 1.02 }}
                                             whileTap={{ scale: 0.98 }}
+                                            onMouseEnter={() => import('./Booking')}
                                             onClick={() => {
                                                 // Add ID to navigation for ALL packages
                                                 const packageId = (pkg as any).id;

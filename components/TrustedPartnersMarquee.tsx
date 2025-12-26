@@ -4,12 +4,12 @@ import React from 'react';
 
 
 const partners = [
-    '/images/Trusted-partners/fairtex.png',
-    '/images/Trusted-partners/one-championship.png',
-    '/images/Trusted-partners/rajaddamne-stadium.png',
-    '/images/Trusted-partners/singha.png',
-    '/images/Trusted-partners/twins-stadium.png',
-    '/images/Trusted-partners/lhumpini-stadium.png'
+    '/images/Trusted-partners/fairtex.webp',
+    '/images/Trusted-partners/one-championship.webp',
+    '/images/Trusted-partners/rajaddamne-stadium.webp',
+    '/images/Trusted-partners/singha.webp',
+    '/images/Trusted-partners/twins-stadium.webp',
+    '/images/Trusted-partners/lhumpini-stadium.webp'
 ];
 
 

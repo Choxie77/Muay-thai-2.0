@@ -53,7 +53,6 @@ const CurrencyDropdown = ({ current, rates, onChange }: { current: string, rates
 const BookingPage = () => {
     const { t, language } = useLanguage();
     const [searchParams] = useSearchParams();
-    const [step, setStep] = useState(1);
 
     // --- Currency Logic ---
     const exchangeRates: { [key: string]: number } = {
@@ -69,21 +68,25 @@ const BookingPage = () => {
     };
 
     const currencyMap: { [key: string]: string } = {
-        'EN': 'THB', // Default to THB even for English as per user request (or maybe USD? user said "if ... just in english then it shows the deafult which is thb")
+        'EN': 'THB', // Default to THB even for English as per user request
         'TH': 'THB',
         'CN': 'CNY',
         'RU': 'RUB',
         'JP': 'JPY',
     };
 
-    const [currency, setCurrency] = useState('THB');
+    // Initialize currency based on language immediately if possible
+    const [currency, setCurrency] = useState(() => {
+        if (language && currencyMap[language]) {
+            return currencyMap[language];
+        }
+        return 'THB';
+    });
 
-    // Sync currency with language
+    // Validates currency sync if language changes later
     useEffect(() => {
         if (language && currencyMap[language]) {
             setCurrency(currencyMap[language]);
-        } else {
-            setCurrency('THB');
         }
     }, [language]);
 
@@ -94,9 +97,110 @@ const BookingPage = () => {
 
         if (currency === 'THB') return Math.round(converted).toLocaleString();
 
-        // For other currencies, maybe round to integers or 2 decimals
+        // For other currencies, round to integers
         return converted.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
     };
+
+    // --- Data Definitions (moved up for initialization) ---
+    const dailyOptions = [
+        { id: 'beginner', title: t('booking.daily.beginner_title'), price: `${convertPrice(500)} ${currency}`, description: t('booking.daily.beginner_desc'), priceVal: 500, icon: <Dumbbell size={32} /> },
+        { id: 'pass', title: t('packages.pass_title'), price: `${convertPrice(4500)} ${currency}`, description: t('packages.pass_sub'), priceVal: 4500, icon: <Trophy size={32} /> },
+        { id: 'advanced', title: t('booking.daily.advanced_title'), price: `${convertPrice(700)} ${currency}`, description: t('booking.daily.advanced_desc'), priceVal: 700, icon: <Zap size={32} /> },
+        { id: 'private', title: t('booking.daily.private_title'), price: `${convertPrice(1500)} ${currency}`, description: t('booking.daily.private_desc'), priceVal: 1500, icon: <User size={32} /> },
+    ];
+
+    const campPackages = [
+        {
+            id: 'fighter',
+            title: t('booking.camp.fighter_title'),
+            price: `${convertPrice(15000)} ${currency}`,
+            description: t('booking.camp.fighter_desc'),
+            monthlyPrice: 15000,
+            icon: <Swords size={32} />
+        },
+        {
+            id: 'camp',
+            title: t('booking.camp.camp_title'),
+            titleShort: 'The Camp',
+            price: `${convertPrice(35000)} ${currency}`,
+            description: t('booking.camp.camp_desc'),
+            popular: true,
+            monthlyPrice: 35000,
+            icon: <Home size={32} />
+        },
+        {
+            id: 'legacy',
+            title: t('booking.camp.legacy_title'),
+            titleShort: 'The Legacy',
+            price: `${convertPrice(65000)} ${currency}`,
+            description: t('booking.camp.legacy_desc'),
+            monthlyPrice: 65000,
+            icon: <Crown size={32} />
+        },
+    ];
+
+    // --- State Initialization Logic ---
+    const getInitialState = () => {
+        const packageId = searchParams.get('package');
+
+        const defaultData = {
+            category: '',
+            classType: '',
+            date: '',
+            endDate: '',
+            time: '',
+            duration: '1 Month',
+            addOns: [] as string[],
+            totalPrice: 0,
+            name: '',
+            email: '',
+            phone: ''
+        };
+
+        if (packageId) {
+            const campPkg = campPackages.find(p => p.id === packageId);
+            if (campPkg) {
+                // It IS a camp package.
+                const days = 30; // Default days for camp selection
+                const monthlyPrice = (campPkg as any).monthlyPrice || 20000;
+                const dailyRate = monthlyPrice / 30;
+                let basePrice = days * dailyRate;
+                const total = Math.round(basePrice); // No addons yet
+
+                return {
+                    step: 3,
+                    data: {
+                        ...defaultData,
+                        category: 'camp',
+                        classType: packageId,
+                        totalPrice: total,
+                        duration: '1 Month'
+                    }
+                };
+            }
+
+            const dailyPkg = dailyOptions.find(p => p.id === packageId);
+            if (dailyPkg) {
+                return {
+                    step: 3,
+                    data: {
+                        ...defaultData,
+                        category: 'daily',
+                        classType: packageId,
+                        totalPrice: dailyPkg.priceVal,
+                        duration: '1 Session'
+                    }
+                };
+            }
+        }
+
+        return { step: 1, data: defaultData };
+    };
+
+    const initialState = getInitialState();
+
+    const [step, setStep] = useState(initialState.step);
+    const [bookingData, setBookingData] = useState(initialState.data);
 
     // Date Logic
     const today = new Date();
@@ -104,19 +208,7 @@ const BookingPage = () => {
     minDate.setDate(today.getDate() + 2); // Enforce 48h notice
     const minDateString = minDate.toISOString().split('T')[0];
 
-    const [bookingData, setBookingData] = useState({
-        category: '',
-        classType: '',
-        date: '',
-        endDate: '',
-        time: '',
-        duration: '1 Month',
-        addOns: [] as string[],
-        totalPrice: 0,
-        name: '',
-        email: '',
-        phone: ''
-    });
+    // const [bookingData, setBookingData] = useState ... (REMOVED, using above)
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
@@ -194,43 +286,6 @@ const BookingPage = () => {
             setIsSuccess(true);
         }, 2000);
     };
-
-    const dailyOptions = [
-        { id: 'beginner', title: t('booking.daily.beginner_title'), price: `${convertPrice(500)} ${currency}`, description: t('booking.daily.beginner_desc'), priceVal: 500, icon: <Dumbbell size={32} /> },
-        { id: 'pass', title: t('packages.pass_title'), price: `${convertPrice(4500)} ${currency}`, description: t('packages.pass_sub'), priceVal: 4500, icon: <Trophy size={32} /> },
-        { id: 'advanced', title: t('booking.daily.advanced_title'), price: `${convertPrice(700)} ${currency}`, description: t('booking.daily.advanced_desc'), priceVal: 700, icon: <Zap size={32} /> },
-        { id: 'private', title: t('booking.daily.private_title'), price: `${convertPrice(1500)} ${currency}`, description: t('booking.daily.private_desc'), priceVal: 1500, icon: <User size={32} /> },
-    ];
-
-    const campPackages = [
-        {
-            id: 'fighter',
-            title: t('booking.camp.fighter_title'),
-            price: `${convertPrice(15000)} ${currency}`,
-            description: t('booking.camp.fighter_desc'),
-            monthlyPrice: 15000,
-            icon: <Swords size={32} />
-        },
-        {
-            id: 'camp',
-            title: t('booking.camp.camp_title'),
-            titleShort: 'The Camp',
-            price: `${convertPrice(35000)} ${currency}`,
-            description: t('booking.camp.camp_desc'),
-            popular: true,
-            monthlyPrice: 35000,
-            icon: <Home size={32} />
-        },
-        {
-            id: 'legacy',
-            title: t('booking.camp.legacy_title'),
-            titleShort: 'The Legacy',
-            price: `${convertPrice(65000)} ${currency}`,
-            description: t('booking.camp.legacy_desc'),
-            monthlyPrice: 65000,
-            icon: <Crown size={32} />
-        },
-    ];
 
     // Quick Select Buttons
     const quickDurations = [
@@ -404,46 +459,7 @@ const BookingPage = () => {
     };
     const visaInfo = getVisaStatus();
 
-    // Effect to handle URL params (pre-select package)
-    useEffect(() => {
-        const packageId = searchParams.get('package');
-        if (packageId) {
-            // Check if it's a camp package
-            const campPkg = campPackages.find(p => p.id === packageId);
-            if (campPkg) {
-                // It IS a camp package.
-                const days = 30; // Default days for camp selection
-                const monthlyPrice = (campPkg as any).monthlyPrice || 20000;
-                const dailyRate = monthlyPrice / 30;
-                let basePrice = days * dailyRate;
-                const total = Math.round(basePrice); // No addons yet
-
-                setBookingData(prev => ({
-                    ...prev,
-                    category: 'camp',
-                    classType: packageId,
-                    totalPrice: total,
-                    duration: '1 Month'
-                }));
-                setStep(3); // Jump to date selection
-            } else {
-                // Check if it's a daily package
-                const dailyPkg = dailyOptions.find(p => p.id === packageId);
-                if (dailyPkg) {
-                    setBookingData(prev => ({
-                        ...prev,
-                        category: 'daily',
-                        classType: packageId,
-                        totalPrice: dailyPkg.priceVal,
-                        duration: '1 Session'
-                    }));
-                    setStep(3); // Jump to date selection
-                }
-            }
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams]); // Run when search params change
-
+    // REMOVED useEffect for search params
 
     return (
         <div

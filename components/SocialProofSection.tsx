@@ -5,14 +5,14 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const socialImages = [
-    '/images/social-selfie.png',
-    '/images/social-training.png',
-    '/images/social-group.png',
-    '/images/social-gym-class.jpg',
-    '/images/social-selfie.png',
-    '/images/social-training.png',
-    '/images/social-group.png',
-    '/images/social-sparring.png',
+    '/images/social-selfie.webp',
+    '/images/social-training.webp',
+    '/images/social-group.webp',
+    '/images/social-gym-class.webp',
+    '/images/social-selfie.webp',
+    '/images/social-training.webp',
+    '/images/social-group.webp',
+    '/images/social-sparring.webp',
 ];
 
 export const SocialProofSection = () => {

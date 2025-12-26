@@ -49,7 +49,7 @@ export const Navbar = () => {
                         }
                     }}
                 >
-                    <img src="/images/logo-icon.png" alt="Sasiprapa Gym" loading="lazy" decoding="async" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-200" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                    <img src="/images/logo-icon.webp" alt="Sasiprapa Gym" loading="lazy" decoding="async" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-200" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                     <span className="font-display font-bold text-2xl tracking-tighter text-muay-bone group-hover:text-white transition-colors">
                         SASIPRAPA
                     </span>
