@@ -1,13 +1,13 @@
-
+```
 export const translations = {
     EN: {
         nav: {
             camp: "The Camp",
-            living: "Living in Bangkok",
+            living: "Living In BKK",
             fighters: "Fighters",
             history: "History",
-            visa: "Visa Assessment",
-            book: "Book Now"
+            book: "Book Now",
+            visa: "Visa Assessment"
         },
         hero: {
             subtitle: "BANGKOK, THAILAND",
@@ -59,8 +59,12 @@ export const translations = {
             saksri_title: "Lumpinee Champion",
             rungravee_nick: "Diamond Elbow",
             rungravee_title: "Rajadamnern Champion",
-            thongchai_nick: "Iron Leg",
-            thongchai_title: "World Champion"
+            thongchai_nick: "The Iron Leg",
+            thongchai_title: "World Champion",
+            saksri_name: "Malaipet 'The Diamond' Sasiprapa",
+            rungravee_name: "Rungravee Sasiprapa",
+            thongchai_name: "Nakrob Fairtex",
+            official_highlights: "Official Highlights"
         },
         faq: {
             title: "Plan Your Trip",
@@ -317,8 +321,8 @@ export const translations = {
             q_nationality: "What is your nationality?",
             q_purpose: "What is your main purpose for staying in Thailand?",
             purpose_remote: "Remote Work / Digital Nomad",
-            purpose_muaythai: "Muay Thai Training & Competition",
-            purpose_leisure: "Leisure & Fitness",
+            purpose_career: "Muay Thai Training & Competition",
+            purpose_fitness: "Leisure & Fitness",
 
             q_duration: "How long do you plan to stay?",
             duration_short: "Under 3 Months",
@@ -333,8 +337,8 @@ export const translations = {
             q_remote_job: "Do you have a remote job or income source outside Thailand?",
 
             btn_submit: "Initialize Verification",
-            btn_next: "Next Question",
-            btn_back: "Previous",
+            btn_next: "Next",
+            btn_back: "Back",
             btn_restart: "Restart Protocol",
 
             result_loading: "Analyzing Qualifications...",
@@ -346,6 +350,11 @@ export const translations = {
             next_steps: "Next Steps",
             cta_book: "Book Your Camp Package",
             cta_consult: "Talk to a Visa Specialist",
+            btn_start_booking: "Start Booking",
+
+            desc_career: "Learning skills or culture",
+            desc_remote: "Digital Nomad lifestyle",
+            desc_fitness: "Pure tourism & relaxation",
 
             footer_security: "Data handled under security protocol TH-S-2284",
 
@@ -373,7 +382,7 @@ export const translations = {
             dtv_title: "Destination Thailand Visa (DTV)",
             dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai. Requires proof of 500,000 THB savings.",
             ed_title: "Education Visa (ED)",
-            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No exit required (Standard reporting applies).",
+            ed_desc: "6 - 12 Months. Ideal for students. No exit required (Standard reporting applies).",
             tourist_title: "Tourist Visa (TR/Exemption)",
             tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
 
@@ -443,12 +452,12 @@ export const translations = {
     },
     RU: {
         nav: {
-            camp: "Кэмп",
+            camp: "Лагерь",
             living: "Жизнь в Бангкоке",
             fighters: "Бойцы",
             history: "История",
-            visa: "Виза",
-            book: "Забронировать"
+            book: "Забронировать",
+            visa: "Оценка Визы"
         },
         hero: {
             subtitle: "БАНГКОК, ТАИЛАНД",
@@ -500,8 +509,12 @@ export const translations = {
             saksri_title: "Чемпион Люмпини",
             rungravee_nick: "Алмазный Локоть",
             rungravee_title: "Чемпион Раджадамнерн",
-            thongchai_nick: "Железная Нога",
-            thongchai_title: "Чемпион Мира"
+            thongchai_nick: "Железная нога",
+            thongchai_title: "Чемпион мира",
+            saksri_name: "Малайпет 'Бриллиант' Сасипрапа",
+            rungravee_name: "Рунгшави Сасипрапа",
+            thongchai_name: "Накроб Фэйртекс",
+            official_highlights: "Официальные моменты"
         },
         faq: {
             title: "Спланируйте поездку",
@@ -758,8 +771,8 @@ export const translations = {
             q_nationality: "Ваше гражданство?",
             q_purpose: "Какова ваша основная цель пребывания в Таиланде?",
             purpose_remote: "Удаленная работа / Цифровой кочевник",
-            purpose_muaythai: "Тренировки Муай Тай и соревнования",
-            purpose_leisure: "Отдых и фитнес",
+            purpose_career: "Тренировки Муай Тай и соревнования",
+            purpose_fitness: "Отдых и фитнес",
 
             q_duration: "Как долго вы планируете оставаться?",
             duration_short: "Менее 3 месяцев",
@@ -774,7 +787,7 @@ export const translations = {
             q_remote_job: "У вас есть удаленная работа или источник дохода за пределами Таиланда?",
 
             btn_submit: "Начать проверку",
-            btn_next: "Следующий вопрос",
+            btn_next: "Далее",
             btn_back: "Назад",
             btn_restart: "Начать заново",
 
@@ -787,6 +800,11 @@ export const translations = {
             next_steps: "Дальнейшие шаги",
             cta_book: "Забронировать пакет обучения",
             cta_consult: "Связаться с визовым специалистом",
+            btn_start_booking: "Начать бронирование",
+
+            desc_career: "Изучение навыков или культуры",
+            desc_remote: "Образ жизни цифрового кочевника",
+            desc_fitness: "Чистый туризм и отдых",
 
             footer_security: "Данные обрабатываются согласно протоколу безопасности TH-S-2284",
 
@@ -888,8 +906,8 @@ export const translations = {
             living: "曼谷生活",
             fighters: "拳手",
             history: "历史",
-            visa: "签证评估",
-            book: "立即预订"
+            book: "立即预订",
+            visa: "签证评估"
         },
         hero: {
             subtitle: "泰国曼谷",
@@ -942,7 +960,11 @@ export const translations = {
             rungravee_nick: "钻石肘",
             rungravee_title: "拉差当能冠军",
             thongchai_nick: "铁腿",
-            thongchai_title: "世界冠军"
+            thongchai_title: "世界冠军",
+            saksri_name: "Malaipet 'The Diamond' Sasiprapa",
+            rungravee_name: "Rungravee Sasiprapa",
+            thongchai_name: "Nakrob Fairtex",
+            official_highlights: "官方精彩集锦"
         },
         faq: {
             title: "规划行程",
@@ -1199,6 +1221,34 @@ export const translations = {
             purpose_remote: "远程工作",
             purpose_career: "泰拳职业生涯",
             purpose_fitness: "健身与文化",
+
+            q_nationality: "您的国籍是？",
+            q_purpose: "您在泰国的主要目的是？",
+            q_duration: "您计划停留多久？",
+            q_in_thailand: "您目前在泰国吗？",
+            q_remote_job: "您有远程工作或泰国境外的收入来源吗？",
+
+            duration_short: "3个月以内",
+            duration_medium: "3-6个月",
+            duration_long: "6-12个月",
+            duration_extended: "1年以上",
+
+            yes: "是",
+            no: "否",
+
+            btn_back: "返回",
+            btn_next: "下一步",
+            btn_restart: "重新开始",
+
+            result_loading: "正在分析资格...",
+            result_ready: "协议完成：评估就绪",
+
+            recommendation: "推荐签证策略",
+
+            next_steps: "后续步骤",
+            cta_book: "预订您的训练营套餐",
+            cta_consult: "咨询签证专家",
+
             btn_submit: "开始验证",
             footer_security: "数据处理符合安全协议 TH-S-2284",
 
@@ -1238,7 +1288,12 @@ export const translations = {
             tourist_features_2: "入境简单",
 
             btn_chat: "在线咨询",
-            btn_start_over: "重新开始"
+            btn_start_over: "重新开始",
+            btn_start_booking: "开始预订",
+
+            desc_career: "学习技能或文化",
+            desc_remote: "数字游民生活方式",
+            desc_fitness: "纯粹的旅游与放松",
         },
         footer: {
             rights: "Sasiprapa Gym. 保留所有权利。",
@@ -1300,7 +1355,8 @@ export const translations = {
             living: "バンコクでの生活",
             fighters: "ファイター",
             history: "歴史",
-            book: "今すぐ予約"
+            book: "今すぐ予約",
+            visa: "ビザ査定"
         },
         hero: {
             subtitle: "バンコク、タイ",
@@ -1353,7 +1409,11 @@ export const translations = {
             rungravee_nick: "ダイヤモンド・エルボー",
             rungravee_title: "ラジャダムナン王者",
             thongchai_nick: "アイアン・レッグ",
-            thongchai_title: "世界王者"
+            thongchai_title: "世界王者",
+            saksri_name: "Malaipet 'The Diamond' Sasiprapa",
+            rungravee_name: "Rungravee Sasiprapa",
+            thongchai_name: "Nakrob Fairtex",
+            official_highlights: "公式ハイライト"
         },
         faq: {
             title: "旅の計画",
@@ -1610,47 +1670,80 @@ export const translations = {
             purpose_remote: "リモートワーク",
             purpose_career: "ムエタイキャリア",
             purpose_fitness: "フィットネスと文化",
+
+            q_nationality: "国籍はどちらですか？",
+            q_purpose: "タイ滞在の主な目的は何ですか？",
+            q_duration: "滞在予定期間は？",
+            q_in_thailand: "現在タイ国内にいますか？",
+            q_remote_job: "タイ国外にリモートワークや収入源がありますか？",
+
+            duration_short: "3ヶ月未満",
+            duration_medium: "3〜6ヶ月",
+            duration_long: "6〜12ヶ月",
+            duration_extended: "1年以上",
+
+            yes: "はい",
+            no: "いいえ",
+
+            btn_back: "戻る",
+            btn_next: "次へ",
+            btn_restart: "最初からやり直す",
+
+            result_loading: "資格を分析中...",
+            result_ready: "プロトコル完了：評価準備完了",
+
+            recommendation: "推奨されるビザ戦略",
+
+            next_steps: "次のステップ",
+            cta_book: "キャンプパッケージを予約する",
+            cta_consult: "ビザ専門家に相談する",
+
             btn_submit: "検証を開始",
             footer_security: "データはセキュリティプロトコルTH-S-2284に基づいて処理されます",
 
-            // Fallback to English for new keys
-            step_who: "Who Are You?",
-            step_purpose: "Your Purpose",
-            step_duration: "How Long?",
-            step_location: "Current Location",
-            step_employment: "Employment",
-            step_match: "Your Match",
+            // Japanese translations
+            step_who: "あなたは誰ですか？",
+            step_purpose: "目的",
+            step_duration: "期間",
+            step_location: "現在の場所",
+            step_employment: "雇用形態",
+            step_match: "診断結果",
 
-            intro_text_0: "Navigate the complexities of Thai immigration with our automated assessment tool.",
-            intro_text_1: "We need a few details to tailor the best visa options specifically for your nationality.",
-            intro_text_2: "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you.",
-            intro_text_3: "The length of your stay significantly impacts which visa types are available to you.",
-            intro_text_4: "Are you already enjoying the Thai heat, or planning your journey from abroad?",
-            intro_text_5: "Digital nomads have special privileges in Thailand. Let's see if you qualify.",
-            intro_text_6: "Based on your profile, we've identified the optimal visa strategy for your stay.",
+            intro_text_0: "自動査定ツールでタイの入国審査の複雑さを解消しましょう。",
+            intro_text_1: "あなたの国籍に最適なビザオプションを提案するために、いくつかの詳細が必要です。",
+            intro_text_2: "タイに来る目的を教えてください。トレーニング、仕事、リラックスなど、あなたに合ったビザがあります。",
+            intro_text_3: "滞在期間は、利用可能なビザの種類に大きく影響します。",
+            intro_text_4: "すでにタイの暑さを楽しんでいますか？それとも海外からの旅行を計画中ですか？",
+            intro_text_5: "デジタルノマドにはタイで特別な特権があります。資格があるか確認しましょう。",
+            intro_text_6: "あなたのプロフィールに基づいて、最適なビザ戦略を特定しました。",
 
-            rules_updated: "2024 Rules Updated",
-            ready_badge: "Muay Thai & DTV Ready",
-            analyzing_title: "Finding Your Visa...",
-            analyzing_text: "VALIDATING PROTOCOLS",
-            match_found: "Perfect Match Found",
+            rules_updated: "2024年 規則更新済み",
+            ready_badge: "ムエタイ & DTV 対応",
+            analyzing_title: "ビザを検索中...",
+            analyzing_text: "プロトコル検証中",
+            match_found: "最適なビザが見つかりました",
 
-            dtv_title: "Destination Thailand Visa (DTV)",
-            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
-            ed_title: "Education Visa (ED)",
-            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
-            tourist_title: "Tourist Visa (TR/Exemption)",
-            tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
+            dtv_title: "デスティネーション・タイランド・ビザ (DTV)",
+            dtv_desc: "究極のデジタルノマドビザ。リモートワークやムエタイトレーニングをしながら最長5年（1回の入国で180日）滞在可能。",
+            ed_title: "教育ビザ (ED)",
+            ed_desc: "熱心な学生に最適。ムエタイカリキュラムに登録することで長期滞在（6-12ヶ月）が可能。ビザラン不要。",
+            tourist_title: "観光ビザ (TR/免除)",
+            tourist_desc: "短期休暇やトレーニングキャンプに最適。ほとんどの国籍で60日（+30日延長可能）。シンプルで効果的。",
 
-            dtv_features_1: "5 Year Validity",
-            dtv_features_2: "Work Allowed",
-            ed_features_1: "6-12 Months",
-            ed_features_2: "Study Focus",
-            tourist_features_1: "60-90 Days",
-            tourist_features_2: "Easy Entry",
+            dtv_features_1: "5年有効",
+            dtv_features_2: "就労可能",
+            ed_features_1: "6-12ヶ月",
+            ed_features_2: "学習重視",
+            tourist_features_1: "60-90日",
+            tourist_features_2: "入国が容易",
 
-            btn_chat: "Chat Support",
-            btn_start_over: "Start Over"
+            desc_career: "スキルや文化を学ぶ",
+            desc_remote: "デジタルノマドのライフスタイル",
+            desc_fitness: "純粋な観光とリラックス",
+
+            btn_start_booking: "予約を開始",
+            btn_chat: "チャットサポート",
+            btn_start_over: "やり直す"
         },
         footer: {
             rights: "Sasiprapa Gym. All Rights Reserved.",
@@ -1712,7 +1805,8 @@ export const translations = {
             living: "การใช้ชีวิตในกรุงเทพฯ",
             fighters: "นักมวย",
             history: "ประวัติ",
-            book: "จองเลย"
+            book: "จองเลย",
+            visa: "ประเมินวีซ่า"
         },
         hero: {
             subtitle: "กรุงเทพมหานคร, ประเทศไทย",
@@ -1765,7 +1859,11 @@ export const translations = {
             rungravee_nick: "ศอกเพชร",
             rungravee_title: "แชมป์ราชดำเนิน",
             thongchai_nick: "ขุนเข่าพลังช้าง",
-            thongchai_title: "แชมป์โลก"
+            thongchai_title: "แชมป์โลก",
+            saksri_name: "มาลัยเพชร ศศิประภา",
+            rungravee_name: "รุ่งราวี ศศิประภา",
+            thongchai_name: "นักรบ แฟร์เท็กซ์",
+            official_highlights: "ไฮไลท์อย่างเป็นทางการ"
         },
         faq: {
             title: "วางแผนการเดินทาง",
@@ -2022,47 +2120,80 @@ export const translations = {
             purpose_remote: "ทำงานทางไกล",
             purpose_career: "อาชีพนักมวยไทย",
             purpose_fitness: "ฟิตเนสและวัฒนธรรม",
+
+            q_nationality: "สัญชาติของคุณคือ?",
+            q_purpose: "วัตถุประสงค์หลักในการพำนักในประเทศไทยของคุณคือ?",
+            q_duration: "คุณวางแผนจะอยู่นานแค่ไหน?",
+            q_in_thailand: "ตอนนี้คุณอยู่ในประเทศไทยหรือไม่?",
+            q_remote_job: "คุณมีงานระยะไกลหรือแหล่งรายได้จากต่างประเทศหรือไม่?",
+
+            duration_short: "น้อยกว่า 3 เดือน",
+            duration_medium: "3 - 6 เดือน",
+            duration_long: "6 - 12 เดือน",
+            duration_extended: "มากกว่า 1 ปี",
+
+            yes: "ใช่",
+            no: "ไม่",
+
+            btn_back: "ย้อนกลับ",
+            btn_next: "ถัดไป",
+            btn_restart: "เริ่มใหม่",
+
+            result_loading: "กำลังวิเคราะห์คุณสมบัติ...",
+            result_ready: "โปรโตคอลเสร็จสมบูรณ์: พร้อมประเมิน",
+
+            recommendation: "กลยุทธ์วีซ่าที่แนะนำ",
+
+            next_steps: "ขั้นตอนถัดไป",
+            cta_book: "จองแพ็คเกจค่ายมวย",
+            cta_consult: "ปรึกษาผู้เชี่ยวชาญด้านวีซ่า",
+
             btn_submit: "เริ่มการตรวจสอบ",
             footer_security: "ข้อมูลถูกจัดการภายใต้ระเบียบความปลอดภัย TH-S-2284",
 
-            // Fallback to English for new keys
-            step_who: "Who Are You?",
-            step_purpose: "Your Purpose",
-            step_duration: "How Long?",
-            step_location: "Current Location",
-            step_employment: "Employment",
-            step_match: "Your Match",
+            // Thai translations
+            step_who: "คุณคือใคร?",
+            step_purpose: "วัตถุประสงค์ของคุณ",
+            step_duration: "นานแค่ไหน?",
+            step_location: "สถานที่ปัจจุบัน",
+            step_employment: "การจ้างงาน",
+            step_match: "ผลลัพธ์ของคุณ",
 
-            intro_text_0: "Navigate the complexities of Thai immigration with our automated assessment tool. Secure your stay in the Land of Smiles.",
-            intro_text_1: "We need a few details to tailor the best visa options specifically for your nationality.",
-            intro_text_2: "Tell us what brings you to Thailand. Whether it's training, working, or relaxing, there's a visa for you.",
-            intro_text_3: "The length of your stay significantly impacts which visa types are available to you.",
-            intro_text_4: "Are you already enjoying the Thai heat, or planning your journey from abroad?",
-            intro_text_5: "Digital nomads have special privileges in Thailand. Let's see if you qualify.",
-            intro_text_6: "Based on your profile, we've identified the optimal visa strategy for your stay.",
+            intro_text_0: "จัดการความซับซ้อนของการตรวจคนเข้าเมืองไทยด้วยเครื่องมือประเมินอัตโนมัติของเรา",
+            intro_text_1: "เราต้องการรายละเอียดเล็กน้อยเพื่อเลือกตัวเลือกวีซ่าที่ดีที่สุดสำหรับสัญชาติของคุณ",
+            intro_text_2: "บอกเราว่าอะไรพาคุณมาที่ประเทศไทย ไม่ว่าจะเป็นการฝึกซ้อม ทำงาน หรือพักผ่อน เรามีวีซ่าที่เหมาะกับคุณ",
+            intro_text_3: "ระยะเวลาในการพำนักมีผลอย่างมากต่อประเภทวีซ่าที่คุณสามารถขอได้",
+            intro_text_4: "คุณกำลังสนุกกับอากาศร้อนของไทยอยู่แล้ว หรือกำลังวางแผนเดินทางจากต่างประเทศ?",
+            intro_text_5: "Digital Nomads มีสิทธิพิเศษในประเทศไทย มาดูกันว่าคุณเข้าเกณฑ์หรือไม่",
+            intro_text_6: "จากข้อมูลของคุณ เราได้ระบุกลยุทธ์วีซ่าที่ดีที่สุดสำหรับการเข้าพักของคุณ",
 
-            rules_updated: "2024 Rules Updated",
-            ready_badge: "Muay Thai & DTV Ready",
-            analyzing_title: "Finding Your Visa...",
-            analyzing_text: "VALIDATING PROTOCOLS",
-            match_found: "Perfect Match Found",
+            rules_updated: "อัปเดตกฎปี 2567",
+            ready_badge: "พร้อมสำหรับมวยไทย & DTV",
+            analyzing_title: "กำลังค้นหาวีซ่า...",
+            analyzing_text: "ตรวจสอบระเบียบการ",
+            match_found: "พบสิ่งที่เหมาะสมที่สุด",
 
             dtv_title: "Destination Thailand Visa (DTV)",
-            dtv_desc: "The ultimate digital nomad visa. Stay for up to 5 years (180 days per entry) while working remotely or training Muay Thai.",
-            ed_title: "Education Visa (ED)",
-            ed_desc: "Perfect for dedicated students. Stay long-term (6-12 months) by enrolling in our Muay Thai curriculum. No border runs needed.",
-            tourist_title: "Tourist Visa (TR/Exemption)",
-            tourist_desc: "Best for short holidays and training camps. 60 days (extendable +30) for most nationalities. Simple and effective.",
+            dtv_desc: "วีซ่า Digital Nomad ที่ดีที่สุด อยู่ได้นานถึง 5 ปี (180 วันต่อครั้ง) พร้อมทำงานทางไกลหรือฝึกมวยไทยได้",
+            ed_title: "วีซ่าการศึกษา (ED)",
+            ed_desc: "เหมาะสำหรับนักเรียนที่ทุ่มเท อยู่ระยะยาว (6-12 เดือน) โดยลงเรียนหลักสูตรมวยไทยของเรา ไม่ต้องเดินทางออกนอกประเทศ",
+            tourist_title: "วีซ่าท่องเที่ยว (TR/ผ่อนผัน)",
+            tourist_desc: "ดีที่สุดสำหรับวันหยุดสั้นๆ และค่ายฝึกซ้อม 60 วัน (ต่อได้ +30) สำหรับสัญชาติส่วนใหญ่ ง่ายและรวดเร็ว",
 
-            dtv_features_1: "5 Year Validity",
-            dtv_features_2: "Work Allowed",
-            ed_features_1: "6-12 Months",
-            ed_features_2: "Study Focus",
-            tourist_features_1: "60-90 Days",
-            tourist_features_2: "Easy Entry",
+            dtv_features_1: "อายุ 5 ปี",
+            dtv_features_2: "ทำงานได้",
+            ed_features_1: "6-12 เดือน",
+            ed_features_2: "เน้นการเรียน",
+            tourist_features_1: "60-90 วัน",
+            tourist_features_2: "เข้าง่าย",
 
-            btn_chat: "Chat Support",
-            btn_start_over: "Start Over"
+            desc_career: "เรียนรู้ทักษะหรือวัฒนธรรม",
+            desc_remote: "ไลฟ์สไตล์ Digital Nomad",
+            desc_fitness: "การท่องเที่ยวและพักผ่อน",
+
+            btn_start_booking: "เริ่มการจอง",
+            btn_chat: "แชทกับเจ้าหน้าที่",
+            btn_start_over: "เริ่มใหม่"
         },
         footer: {
             rights: "ศศิประภายิม สงวนลิขสิทธิ์",

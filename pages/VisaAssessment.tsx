@@ -41,7 +41,7 @@ export const VisaAssessment = () => {
         if (data.remoteJob && (data.duration === 'duration_long' || data.duration === 'duration_extended')) {
             return 'dtv';
         }
-        if (data.purpose === 'purpose_muaythai' || data.duration === 'duration_medium' || data.duration === 'duration_long') {
+        if (data.purpose === 'purpose_career' || data.duration === 'duration_medium' || data.duration === 'duration_long') {
             return 'ed';
         }
         return 'tourist';
@@ -194,14 +194,14 @@ export const VisaAssessment = () => {
                                     </div>
                                     <div className="pt-8 flex justify-between items-center border-t border-white/5 mt-8">
                                         <button onClick={prevStep} className="text-muay-dim hover:text-white flex items-center gap-2 font-display font-medium uppercase tracking-wider text-sm transition-colors px-4 py-2 hover:bg-white/5 rounded-lg">
-                                            <ArrowLeft size={16} /> Back
+                                            <ArrowLeft size={16} /> {t('visa_assessment.btn_back')}
                                         </button>
                                         <button
                                             disabled={!data.name || !data.nationality}
                                             onClick={nextStep}
                                             className="bg-white text-black px-8 py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:bg-muay-red hover:text-white hover:shadow-[0_0_20px_rgba(220,38,38,0.4)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 group"
                                         >
-                                            Next <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                                            {t('visa_assessment.btn_next')} <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                                         </button>
                                     </div>
                                 </motion.div>
@@ -209,9 +209,9 @@ export const VisaAssessment = () => {
                             {step === 2 && (
                                 <motion.div key="step2" {...fadeIn} className="space-y-4">
                                     {[
-                                        { id: 'purpose_muaythai', icon: Shield, label: t('visa_assessment.purpose_career'), desc: 'Learning skills or culture' },
-                                        { id: 'purpose_remote', icon: Briefcase, label: t('visa_assessment.purpose_remote'), desc: 'Digital Nomad lifestyle' },
-                                        { id: 'purpose_leisure', icon: Sun, label: t('visa_assessment.purpose_fitness'), desc: 'Pure tourism & relaxation' }
+                                        { id: 'purpose_career', icon: Shield, label: t('visa_assessment.purpose_career'), desc: t('visa_assessment.desc_career') },
+                                        { id: 'purpose_remote', icon: Briefcase, label: t('visa_assessment.purpose_remote'), desc: t('visa_assessment.desc_remote') },
+                                        { id: 'purpose_fitness', icon: Sun, label: t('visa_assessment.purpose_fitness'), desc: t('visa_assessment.desc_fitness') }
                                     ].map((opt) => (
                                         <button
                                             key={opt.id}
@@ -234,7 +234,7 @@ export const VisaAssessment = () => {
                                         </button>
                                     ))}
                                     <button onClick={prevStep} className="mt-8 text-muay-dim hover:text-white flex items-center gap-2 font-display font-medium uppercase tracking-wider text-sm transition-colors px-4 py-2 hover:bg-white/5 rounded-lg">
-                                        <ArrowLeft size={16} /> Back
+                                        <ArrowLeft size={16} /> {t('visa_assessment.btn_back')}
                                     </button>
                                 </motion.div>
                             )}
@@ -264,7 +264,7 @@ export const VisaAssessment = () => {
                                         </button>
                                     ))}
                                     <button onClick={prevStep} className="mt-8 text-muay-dim hover:text-white flex items-center gap-2 font-display font-bold uppercase tracking-wider text-sm transition-colors px-4 py-2 hover:bg-white/5 rounded-lg">
-                                        <ArrowLeft size={16} /> Back
+                                        <ArrowLeft size={16} /> {t('visa_assessment.btn_back')}
                                     </button>
                                 </motion.div>
                             )}
@@ -292,7 +292,7 @@ export const VisaAssessment = () => {
                                         ))}
                                     </div>
                                     <button onClick={prevStep} className="mt-4 mx-auto text-muay-dim hover:text-white flex items-center justify-center gap-2 font-display font-medium uppercase tracking-wider text-sm transition-colors w-full text-center">
-                                        <ArrowLeft size={16} /> Back
+                                        <ArrowLeft size={16} /> {t('visa_assessment.btn_back')}
                                     </button>
                                 </motion.div>
                             )}
@@ -323,7 +323,7 @@ export const VisaAssessment = () => {
                                         ))}
                                     </div>
                                     <button onClick={prevStep} className="mt-4 mx-auto text-muay-dim hover:text-white flex items-center justify-center gap-2 font-display font-medium uppercase tracking-wider text-sm transition-colors w-full text-center">
-                                        <ArrowLeft size={16} /> Back
+                                        <ArrowLeft size={16} /> {t('visa_assessment.btn_back')}
                                     </button>
                                 </motion.div>
                             )}
@@ -415,7 +415,7 @@ export const VisaAssessment = () => {
 
                                     <div className="grid grid-cols-2 gap-4">
                                         <Link to="/book" className="flex items-center justify-center gap-2 bg-gradient-to-r from-muay-red to-red-600 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:brightness-110 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-all">
-                                            Start Booking
+                                            {t('visa_assessment.btn_start_booking')}
                                         </Link>
                                         <a href="https://wa.me/66818566684" className="flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white py-4 rounded-lg font-display font-medium uppercase tracking-wider hover:bg-white/10 hover:border-white transition-all">
                                             {t('visa_assessment.btn_chat')}

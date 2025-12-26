@@ -363,13 +363,13 @@ const FightersGrid = () => {
 
     const fighters: (ChampionData & { nickname: string, img: string, stats: any })[] = [
         {
-            name: "Malaipet 'The Diamond' Sasiprapa",
-            nickname: t('fighters.saksri_nick'), // Keeping translation key for nickname or using fallback? User prompt implies specific names. Let's use the prompt's name structure but keep nickname field if needed for UI.
+            name: t('fighters.saksri_name'),
+            nickname: t('fighters.saksri_nick'),
             img: "/images/champion-malaipet.png",
             stats: { fights: "200+", wins: "150", titles: t('fighters.saksri_title') },
             highlights: [
                 {
-                    "title": "The Diamond - Career Highlights",
+                    "title": t('fighters.official_highlights'),
                     "url": "https://www.youtube.com/watch?v=qAsFH0lDB0s"
                 },
                 {
@@ -383,13 +383,13 @@ const FightersGrid = () => {
             ]
         },
         {
-            name: "Rungravee Sasiprapa",
+            name: t('fighters.rungravee_name'),
             nickname: t('fighters.rungravee_nick'),
             img: "/images/champion-rungravee.png",
             stats: { fights: "180+", wins: "135", titles: t('fighters.rungravee_title') },
             highlights: [
                 {
-                    "title": "Aggressive Style Highlights",
+                    "title": t('fighters.official_highlights'),
                     "url": "https://www.youtube.com/watch?v=GR2DseUgQ8A"
                 },
                 {
@@ -403,13 +403,13 @@ const FightersGrid = () => {
             ]
         },
         {
-            name: "Nakrob Fairtex", // formerly Kaensuan Sasiprapa
+            name: t('fighters.thongchai_name'), // formerly Kaensuan Sasiprapa
             nickname: t('fighters.thongchai_nick'),
             img: "/images/champion-nakrob.png",
             stats: { fights: "250+", wins: "190", titles: t('fighters.thongchai_title') },
             highlights: [
                 {
-                    "title": "Modern Era Highlights",
+                    "title": t('fighters.official_highlights'),
                     "url": "https://www.youtube.com/watch?v=VRcWDwgAToU"
                 },
                 {
