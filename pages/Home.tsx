@@ -857,13 +857,15 @@ const FacilitiesSection = () => {
     );
 };
 
-const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string) => void }) => {
+
+const PackagesSection = () => {
     const [pricingMode, setPricingMode] = useState<'daily' | 'camp'>('daily');
     const { t } = useLanguage();
     const navigate = useNavigate();
 
     const dailyPackages = [
         {
+            id: 'beginner',
             title: t('packages.dropin_title'),
             subtitle: t('packages.dropin_sub'),
             price: "500",
@@ -873,6 +875,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
             highlight: false
         },
         {
+            id: 'pass',
             title: t('packages.pass_title'),
             subtitle: t('packages.pass_sub'),
             price: "4,500",
@@ -882,6 +885,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
             highlight: false
         },
         {
+            id: 'private',
             title: t('packages.private_title'),
             subtitle: t('packages.private_sub'),
             price: "1,500",
@@ -894,6 +898,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
 
     const campPackages = [
         {
+            id: 'fighter',
             title: t('packages.fighter_title'),
             subtitle: t('packages.fighter_sub'),
             price: "15,000",
@@ -903,6 +908,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
             highlight: false
         },
         {
+            id: 'camp',
             title: t('packages.standard_title'),
             subtitle: t('packages.standard_sub'),
             price: "35,000",
@@ -912,6 +918,7 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
             highlight: true
         },
         {
+            id: 'legacy',
             title: t('packages.vip_title'),
             subtitle: t('packages.vip_sub'),
             price: "65,000",
@@ -1052,11 +1059,9 @@ const PackagesSection = ({ onDropIn }: { onDropIn: (title: string, price: string
                                             whileHover={{ scale: 1.02 }}
                                             whileTap={{ scale: 0.98 }}
                                             onClick={() => {
-                                                if (pricingMode === 'daily') {
-                                                    onDropIn(pkg.title, `${pkg.price} ${pkg.currency}`);
-                                                } else {
-                                                    navigate('/book');
-                                                }
+                                                // Add ID to navigation for ALL packages
+                                                const packageId = (pkg as any).id;
+                                                navigate(`/book?package=${packageId}`);
                                             }}
                                             className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight ? 'bg-muay-red text-white hover:bg-red-700' : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'}`}
                                         >
@@ -1340,16 +1345,6 @@ const ComparisonMatrix = () => {
 };
 
 export const Home = () => {
-    const [bookingModal, setBookingModal] = useState<{ open: boolean; title: string; price: string }>({
-        open: false,
-        title: '',
-        price: ''
-    });
-
-    const openDropIn = (title: string, price: string) => {
-        setBookingModal({ open: true, title, price });
-    };
-
     return (
         <>
             <Hero />
@@ -1361,20 +1356,13 @@ export const Home = () => {
             <JourneyTimeline />
             {/* Comparison Section - Temporarily Removed */}
             {/* <ComparisonMatrix /> */}
-            <PackagesSection onDropIn={openDropIn} />
+            <PackagesSection />
             <VisaSection />
             <FighterFAQ />
             <TestimonialSlider />
             <SocialProofSection />
             <NextIntakeBanner />
             <ContactSection />
-
-            <BookingModal
-                isOpen={bookingModal.open}
-                onClose={() => setBookingModal({ ...bookingModal, open: false })}
-                title={bookingModal.title}
-                price={bookingModal.price}
-            />
         </>
     );
 };

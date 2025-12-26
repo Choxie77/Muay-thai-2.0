@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BookingSummary from '../components/BookingSummary';
 import { Calendar, User, CheckCircle, ArrowRight, ArrowLeft, Dumbbell, Home, Trophy, Sparkles, Crown, Zap, Swords, DollarSign, ChevronDown } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -51,6 +52,7 @@ const CurrencyDropdown = ({ current, rates, onChange }: { current: string, rates
 
 const BookingPage = () => {
     const { t, language } = useLanguage();
+    const [searchParams] = useSearchParams();
     const [step, setStep] = useState(1);
 
     // --- Currency Logic ---
@@ -195,6 +197,7 @@ const BookingPage = () => {
 
     const dailyOptions = [
         { id: 'beginner', title: t('booking.daily.beginner_title'), price: `${convertPrice(500)} ${currency}`, description: t('booking.daily.beginner_desc'), priceVal: 500, icon: <Dumbbell size={32} /> },
+        { id: 'pass', title: t('packages.pass_title'), price: `${convertPrice(4500)} ${currency}`, description: t('packages.pass_sub'), priceVal: 4500, icon: <Trophy size={32} /> },
         { id: 'advanced', title: t('booking.daily.advanced_title'), price: `${convertPrice(700)} ${currency}`, description: t('booking.daily.advanced_desc'), priceVal: 700, icon: <Zap size={32} /> },
         { id: 'private', title: t('booking.daily.private_title'), price: `${convertPrice(1500)} ${currency}`, description: t('booking.daily.private_desc'), priceVal: 1500, icon: <User size={32} /> },
     ];
@@ -400,6 +403,46 @@ const BookingPage = () => {
         return null;
     };
     const visaInfo = getVisaStatus();
+
+    // Effect to handle URL params (pre-select package)
+    useEffect(() => {
+        const packageId = searchParams.get('package');
+        if (packageId) {
+            // Check if it's a camp package
+            const campPkg = campPackages.find(p => p.id === packageId);
+            if (campPkg) {
+                // It IS a camp package.
+                const days = 30; // Default days for camp selection
+                const monthlyPrice = (campPkg as any).monthlyPrice || 20000;
+                const dailyRate = monthlyPrice / 30;
+                let basePrice = days * dailyRate;
+                const total = Math.round(basePrice); // No addons yet
+
+                setBookingData(prev => ({
+                    ...prev,
+                    category: 'camp',
+                    classType: packageId,
+                    totalPrice: total,
+                    duration: '1 Month'
+                }));
+                setStep(3); // Jump to date selection
+            } else {
+                // Check if it's a daily package
+                const dailyPkg = dailyOptions.find(p => p.id === packageId);
+                if (dailyPkg) {
+                    setBookingData(prev => ({
+                        ...prev,
+                        category: 'daily',
+                        classType: packageId,
+                        totalPrice: dailyPkg.priceVal,
+                        duration: '1 Session'
+                    }));
+                    setStep(3); // Jump to date selection
+                }
+            }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams]); // Run when search params change
 
 
     return (
