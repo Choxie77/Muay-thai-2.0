@@ -75,7 +75,7 @@ const FlagAustralia = () => (
 
 import { useLanguage } from '../contexts/LanguageContext';
 
-export const TestimonialSlider = () => {
+export const TestimonialSlider = React.memo(() => {
     const { t } = useLanguage();
 
     const testimonials = [
@@ -235,4 +235,4 @@ export const TestimonialSlider = () => {
       `}</style>
         </section>
     );
-};
+});

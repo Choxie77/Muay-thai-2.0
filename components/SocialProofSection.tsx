@@ -15,7 +15,7 @@ const socialImages = [
     '/images/social-sparring.webp',
 ];
 
-export const SocialProofSection = () => {
+export const SocialProofSection = React.memo(() => {
     const { t } = useLanguage();
     return (
         <section
@@ -89,4 +89,4 @@ export const SocialProofSection = () => {
             </div>
         </section>
     );
-};
+});

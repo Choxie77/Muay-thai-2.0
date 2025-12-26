@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 
-export const JourneyTimeline = () => {
+export const JourneyTimeline = React.memo(() => {
     const { t } = useLanguage();
 
     const timelineSteps = [
@@ -134,4 +134,4 @@ export const JourneyTimeline = () => {
             </div>
         </section>
     );
-};
+});
