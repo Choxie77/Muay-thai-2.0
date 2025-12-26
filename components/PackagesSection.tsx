@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Check, ArrowRight } from 'lucide-react';
+import { Calendar, Users, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SectionHeader } from './SectionHeader';
@@ -83,8 +83,8 @@ export const PackagesSection = React.memo(() => {
         show: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.1
+                staggerChildren: 0.15,
+                delayChildren: 0.2
             }
         },
         exit: {
@@ -98,7 +98,7 @@ export const PackagesSection = React.memo(() => {
         show: {
             opacity: 1,
             y: 0,
-            transition: { type: "spring", stiffness: 40, damping: 15 }
+            transition: { type: "spring", stiffness: 50, damping: 15 }
         },
         exit: { opacity: 0, y: -20 }
     };
@@ -106,23 +106,18 @@ export const PackagesSection = React.memo(() => {
     return (
         <section
             id="packages"
-            className="py-32 bg-muay-black relative overflow-hidden"
+            className="py-24 bg-muay-black relative overflow-hidden"
         >
-            {/* Dynamic Background */}
-            <div className="absolute inset-0 bg-[#0A0A0A]" />
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-30 mix-blend-overlay pointer-events-none" />
-
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-16">
                     <SectionHeader title={t('packages.title')} subtitle={t('packages.subtitle')} />
                 </div>
 
                 {/* Combat UI Toggle Switch */}
-                <div className="flex justify-center mb-20">
-                    <div className="bg-muay-charcoal border-2 border-white/10 relative flex shadow-2xl p-1">
-                        {/* Selected Indicator */}
+                <div className="flex justify-center mb-16">
+                    <div className="bg-muay-charcoal border-2 border-white/10 relative flex shadow-2xl p-1 rounded-sm">
                         <motion.div
-                            className="absolute top-1 bottom-1 bg-muay-red z-0"
+                            className="absolute top-1 bottom-1 bg-muay-red z-0 rounded-sm shadow-[0_0_15px_rgba(220,0,0,0.3)]"
                             initial={false}
                             animate={{
                                 left: pricingMode === 'daily' ? '4px' : '50%',
@@ -133,74 +128,84 @@ export const PackagesSection = React.memo(() => {
 
                         <button
                             onClick={() => setPricingMode('daily')}
-                            className={`relative z-10 px-10 py-4 font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-8 py-3 font-display font-bold uppercase tracking-widest text-xs transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'daily' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
-                            <Calendar size={18} className={pricingMode === 'daily' ? 'text-white' : 'text-muay-dim'} />
+                            <Calendar size={16} className={pricingMode === 'daily' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_daily')}
                         </button>
                         <button
                             onClick={() => setPricingMode('camp')}
-                            className={`relative z-10 px-10 py-4 font-display font-bold uppercase tracking-widest text-sm transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
+                            className={`relative z-10 px-8 py-3 font-display font-bold uppercase tracking-widest text-xs transition-colors duration-300 flex items-center gap-3 ${pricingMode === 'camp' ? 'text-white' : 'text-muay-dim hover:text-white'}`}
                         >
-                            <Calendar size={18} className={pricingMode === 'camp' ? 'text-white' : 'text-muay-dim'} />
+                            <Users size={16} className={pricingMode === 'camp' ? 'text-white' : 'text-muay-dim'} />
                             {t('packages.toggle_camp')}
                         </button>
                     </div>
                 </div>
 
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="show"
-                    exit="exit"
-                    key={pricingMode}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-8"
-                >
+                <div className="relative min-h-[600px]">
                     <AnimatePresence mode="wait">
-                        {currentPackages.map((pkg) => (
-                            <motion.div
-                                key={pkg.id}
-                                variants={cardVariants}
-                                exit="exit"
-                                className={`relative group p-8 border flex flex-col h-full bg-[#111] transition-all duration-500 hover:scale-[1.02] ${pkg.highlight ? 'border-muay-red shadow-[0_0_50px_rgba(220,0,0,0.15)]' : 'border-white/5 hover:border-white/20'}`}
-                            >
-                                {pkg.highlight && (
-                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-muay-red text-white text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1 z-20">
-                                        {t('packages.most_popular')}
-                                    </div>
-                                )}
-
-                                <div className="mb-8">
-                                    <h4 className="font-sans text-muay-red text-xs font-bold uppercase tracking-widest mb-2 opacity-80">{pkg.subtitle}</h4>
-                                    <h3 className="font-display font-bold text-3xl text-white uppercase italic">{pkg.title}</h3>
-                                </div>
-
-                                <div className="mb-8 p-6 bg-white/[0.02] border-y border-white/5">
-                                    <div className="flex items-baseline gap-2">
-                                        <span className="font-display font-bold text-5xl text-white">{pkg.price}</span>
-                                        <span className="font-sans text-xs text-muay-dim uppercase tracking-widest">{pkg.currency}</span>
-                                    </div>
-                                </div>
-
-                                <ul className="space-y-4 mb-12 flex-1">
-                                    {pkg.features.map((feature, fIdx) => (
-                                        <li key={fIdx} className="flex items-center gap-3 text-muay-dim group-hover:text-muay-bone transition-colors">
-                                            <Check size={16} className="text-muay-red shrink-0" />
-                                            <span className="font-sans text-sm">{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <button
-                                    onClick={() => navigate(`/book?package=${pkg.id}`)}
-                                    className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 flex items-center justify-center gap-2 ${pkg.highlight ? 'bg-muay-red text-white shadow-xl shadow-red-900/20' : 'bg-muay-bone text-muay-black hover:bg-muay-gradient hover:text-white'}`}
+                        <motion.div
+                            key={pricingMode}
+                            variants={containerVariants}
+                            initial="hidden"
+                            animate="show"
+                            exit="exit"
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
+                        >
+                            {currentPackages.map((pkg) => (
+                                <motion.div
+                                    key={pkg.id}
+                                    variants={cardVariants}
+                                    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group rounded-xl ${pkg.highlight ? 'md:-mt-4 md:-mb-4 z-20 bg-muay-charcoal border-2 border-muay-red shadow-[0_0_50px_rgba(220,0,0,0.2)]' : 'bg-muay-charcoal/70 border border-white/10 hover:border-muay-red/50'}`}
                                 >
-                                    {pkg.buttonText} <ArrowRight size={18} />
-                                </button>
-                            </motion.div>
-                        ))}
+                                    <div className="relative z-10 h-full flex flex-col">
+                                        <h3 className={`font-display font-bold text-2xl uppercase mb-2 ${pkg.highlight ? 'text-white' : 'text-white/70'}`}>
+                                            {pkg.title}
+                                        </h3>
+                                        <div className="font-sans font-medium text-muay-dim text-sm tracking-widest uppercase mb-8 h-6 flex items-center gap-2">
+                                            <div className={`h-[1px] flex-grow ${pkg.highlight ? 'bg-muay-red' : 'bg-white/10'}`} />
+                                            {pkg.subtitle}
+                                        </div>
+
+                                        <div className="mb-10 flex items-baseline gap-2">
+                                            <span className={`font-display font-bold text-5xl lg:text-6xl tracking-tight ${pkg.highlight ? 'text-white' : 'text-white/90'}`}>
+                                                {pkg.price}
+                                            </span>
+                                            <div className="flex flex-col items-start leading-none">
+                                                <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">THB</span>
+                                                {pkg.currency.includes('/') && <span className="text-muay-dim text-[0.6rem] uppercase tracking-wider font-bold">/ Mo</span>}
+                                            </div>
+                                        </div>
+
+                                        <ul className="space-y-4 mb-10 flex-grow">
+                                            {pkg.features.map((feature, i) => (
+                                                <li key={i} className="flex items-center gap-4 group/item">
+                                                    <div className={`w-1 h-full min-h-[1.5em] ${pkg.highlight ? 'bg-muay-red' : 'bg-white/20 group-hover/item:bg-muay-red transition-colors'}`} />
+                                                    <span className={`${pkg.highlight ? 'text-white' : 'text-muay-dim group-hover/item:text-white transition-colors'} font-sans text-sm font-medium uppercase tracking-wide`}>
+                                                        {feature}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+
+                                        <motion.button
+                                            whileHover={{ scale: 1.02 }}
+                                            whileTap={{ scale: 0.98 }}
+                                            onClick={() => navigate(`/book?package=${pkg.id}`)}
+                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight ? 'bg-muay-red text-white hover:bg-red-700' : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'}`}
+                                        >
+                                            <span className="relative z-10 flex items-center justify-center gap-2">
+                                                {pkg.buttonText} <ArrowRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+                                            </span>
+                                        </motion.button>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </motion.div>
                     </AnimatePresence>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

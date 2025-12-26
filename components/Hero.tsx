@@ -15,7 +15,7 @@ export const Hero = React.memo(() => {
         <div className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black">
             {/* Background Image with Parallax */}
             <motion.div
-                style={{ y, scale, opacity }}
+                style={{ y, scale, opacity, willChange: 'transform, opacity' }}
                 className="absolute inset-0 z-0"
             >
                 <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-muay-black/50 to-transparent z-10" />
@@ -25,14 +25,14 @@ export const Hero = React.memo(() => {
                     alt="Muay Thai Fighter executing flying knee"
                     loading="eager"
                     fetchPriority="high"
-                    className="w-full h-full object-cover object-center md:object-right-top grayscale contrast-125 brightness-75 transition-all duration-500"
+                    className="w-full h-full object-cover object-center md:object-right-top grayscale contrast-125 brightness-75 transition-[filter] duration-500"
                     decoding="async"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
             </motion.div>
 
             {/* Grid Overlay */}
-            <div className="absolute inset-0 z-10 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+            <div className="absolute inset-0 z-10 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none will-change-[transform]" />
 
             {/* Content */}
             <div className="relative z-20 max-w-7xl mx-auto px-6 w-full mt-20">
