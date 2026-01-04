@@ -6,10 +6,10 @@ import { useLanguage } from '../contexts/LanguageContext';
 export const ComparisonMatrix = React.memo(() => {
     const { t } = useLanguage();
     const features = [
-        { label: t('comparison.label.trainers'), sasiprapa: t('comparison.sasi.trainers'), generic: t('comparison.gen.trainers') },
-        { label: t('comparison.label.focus'), sasiprapa: t('comparison.sasi.focus'), generic: t('comparison.gen.focus') },
-        { label: t('comparison.label.visa'), sasiprapa: t('comparison.sasi.visa'), generic: t('comparison.gen.visa') },
-        { label: t('comparison.label.crowd'), sasiprapa: t('comparison.sasi.crowd'), generic: t('comparison.gen.crowd') }
+        { label: t('comparison.label.trainers'), eightStar: t('comparison.sasi.trainers'), generic: t('comparison.gen.trainers') },
+        { label: t('comparison.label.focus'), eightStar: t('comparison.sasi.focus'), generic: t('comparison.gen.focus') },
+        { label: t('comparison.label.visa'), eightStar: t('comparison.sasi.visa'), generic: t('comparison.gen.visa') },
+        { label: t('comparison.label.crowd'), eightStar: t('comparison.sasi.crowd'), generic: t('comparison.gen.crowd') }
     ];
 
     const containerVariants = {
@@ -107,7 +107,7 @@ export const ComparisonMatrix = React.memo(() => {
 
                 <div className="overflow-x-auto pb-8 -mx-6 px-6 md:mx-0 md:px-0 scrollbar-hide">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 min-w-[600px] md:min-w-0">
-                        {/* Sasiprapa Column */}
+                        {/* 8 STAR MUAYTHAI Column */}
                         <motion.div
                             initial={{ opacity: 0, x: -30 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -153,7 +153,7 @@ export const ComparisonMatrix = React.memo(() => {
                                             >
                                                 <Check size={20} strokeWidth={3} />
                                             </motion.div>
-                                            {item.sasiprapa}
+                                            {item.eightStar}
                                         </div>
                                     </motion.div>
                                 ))}

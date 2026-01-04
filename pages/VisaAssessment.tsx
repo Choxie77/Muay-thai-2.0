@@ -115,7 +115,7 @@ export const VisaAssessment = () => {
                     {/* Progress Indicator - Hybrid Style */}
                     <div className="w-full bg-muay-bone/10 h-2 rounded-full mt-8 max-w-xs overflow-hidden border border-white/5">
                         <motion.div
-                            className="h-full bg-gradient-to-r from-muay-red via-red-500 to-muay-red shadow-[0_0_20px_rgba(220,0,0,0.8)]"
+                            className="h-full bg-gradient-to-r from-muay-blue via-blue-500 to-muay-blue shadow-[0_0_20px_rgba(82,175,252,0.8)]"
                             initial={{ width: "0%" }}
                             animate={{ width: `${progress}%` }}
                             transition={{ duration: 0.5 }}
@@ -138,7 +138,7 @@ export const VisaAssessment = () => {
                         <AnimatePresence mode="wait" initial={false}>
                             {step === 0 && (
                                 <motion.div key="step0" {...fadeIn} className="flex flex-col items-center text-center py-6">
-                                    <div className="w-24 h-24 bg-gradient-to-br from-muay-red/20 to-transparent rounded-full flex items-center justify-center mb-8 border border-muay-red/30 shadow-[0_0_30px_rgba(220,0,0,0.2)]">
+                                    <div className="w-24 h-24 bg-gradient-to-br from-muay-blue/20 to-transparent rounded-full flex items-center justify-center mb-8 border border-muay-blue/30 shadow-[0_0_30px_rgba(82,175,252,0.2)]">
                                         <Plane className="w-10 h-10 text-white" />
                                     </div>
                                     <h3 className="text-2xl font-bold text-white mb-6 font-display tracking-wider uppercase">{t('visa_assessment.subtitle')}</h3>
@@ -172,7 +172,7 @@ export const VisaAssessment = () => {
                                             <User className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-muay-dim group-focus-within:text-muay-red transition-colors" />
                                             <input
                                                 type="text"
-                                                className="w-full bg-muay-black/60 border border-muay-bone/10 rounded-xl py-5 pl-14 pr-6 text-white placeholder-white/20 focus:outline-none focus:border-muay-red focus:ring-1 focus:ring-muay-red transition-all font-sans text-lg"
+                                                className="w-full bg-muay-black/60 border border-muay-bone/10 rounded-xl py-5 pl-14 pr-6 text-white placeholder-white/20 focus:outline-none focus:border-muay-blue focus:ring-1 focus:ring-muay-blue transition-all font-sans text-lg"
                                                 placeholder="e.g. Alex"
                                                 value={data.name}
                                                 onChange={(e) => setData({ ...data, name: e.target.value })}
@@ -185,7 +185,7 @@ export const VisaAssessment = () => {
                                             <Globe className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-muay-dim group-focus-within:text-muay-red transition-colors" />
                                             <input
                                                 type="text"
-                                                className="w-full bg-muay-black/60 border border-muay-bone/10 rounded-xl py-5 pl-14 pr-6 text-white placeholder-white/20 focus:outline-none focus:border-muay-red focus:ring-1 focus:ring-muay-red transition-all font-sans text-lg"
+                                                className="w-full bg-muay-black/60 border border-muay-bone/10 rounded-xl py-5 pl-14 pr-6 text-white placeholder-white/20 focus:outline-none focus:border-muay-blue focus:ring-1 focus:ring-muay-blue transition-all font-sans text-lg"
                                                 placeholder="e.g. United Kingdom"
                                                 value={data.nationality}
                                                 onChange={(e) => setData({ ...data, nationality: e.target.value })}

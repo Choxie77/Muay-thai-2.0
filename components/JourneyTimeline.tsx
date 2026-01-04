@@ -13,21 +13,21 @@ export const JourneyTimeline = React.memo(() => {
             title: t('timeline.step_1_title'),
             subtitle: t('timeline.step_1_sub'),
             description: t('timeline.step_1_desc'),
-            image: "/images/journey-foundation.png"
+            image: "/images/journey-foundation-v4.png"
         },
         {
             month: "02",
             title: t('timeline.step_2_title'),
             subtitle: t('timeline.step_2_sub'),
             description: t('timeline.step_2_desc'),
-            image: "/images/journey-craft.png"
+            image: "/images/journey-craft-v4.png"
         },
         {
             month: "03",
             title: t('timeline.step_3_title'),
             subtitle: t('timeline.step_3_sub'),
             description: t('timeline.step_3_desc'),
-            image: "/images/journey-warrior.png"
+            image: "/images/journey-warrior-v3.png"
         }
     ];
     const containerRef = useRef<HTMLDivElement>(null);
@@ -45,10 +45,7 @@ export const JourneyTimeline = React.memo(() => {
     return (
         <section
             ref={containerRef}
-            className="py-24 bg-muay-black relative overflow-hidden"
-            style={{
-                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
-            }}
+            className="py-24 bg-transparent relative overflow-hidden"
         >
             <div className="max-w-7xl mx-auto px-6">
                 <div className="mb-20 text-center">
@@ -78,7 +75,7 @@ export const JourneyTimeline = React.memo(() => {
                         style={{ height: '100%' }}
                     />
                     <motion.div
-                        className="absolute left-[20px] md:left-1/2 top-0 w-[2px] bg-muay-red -translate-x-1/2 origin-top hidden md:block"
+                        className="absolute left-[20px] md:left-1/2 top-0 w-[2px] bg-muay-blue -translate-x-1/2 origin-top hidden md:block"
                         style={{ scaleY, height: '100%' }}
                     />
 
@@ -92,14 +89,14 @@ export const JourneyTimeline = React.memo(() => {
                                         whileInView={{ opacity: 1, x: 0 }}
                                         viewport={{ once: true, margin: "-100px" }}
                                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                                        className="bg-muay-charcoal/50 backdrop-blur-sm border border-muay-bone/10 p-8 md:p-12"
+                                        className="bg-muay-charcoal/50 backdrop-blur-sm border border-muay-bone/10 p-8 md:p-12 shadow-[0_0_30px_rgba(82,175,252,0.1)] hover:border-muay-red/50 hover:shadow-[0_0_30px_rgba(196,3,47,0.25)] transition-all duration-500 group"
                                     >
-                                        <span className="font-display text-6xl md:text-8xl text-muay-red font-bold opacity-20 absolute top-4 right-8 pointer-events-none">
+                                        <span className="font-display text-6xl md:text-8xl text-[#52affc] font-bold opacity-20 absolute top-4 right-8 pointer-events-none drop-shadow-[0_0_10px_rgba(82,175,252,0.5)] group-hover:text-muay-red group-hover:drop-shadow-[0_0_10px_rgba(196,3,47,0.5)] transition-colors duration-500">
                                             {step.month}
                                         </span>
-                                        <h4 className="font-sans text-muay-red font-bold tracking-widest uppercase text-sm mb-2">{step.subtitle}</h4>
+                                        <h4 className="font-sans text-muay-red font-bold tracking-widest uppercase text-sm mb-2 group-hover:text-[#52affc] transition-colors duration-500">{step.subtitle}</h4>
                                         <h3 className="font-display font-bold text-3xl md:text-4xl text-muay-bone uppercase mb-6">{step.title}</h3>
-                                        <p className="font-sans text-muay-dim text-lg leading-relaxed">{step.description}</p>
+                                        <p className="font-sans text-[#fcf8ed] text-lg leading-relaxed">{step.description}</p>
                                     </motion.div>
                                 </div>
 
@@ -124,8 +121,8 @@ export const JourneyTimeline = React.memo(() => {
                                 </div>
 
                                 {/* Center Point */}
-                                <div className="absolute left-[20px] md:left-1/2 top-0 md:top-1/2 w-10 h-10 bg-muay-black border-2 border-muay-red rounded-full -translate-x-1/2 -translate-y-1/2 z-10 hidden md:flex items-center justify-center">
-                                    <div className="w-4 h-4 bg-muay-red rounded-full animate-pulse" />
+                                <div className="absolute left-[20px] md:left-1/2 top-0 md:top-1/2 w-10 h-10 bg-muay-black border-2 border-muay-blue rounded-full -translate-x-1/2 -translate-y-1/2 z-10 hidden md:flex items-center justify-center">
+                                    <div className="w-4 h-4 bg-muay-blue rounded-full animate-pulse" />
                                 </div>
                             </div>
                         ))}

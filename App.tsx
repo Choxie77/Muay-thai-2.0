@@ -18,11 +18,42 @@ import { Preloader } from './components/Preloader';
 import { LanguageProvider } from './contexts/LanguageContext';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   React.useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+    } else {
+      // Attempt to find the element immediately
+      const attemptScroll = () => {
+        const element = document.getElementById(hash.replace('#', ''));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+
+      if (!attemptScroll()) {
+        // If not found, retry every 100ms for up to 2 seconds
+        const intervalId = setInterval(() => {
+          if (attemptScroll()) {
+            clearInterval(intervalId);
+          }
+        }, 100);
+
+        // Safety timeout to clear interval after 2 seconds
+        const timeoutId = setTimeout(() => {
+          clearInterval(intervalId);
+        }, 2000);
+
+        return () => {
+          clearInterval(intervalId);
+          clearTimeout(timeoutId);
+        };
+      }
+    }
+  }, [pathname, hash]);
 
   return null;
 };

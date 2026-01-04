@@ -71,7 +71,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, tit
                                     </div>
                                     <button
                                         type="submit"
-                                        className="w-full bg-muay-red text-white py-4 font-display font-bold uppercase tracking-widest hover:bg-red-700 transition-colors flex items-center justify-center gap-3"
+                                        className="w-full bg-muay-red text-white py-4 font-display font-bold uppercase tracking-widest hover:bg-muay-blue hover:shadow-[0_0_15px_rgba(82,175,252,0.5)] transition-all flex items-center justify-center gap-3"
                                     >
                                         Complete Booking <Zap size={18} fill="currentColor" />
                                     </button>

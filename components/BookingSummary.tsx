@@ -64,7 +64,7 @@ const BookingSummary = ({
 
                         <div className="pt-6 border-t border-muay-bone/10">
                             <p className="text-muay-dim font-sans text-xs uppercase tracking-widest mb-1">{t('booking.total_price')}</p>
-                            <p className="text-muay-bone font-display font-bold text-3xl">{totalPrice.toLocaleString()} {currency}</p>
+                            <p className="text-muay-blue font-display font-bold text-3xl">{totalPrice.toLocaleString()} {currency}</p>
                         </div>
                     </div>
                 </div>
@@ -103,7 +103,7 @@ const BookingSummary = ({
                     >
                         <div className="flex flex-col">
                             <span className="text-xs text-muay-red font-sans uppercase tracking-widest">{t('booking.total_price')}</span>
-                            <span className="text-xl font-display font-bold text-muay-bone">{totalPrice.toLocaleString()} {currency}</span>
+                            <span className="text-xl font-display font-bold text-muay-blue">{totalPrice.toLocaleString()} {currency}</span>
                         </div>
 
                         <div className="flex items-center gap-3">

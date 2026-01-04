@@ -10,10 +10,7 @@ const LivingInBangkok = () => {
     const { t } = useLanguage();
     return (
         <div
-            className="min-h-screen bg-muay-black pt-32 pb-24"
-            style={{
-                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
-            }}
+            className="min-h-screen bg-transparent pt-32 pb-24"
         >
             <div className="max-w-7xl mx-auto px-6">
                 {/* Hero Header */}
@@ -37,34 +34,43 @@ const LivingInBangkok = () => {
                 </div>
 
                 {/* Visa Section */}
-                <section className="mb-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <img
-                        src="/images/bangkok-cityscape.png"
-                        alt="Bangkok Cityscape"
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-500 border border-muay-bone/10"
-                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />
-                    <div className="order-1 lg:order-2">
+                <section className="mb-32 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                    <div className="lg:col-span-5 relative group">
+                        <div className="absolute -inset-4 bg-muay-red/5 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <img
+                            src="/images/bangkok-cityscape.png"
+                            alt="Bangkok Cityscape"
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-[600px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border border-muay-bone/10 relative z-10"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        />
+                    </div>
+                    <div className="lg:col-span-7 flex flex-col justify-center h-full pt-8">
                         <div className="flex items-center gap-4 mb-8">
-                            <div className="w-12 h-[1px] bg-muay-gradient" />
+                            <div className="w-12 h-[1px] bg-muay-red" />
                             <span className="font-sans text-muay-red uppercase tracking-widest text-sm font-semibold">{t('living.visa_badge')}</span>
                         </div>
-                        <h2 className="font-display font-bold text-4xl md:text-5xl text-muay-bone uppercase mb-8 leading-tight">
-                            <span dangerouslySetInnerHTML={{ __html: t('living.visa_title').replace(/&/g, '&amp;').replace(/ /g, ' <br /> ') }} />
+                        <h2 className="font-display font-bold text-4xl md:text-5xl text-muay-bone uppercase mb-12 leading-tight">
+                            <span dangerouslySetInnerHTML={{ __html: t('living.visa_title').replace(/&/g, '<span class="text-muay-red">&</span>').replace(/Certification/g, 'Certification<br/>') }} />
                         </h2>
 
-                        <div className="space-y-8">
-                            <div className="bg-muay-charcoal/50 p-6 border border-muay-bone/5">
-                                <h3 className="font-display text-2xl text-white uppercase mb-2">{t('living.dtv_title')}</h3>
-                                <p className="font-sans text-muay-dim leading-relaxed">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="bg-muay-charcoal/30 p-8 border border-muay-bone/10 group hover:border-muay-red/30 transition-colors duration-300">
+                                <div className="mb-6 w-12 h-12 flex items-center justify-center border border-muay-bone/20 rounded-full group-hover:border-muay-red/50 transition-colors">
+                                    <Shield className="text-muay-bone group-hover:text-muay-red transition-colors" size={20} />
+                                </div>
+                                <h3 className="font-display text-2xl text-white uppercase mb-4">{t('living.dtv_title')}</h3>
+                                <p className="font-sans text-muay-dim text-sm leading-relaxed">
                                     {t('living.dtv_desc')}
                                 </p>
                             </div>
-                            <div className="bg-muay-charcoal/50 p-6 border border-muay-bone/5">
-                                <h3 className="font-display text-2xl text-white uppercase mb-2">{t('living.ed_title')}</h3>
-                                <p className="font-sans text-muay-dim leading-relaxed">
+                            <div className="bg-muay-charcoal/30 p-8 border border-muay-bone/10 group hover:border-muay-red/30 transition-colors duration-300">
+                                <div className="mb-6 w-12 h-12 flex items-center justify-center border border-muay-bone/20 rounded-full group-hover:border-muay-red/50 transition-colors">
+                                    <Landmark className="text-muay-bone group-hover:text-muay-red transition-colors" size={20} />
+                                </div>
+                                <h3 className="font-display text-2xl text-white uppercase mb-4">{t('living.ed_title')}</h3>
+                                <p className="font-sans text-muay-dim text-sm leading-relaxed">
                                     {t('living.ed_desc')}
                                 </p>
                             </div>

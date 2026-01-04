@@ -13,15 +13,15 @@ export const FAQItem: React.FC<FAQItemProps> = React.memo(({ question, answer, i
     return (
         <motion.div
             initial={false}
-            className={`bg-[#1a1a1a] border border-[#333] border-l-4 ${isOpen ? 'border-l-muay-red' : 'border-l-[#333] hover:border-l-muay-red'} p-6 transition-all duration-300 cursor-pointer group`}
+            className={`bg-muay-charcoal/90 border border-[#333] border-l-4 ${isOpen ? 'border-l-[#52affc]' : 'border-l-[#333] hover:border-l-muay-red'} p-6 transition-all duration-300 cursor-pointer group`}
             onClick={onClick}
         >
             <div className="flex items-center justify-between">
-                <h3 className="font-display font-bold text-lg text-white uppercase tracking-wider group-hover:text-muay-red transition-colors">
+                <h3 className={`font-display font-bold text-lg uppercase tracking-wider transition-colors ${isOpen ? 'text-[#52affc]' : 'text-white group-hover:text-muay-red'}`}>
                     {question}
                 </h3>
                 <ChevronRight
-                    className={`text-muay-red transition-transform duration-300 ${isOpen ? 'rotate-90' : ''}`}
+                    className={`transition-transform duration-300 ${isOpen ? 'text-[#52affc] rotate-90' : 'text-muay-red'}`}
                     size={20}
                 />
             </div>

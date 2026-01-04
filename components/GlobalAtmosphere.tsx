@@ -16,11 +16,20 @@ export const GlobalAtmosphere = () => {
                 }}
             />
 
-            {/* Radial Gradient */}
+            {/* Primary Red Flow */}
             <div
                 className="absolute inset-0 w-full h-full"
                 style={{
-                    background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
+                    background: `radial-gradient(circle at center, rgba(196, 3, 47, 0.3) 0%, rgba(0, 0, 0, 1) 100%)`,
+                }}
+            />
+
+            {/* Secondary Blue Atmosphere (Bottom Right) */}
+            <div
+                className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen"
+                style={{
+                    background: `radial-gradient(circle at bottom right, #52affc, transparent 70%)`,
+                    opacity: 0.08,
                 }}
             />
         </div>

@@ -12,9 +12,9 @@ const FlagUK = () => (
         </clipPath>
         <g clipPath="url(#s)">
             <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
-            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fcf8ed" strokeWidth="6" />
             <path d="M0,0 L60,30 M60,0 L0,30" clipPath="url(#t)" stroke="#C8102E" strokeWidth="4" />
-            <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+            <path d="M30,0 v30 M0,15 h60" stroke="#fcf8ed" strokeWidth="10" />
             <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
         </g>
     </svg>
@@ -23,9 +23,9 @@ const FlagUK = () => (
 const FlagUSA = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 741 390" width="24" height="12">
         <rect width="741" height="390" fill="#B22234" />
-        <path d="M0,45h741M0,105h741M0,165h741M0,225h741M0,285h741M0,345h741" stroke="#fff" strokeWidth="30" />
+        <path d="M0,45h741M0,105h741M0,165h741M0,225h741M0,285h741M0,345h741" stroke="#fcf8ed" strokeWidth="30" />
         <rect width="296.4" height="210" fill="#3C3B6E" />
-        <g fill="#fff">
+        <g fill="#fcf8ed">
             <g id="s18">
                 <g id="s9">
                     <g id="s5">
@@ -49,7 +49,7 @@ const FlagUSA = () => (
 
 const FlagJapan = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="24" height="16">
-        <rect fill="#fff" width="900" height="600" />
+        <rect fill="#fcf8ed" width="900" height="600" />
         <circle fill="#bc002d" cx="450" cy="300" r="180" />
     </svg>
 );
@@ -57,7 +57,7 @@ const FlagJapan = () => (
 const FlagCanada = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="24" height="12">
         <rect width="640" height="320" fill="#c00" />
-        <rect width="320" height="320" x="160" fill="#fff" />
+        <rect width="320" height="320" x="160" fill="#fcf8ed" />
         <path fill="#c00" d="M320,53.3l26.7,64h45.3l-34.7,29.3L368,208l-48,16l-48-16l10.7-61.3L248,117.3h45.3z" transform="scale(0.8) translate(80, 40)" />
     </svg>
 );
@@ -65,8 +65,8 @@ const FlagCanada = () => (
 const FlagAustralia = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="24" height="12">
         <rect width="640" height="320" fill="#00008b" />
-        <path d="M0,0l640,320M0,320L640,0" stroke="#fff" strokeWidth="60" />
-        <g fill="#fff">
+        <path d="M0,0l640,320M0,320L640,0" stroke="#fcf8ed" strokeWidth="60" />
+        <g fill="#fcf8ed">
             <circle cx="160" cy="240" r="20" />
             <circle cx="480" cy="80" r="10" />
         </g>
@@ -113,9 +113,13 @@ export const TestimonialSlider = React.memo(() => {
     const containerRef = useRef<HTMLElement>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const [isPaused, setIsPaused] = useState(false);
+    const [activeDirection, setActiveDirection] = useState<'left' | 'right' | null>(null);
     const isInView = useInView(containerRef, { margin: "-20% 0px -20% 0px" });
 
     const scroll = (direction: 'left' | 'right') => {
+        setActiveDirection(direction);
+        setTimeout(() => setActiveDirection(null), 200);
+
         if (scrollRef.current) {
             const { current } = scrollRef;
             const scrollAmount = 400;
@@ -167,14 +171,20 @@ export const TestimonialSlider = React.memo(() => {
                 <div className="flex gap-4 mb-4">
                     <button
                         onClick={() => scroll('left')}
-                        className="p-3 rounded-full border border-muay-red/20 text-muay-red hover:bg-muay-red hover:text-white transition-all active:scale-95 z-10"
+                        className={`p-3 rounded-full border transition-all z-10 ${activeDirection === 'left'
+                                ? 'bg-[#52affc] border-[#52affc] text-white scale-95'
+                                : 'border-muay-red/20 text-muay-red hover:bg-muay-red hover:text-white active:scale-95'
+                            }`}
                         aria-label="Scroll left"
                     >
                         <ChevronLeft size={24} />
                     </button>
                     <button
                         onClick={() => scroll('right')}
-                        className="p-3 rounded-full bg-muay-red text-white hover:bg-red-700 transition-all active:scale-95 shadow-lg shadow-red-900/20 z-10"
+                        className={`p-3 rounded-full transition-all shadow-lg shadow-red-900/20 z-10 ${activeDirection === 'right'
+                                ? 'bg-[#52affc] text-white scale-95'
+                                : 'bg-muay-red text-white hover:bg-red-700 active:scale-95'
+                            }`}
                         aria-label="Scroll right"
                     >
                         <ChevronRight size={24} />

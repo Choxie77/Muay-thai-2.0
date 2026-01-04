@@ -106,7 +106,7 @@ export const PackagesSection = React.memo(() => {
     return (
         <section
             id="packages"
-            className="py-24 bg-muay-black relative overflow-hidden"
+            className="py-24 relative overflow-hidden"
         >
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-16">
@@ -158,7 +158,7 @@ export const PackagesSection = React.memo(() => {
                                     key={pkg.id}
                                     variants={cardVariants}
                                     whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group rounded-xl ${pkg.highlight ? 'md:-mt-4 md:-mb-4 z-20 bg-muay-charcoal border-2 border-muay-red shadow-[0_0_50px_rgba(220,0,0,0.2)]' : 'bg-muay-charcoal/70 border border-white/10 hover:border-muay-red/50'}`}
+                                    className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group rounded-xl ${pkg.highlight ? 'md:-mt-4 md:-mb-4 z-20 bg-muay-charcoal/95 border-2 border-muay-red shadow-[0_0_50px_rgba(220,0,0,0.2)]' : 'bg-muay-charcoal/70 border border-white/10 hover:border-muay-blue'}`}
                                 >
                                     <div className="relative z-10 h-full flex flex-col">
                                         <h3 className={`font-display font-bold text-2xl uppercase mb-2 ${pkg.highlight ? 'text-white' : 'text-white/70'}`}>
@@ -194,7 +194,7 @@ export const PackagesSection = React.memo(() => {
                                             whileHover={{ scale: 1.02 }}
                                             whileTap={{ scale: 0.98 }}
                                             onClick={() => navigate(`/book?package=${pkg.id}`)}
-                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight ? 'bg-muay-red text-white hover:bg-red-700' : 'bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5'}`}
+                                            className={`w-full py-4 font-display font-bold uppercase tracking-widest text-sm transition-all duration-300 relative overflow-hidden group/btn ${pkg.highlight ? 'bg-muay-red text-white hover:bg-[#a00226] hover:shadow-[0_0_15px_rgba(196,3,47,0.5)]' : 'bg-transparent text-white border border-white/20 hover:bg-muay-red hover:border-muay-red hover:text-white'}`}
                                         >
                                             <span className="relative z-10 flex items-center justify-center gap-2">
                                                 {pkg.buttonText} <ArrowRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1" />

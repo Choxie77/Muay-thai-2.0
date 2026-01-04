@@ -36,7 +36,7 @@ const CurrencyDropdown = ({ current, rates, onChange }: { current: string, rates
                                         onChange(code);
                                         setIsOpen(false);
                                     }}
-                                    className={`w-full text-left px-4 py-3 text-sm font-sans font-bold flex items-center justify-between hover:bg-white/5 transition-colors ${current === code ? 'text-muay-red bg-muay-red/5' : 'text-muay-bone'}`}
+                                    className={`w-full text-left px-4 py-3 text-sm font-sans font-bold flex items-center justify-between hover:bg-white/5 transition-colors ${current === code ? 'text-muay-blue bg-muay-blue/5' : 'text-muay-bone'}`}
                                 >
                                     <span>{code}</span>
                                     {current === code && <CheckCircle size={14} />}
@@ -463,10 +463,7 @@ const BookingPage = () => {
 
     return (
         <div
-            className="min-h-screen bg-muay-black pt-32 pb-24 px-6 relative overflow-hidden"
-            style={{
-                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
-            }}
+            className="min-h-screen bg-transparent pt-32 pb-24 px-6 relative overflow-hidden"
         >
             {/* Background Gradients */}
             <div className="absolute inset-0 z-0 pointer-events-none">
@@ -505,10 +502,10 @@ const BookingPage = () => {
                                         setBookingData(prev => ({ ...prev, category: 'daily', classType: '', totalPrice: 0 }));
                                         handleNext();
                                     }}
-                                    className="group relative h-[300px] border border-muay-bone/10 bg-muay-black/50 p-8 flex flex-col justify-end overflow-hidden cursor-pointer hover:border-muay-red transition-all"
+                                    className="group relative h-[300px] border border-muay-bone/10 bg-muay-black/50 p-8 flex flex-col justify-end overflow-hidden cursor-pointer hover:border-muay-blue hover:shadow-[0_0_20px_rgba(82,175,252,0.3)] transition-all"
                                 >
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-0" />
-                                    <Dumbbell className="text-muay-red mb-4 relative z-10" size={40} />
+                                    <Dumbbell className="text-muay-red mb-4 relative z-10 group-hover:text-muay-blue transition-colors duration-300" size={40} />
                                     <h3 className="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-t from-white to-white/50 uppercase italic z-10 group-hover:scale-105 transition-transform origin-bottom-left">{t('booking.step_1_daily_title')}</h3>
                                     <p className="relative z-10 text-muay-dim mt-2 font-sans text-sm">{t('booking.step_1_daily_desc')}</p>
                                 </div>
@@ -518,10 +515,10 @@ const BookingPage = () => {
                                         setBookingData(prev => ({ ...prev, category: 'camp', classType: '', totalPrice: 0 }));
                                         handleNext();
                                     }}
-                                    className="group relative h-[300px] border border-muay-bone/10 bg-muay-black/50 p-8 flex flex-col justify-end overflow-hidden cursor-pointer hover:border-muay-red transition-all"
+                                    className="group relative h-[300px] border border-muay-bone/10 bg-muay-black/50 p-8 flex flex-col justify-end overflow-hidden cursor-pointer hover:border-muay-blue hover:shadow-[0_0_20px_rgba(82,175,252,0.3)] transition-all"
                                 >
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-0" />
-                                    <Home className="text-muay-red mb-4 relative z-10" size={40} />
+                                    <Home className="text-muay-red mb-4 relative z-10 group-hover:text-muay-blue transition-colors duration-300" size={40} />
                                     <h3 className="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-t from-white to-white/50 uppercase italic z-10 group-hover:scale-105 transition-transform origin-bottom-left">{t('booking.step_1_camp_title')}</h3>
                                     <p className="relative z-10 text-muay-dim mt-2 font-sans text-sm">{t('booking.step_1_camp_desc')}</p>
                                 </div>
@@ -544,7 +541,7 @@ const BookingPage = () => {
                                                 key={pkg.id}
                                                 onClick={() => selectOption(pkg.id, 'camp')}
                                                 className={`group relative border bg-muay-black/50 p-8 flex flex-col justify-between overflow-hidden cursor-pointer transition-all h-[400px]
-                                            ${bookingData.classType === pkg.id ? 'border-muay-red bg-muay-red/5 ring-1 ring-muay-red shadow-[0_0_30px_rgba(220,0,0,0.1)]' : 'border-muay-bone/10 hover:border-muay-red/50 hover:bg-muay-charcoal'}`}
+                                            ${bookingData.classType === pkg.id ? 'border-muay-red bg-muay-red/5 ring-1 ring-muay-red shadow-[0_0_30px_rgba(220,0,0,0.1)]' : 'border-muay-bone/10 hover:border-muay-blue/50 hover:bg-muay-blue/5 hover:shadow-[0_0_20px_rgba(82,175,252,0.1)]'}`}
                                             >
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-0" />
 
@@ -552,7 +549,7 @@ const BookingPage = () => {
                                                 <div className="relative z-10 flex flex-col h-full">
                                                     <div>
                                                         <div className="flex justify-between items-start mb-4">
-                                                            <div className={`mb-4 transition-colors ${bookingData.classType === pkg.id ? 'text-muay-red' : 'text-muay-dim group-hover:text-muay-red'}`}>
+                                                            <div className={`mb-4 transition-colors ${bookingData.classType === pkg.id ? 'text-muay-red' : 'text-muay-dim group-hover:text-muay-blue'}`}>
                                                                 {pkg.icon}
                                                             </div>
                                                             {bookingData.classType === pkg.id && <CheckCircle className="text-muay-red" size={24} />}
@@ -581,11 +578,11 @@ const BookingPage = () => {
                                                 key={opt.id}
                                                 onClick={() => selectOption(opt.id, 'daily')}
                                                 className={`group relative border bg-muay-black/50 p-8 flex flex-col justify-between overflow-hidden cursor-pointer transition-all h-[300px]
-                                            ${bookingData.classType === opt.id ? 'border-muay-red bg-muay-red/5 ring-1 ring-muay-red' : 'border-muay-bone/10 hover:border-muay-red/50 hover:bg-muay-charcoal'}`}
+                                            ${bookingData.classType === opt.id ? 'border-muay-red bg-muay-red/5 ring-1 ring-muay-red' : 'border-muay-bone/10 hover:border-muay-blue/50 hover:bg-muay-blue/5 hover:shadow-[0_0_20px_rgba(82,175,252,0.1)]'}`}
                                             >
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-0" />
                                                 <div className="relative z-10">
-                                                    <div className={`mb-4 transition-colors ${bookingData.classType === opt.id ? 'text-muay-red' : 'text-muay-dim group-hover:text-muay-red'}`}>
+                                                    <div className={`mb-4 transition-colors ${bookingData.classType === opt.id ? 'text-muay-red' : 'text-muay-dim group-hover:text-muay-blue'}`}>
                                                         {opt.icon}
                                                     </div>
                                                     <h3 className="text-2xl font-display font-bold text-white uppercase italic mb-2">{opt.title}</h3>
@@ -634,7 +631,7 @@ const BookingPage = () => {
                                                         key={q.label}
                                                         type="button"
                                                         onClick={() => handleQuickDuration(q.days)}
-                                                        className="px-4 py-2 border border-muay-bone/10 bg-muay-black/30 text-xs font-sans uppercase tracking-wider text-muay-bone hover:border-muay-red transition-all"
+                                                        className="px-4 py-2 border border-muay-bone/10 bg-muay-black/30 text-xs font-sans uppercase tracking-wider text-muay-bone hover:border-muay-blue hover:text-muay-blue transition-all"
                                                     >
                                                         {q.label}
                                                     </button>
@@ -653,7 +650,7 @@ const BookingPage = () => {
                                                             value={bookingData.date}
                                                             onChange={(e) => handleCampDateChange('date', e.target.value)}
                                                             onClick={(e) => e.currentTarget.showPicker()}
-                                                            className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-red outline-none transition-colors appearance-none cursor-pointer"
+                                                            className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-blue outline-none transition-colors appearance-none cursor-pointer"
                                                             style={{ colorScheme: 'dark' }}
                                                         />
                                                     </div>
@@ -669,7 +666,7 @@ const BookingPage = () => {
                                                             value={bookingData.endDate}
                                                             onChange={(e) => handleCampDateChange('endDate', e.target.value)}
                                                             onClick={(e) => e.currentTarget.showPicker()}
-                                                            className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-red outline-none transition-colors appearance-none cursor-pointer"
+                                                            className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-blue outline-none transition-colors appearance-none cursor-pointer"
                                                             style={{ colorScheme: 'dark' }}
                                                         />
                                                     </div>
@@ -702,7 +699,7 @@ const BookingPage = () => {
                                                     <div
                                                         key={option.id}
                                                         onClick={() => toggleAddOn(option.id)}
-                                                        className={`cursor-pointer p-4 border flex items-center gap-3 transition-all ${bookingData.addOns.includes(option.id) ? 'border-muay-red bg-muay-red/10' : 'border-muay-bone/10 hover:border-muay-bone/30'}`}
+                                                        className={`cursor-pointer p-4 border flex items-center gap-3 transition-all ${bookingData.addOns.includes(option.id) ? 'border-muay-red bg-muay-red/10' : 'border-muay-bone/10 hover:border-muay-blue/50 hover:bg-muay-blue/5'}`}
                                                     >
                                                         <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${bookingData.addOns.includes(option.id) ? 'bg-muay-red border-muay-red text-white' : 'border-muay-bone/30'}`}>
                                                             {bookingData.addOns.includes(option.id) && <CheckCircle size={14} />}
@@ -729,7 +726,7 @@ const BookingPage = () => {
                                                     onClick={(e) => e.currentTarget.showPicker()}
                                                     style={{ colorScheme: 'dark' }}
                                                     onChange={(e) => setBookingData({ ...bookingData, date: e.target.value })}
-                                                    className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-red outline-none transition-colors appearance-none cursor-pointer"
+                                                    className="w-full bg-muay-black/50 border border-muay-bone/10 py-4 pl-12 pr-4 text-muay-bone focus:border-muay-blue outline-none transition-colors appearance-none cursor-pointer"
                                                 />
                                             </div>
                                         </div>
@@ -781,7 +778,7 @@ const BookingPage = () => {
                                                     ? 'border-red-500 focus:border-red-500'
                                                     : !errors.name && bookingData.name
                                                         ? 'border-green-500/50 focus:border-green-500'
-                                                        : 'border-muay-bone/10 focus:border-muay-red'
+                                                        : 'border-muay-bone/10 focus:border-muay-blue'
                                                     }`}
                                             />
                                             {!errors.name && bookingData.name && (
@@ -808,7 +805,7 @@ const BookingPage = () => {
                                                         ? 'border-red-500 focus:border-red-500'
                                                         : !errors.email && bookingData.email
                                                             ? 'border-green-500/50 focus:border-green-500'
-                                                            : 'border-muay-bone/10 focus:border-muay-red'
+                                                            : 'border-muay-bone/10 focus:border-muay-blue'
                                                         }`}
                                                 />
                                                 {!errors.email && bookingData.email && (
@@ -834,7 +831,7 @@ const BookingPage = () => {
                                                         ? 'border-red-500 focus:border-red-500'
                                                         : !errors.phone && bookingData.phone
                                                             ? 'border-green-500/50 focus:border-green-500'
-                                                            : 'border-muay-bone/10 focus:border-muay-red'
+                                                            : 'border-muay-bone/10 focus:border-muay-blue'
                                                         }`}
                                                 />
                                                 {!errors.phone && bookingData.phone && (
@@ -859,7 +856,7 @@ const BookingPage = () => {
                                 <button
                                     onClick={handleBack}
                                     disabled={step === 1 && !bookingData.category}
-                                    className={`flex items-center gap-2 font-display font-bold uppercase tracking-wider transition-colors ${step === 1 && !bookingData.category ? 'opacity-0 pointer-events-none' : 'text-muay-dim hover:text-muay-bone'}`}
+                                    className={`flex items-center gap-2 font-display font-bold uppercase tracking-wider transition-colors ${step === 1 && !bookingData.category ? 'opacity-0 pointer-events-none' : 'text-muay-dim hover:text-muay-blue'}`}
                                 >
                                     <ArrowLeft size={20} /> {t('booking.btn_back')}
                                 </button>

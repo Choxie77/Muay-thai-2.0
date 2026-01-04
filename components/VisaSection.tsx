@@ -10,8 +10,7 @@ export const VisaSection = React.memo(() => {
     return (
         <section
             id="visa-support"
-            className="py-24 relative border-t border-muay-bone/5 overflow-hidden"
-            style={{ backgroundColor: 'rgb(10 10 10 / var(--tw-bg-opacity, 1))' }}
+            className="py-24 relative border-t border-muay-bone/5 overflow-hidden bg-muay-black/95"
         >
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -42,7 +41,7 @@ export const VisaSection = React.memo(() => {
                                     {t('visa.cta')} <ChevronRight size={20} />
                                 </button>
                             </Link>
-                            <Link to="/living-in-bankkok">
+                            <Link to="/living-in-bangkok">
                                 <button className="px-8 py-4 border border-white/10 text-white font-display font-bold uppercase tracking-widest hover:bg-white/5 transition-all duration-300">
                                     {t('living.hero_badge')}
                                 </button>

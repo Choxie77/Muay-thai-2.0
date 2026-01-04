@@ -20,11 +20,11 @@ export const Home = () => {
         <>
             <Hero />
             <TrustedPartnersMarquee />
-            <DualSection />
             <FightersGrid />
             <FacilitiesSection />
             <JourneyTimeline />
             <PackagesSection />
+            <DualSection />
             <VisaSection />
             <FighterFAQ />
             <TestimonialSlider />

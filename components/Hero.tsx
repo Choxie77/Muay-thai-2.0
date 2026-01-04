@@ -32,7 +32,7 @@ export const Hero = React.memo(() => {
             </motion.div>
 
             {/* Grid Overlay */}
-            <div className="absolute inset-0 z-10 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none will-change-[transform]" />
+            <div className="absolute inset-0 z-10 bg-[linear-gradient(rgba(252,248,237,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(252,248,237,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none will-change-[transform]" />
 
             {/* Content */}
             <div className="relative z-20 max-w-7xl mx-auto px-6 w-full mt-20">
@@ -78,7 +78,7 @@ export const Hero = React.memo(() => {
                             whileTap={{ scale: 0.95 }}
                             className="group relative bg-muay-bone text-muay-black px-8 py-4 font-display font-bold text-lg uppercase tracking-wider overflow-hidden"
                         >
-                            <div className="absolute inset-0 w-full h-full bg-muay-gradient translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out skew-x-[-20deg]" />
+                            <div className="absolute inset-0 w-full h-full bg-muay-blue translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out skew-x-[-20deg]" />
                             <span className="relative z-10 group-hover:text-white transition-colors flex items-center gap-2">
                                 {t('hero.cta')} <ArrowRight size={20} />
                             </span>

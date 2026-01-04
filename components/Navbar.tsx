@@ -30,11 +30,11 @@ export const Navbar = () => {
         { label: t('nav.camp'), to: '/#packages' },
         { label: t('nav.living'), to: '/living-in-bangkok' },
         { label: t('nav.visa'), to: '/visa-assessment' },
-        { label: t('nav.history'), to: '/about' },
+        { label: t('nav.history'), to: '/about#elite-excellence' },
     ];
 
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? 'bg-black border-muay-red/20 py-4' : 'bg-transparent border-transparent py-6'}`}>
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? 'bg-black/80 backdrop-blur-md border-muay-red/20 py-2' : 'bg-transparent border-transparent py-4'}`}>
             <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
                 <Link
                     to="/"
@@ -49,10 +49,7 @@ export const Navbar = () => {
                         }
                     }}
                 >
-                    <img src="/images/logo-icon.webp" alt="Sasiprapa Gym" loading="lazy" decoding="async" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-200" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                    <span className="font-display font-bold text-2xl tracking-tighter text-muay-bone group-hover:text-white transition-colors">
-                        SASIPRAPA
-                    </span>
+                    <img src="/images/logo-transparent.png" alt="8 STAR MUAYTHAI" loading="lazy" decoding="async" className={`${isScrolled ? 'w-14 h-14' : 'w-24 h-24'} object-contain group-hover:scale-110 transition-transform duration-200`} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 </Link>
 
                 {/* Desktop Nav */}
@@ -61,10 +58,10 @@ export const Navbar = () => {
                         <Link
                             key={item.label}
                             to={item.to}
-                            className="font-sans text-sm font-medium text-muay-bone/70 hover:text-muay-red transition-colors uppercase tracking-widest relative group"
+                            className="font-sans text-sm font-medium text-muay-bone/70 hover:text-muay-blue transition-colors uppercase tracking-widest relative group"
                         >
                             {item.label}
-                            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-muay-gradient group-hover:w-full transition-all duration-300" />
+                            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-muay-blue group-hover:w-full transition-all duration-300" />
                         </Link>
                     ))}
                     {/* Language Selector Desktop */}
@@ -85,22 +82,22 @@ export const Navbar = () => {
                                     onClick={() => setIsLangDropdownOpen(false)}
                                 />
                                 <ul className="absolute left-1/2 -translate-x-1/2 mt-4 bg-muay-black border border-muay-red/20 py-2 px-4 rounded shadow-xl whitespace-nowrap z-50">
-                                    <li><button onClick={() => { setLanguage('EN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'EN' ? 'text-muay-red' : 'text-muay-bone'}`}>English</button></li>
-                                    <li><button onClick={() => { setLanguage('RU'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'RU' ? 'text-muay-red' : 'text-muay-bone'}`}>Russian</button></li>
-                                    <li><button onClick={() => { setLanguage('CN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'CN' ? 'text-muay-red' : 'text-muay-bone'}`}>Chinese</button></li>
-                                    <li><button onClick={() => { setLanguage('JP'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'JP' ? 'text-muay-red' : 'text-muay-bone'}`}>Japanese</button></li>
-                                    <li><button onClick={() => { setLanguage('TH'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'TH' ? 'text-muay-red' : 'text-muay-bone'}`}>Thai</button></li>
+                                    <li><button onClick={() => { setLanguage('EN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'EN' ? 'text-muay-red' : 'text-muay-bone'}`}>English</button></li>
+                                    <li><button onClick={() => { setLanguage('RU'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'RU' ? 'text-muay-red' : 'text-muay-bone'}`}>Russian</button></li>
+                                    <li><button onClick={() => { setLanguage('CN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'CN' ? 'text-muay-red' : 'text-muay-bone'}`}>Chinese</button></li>
+                                    <li><button onClick={() => { setLanguage('JP'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'JP' ? 'text-muay-red' : 'text-muay-bone'}`}>Japanese</button></li>
+                                    <li><button onClick={() => { setLanguage('TH'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'TH' ? 'text-muay-red' : 'text-muay-bone'}`}>Thai</button></li>
                                 </ul>
                             </>
                         )}
                     </div>
                     <Link to="/book" className="hidden xl:block">
-                        <button className="bg-muay-bone text-muay-black px-6 py-2 font-display font-bold text-sm uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all duration-300 skew-x-[-10deg]">
+                        <button className="bg-muay-bone text-muay-black px-6 py-2 font-display font-bold text-sm uppercase tracking-wider hover:bg-muay-blue hover:text-white transition-all duration-300 skew-x-[-10deg]">
                             <span className="skew-x-[10deg] inline-block">{t('nav.book')}</span>
                         </button>
                     </Link>
                     <Link to="/book" className="xl:hidden">
-                        <button className="bg-muay-bone text-muay-black px-4 py-2 font-display font-bold text-xs uppercase tracking-wider hover:bg-muay-gradient hover:text-white transition-all duration-300 skew-x-[-10deg]">
+                        <button className="bg-muay-bone text-muay-black px-4 py-2 font-display font-bold text-xs uppercase tracking-wider hover:bg-muay-blue hover:text-white transition-all duration-300 skew-x-[-10deg]">
                             <span className="skew-x-[10deg] inline-block">{t('nav.book')}</span>
                         </button>
                     </Link>
@@ -123,10 +120,10 @@ export const Navbar = () => {
                                     onClick={() => setIsLangDropdownOpen(false)}
                                 />
                                 <ul className="absolute right-0 mt-2 bg-muay-black border border-muay-red/20 py-2 px-4 rounded shadow-xl whitespace-nowrap z-50">
-                                    <li><button onClick={() => { setLanguage('EN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'EN' ? 'text-muay-red' : 'text-muay-bone'}`}>English</button></li>
-                                    <li><button onClick={() => { setLanguage('RU'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'RU' ? 'text-muay-red' : 'text-muay-bone'}`}>Russian</button></li>
-                                    <li><button onClick={() => { setLanguage('CN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'CN' ? 'text-muay-red' : 'text-muay-bone'}`}>Chinese</button></li>
-                                    <li><button onClick={() => { setLanguage('JP'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'JP' ? 'text-muay-red' : 'text-muay-bone'}`}>Japanese</button></li>
+                                    <li><button onClick={() => { setLanguage('EN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'EN' ? 'text-muay-red' : 'text-muay-bone'}`}>English</button></li>
+                                    <li><button onClick={() => { setLanguage('RU'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'RU' ? 'text-muay-red' : 'text-muay-bone'}`}>Russian</button></li>
+                                    <li><button onClick={() => { setLanguage('CN'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'CN' ? 'text-muay-red' : 'text-muay-bone'}`}>Chinese</button></li>
+                                    <li><button onClick={() => { setLanguage('JP'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-blue ${language === 'JP' ? 'text-muay-red' : 'text-muay-bone'}`}>Japanese</button></li>
                                     <li><button onClick={() => { setLanguage('TH'); setIsLangDropdownOpen(false); }} className={`block w-full text-left py-1 hover:text-muay-red ${language === 'TH' ? 'text-muay-red' : 'text-muay-bone'}`}>Thai</button></li>
                                 </ul>
                             </>
@@ -134,7 +131,7 @@ export const Navbar = () => {
                     </div>
 
                     <button
-                        className="text-muay-bone hover:text-muay-red transition-colors"
+                        className="text-muay-bone hover:text-muay-blue transition-colors"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                     >
                         {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -155,7 +152,7 @@ export const Navbar = () => {
                             <Link
                                 key={item.label}
                                 to={item.to}
-                                className="font-display text-2xl font-bold text-muay-bone hover:text-muay-red uppercase"
+                                className="font-display text-2xl font-bold text-muay-bone hover:text-muay-blue uppercase"
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 {item.label}
@@ -164,7 +161,7 @@ export const Navbar = () => {
 
                         <Link
                             to="/book"
-                            className="font-display text-2xl font-bold text-muay-red hover:text-white uppercase"
+                            className="font-display text-2xl font-bold text-muay-red hover:text-muay-blue uppercase"
                             onClick={() => setIsMenuOpen(false)}
                         >
                             {t('nav.book')}

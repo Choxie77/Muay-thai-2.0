@@ -30,10 +30,7 @@ const About = () => {
     const { t } = useLanguage();
     return (
         <div
-            className="pt-24 min-h-screen bg-muay-black text-muay-bone overflow-hidden"
-            style={{
-                background: `radial-gradient(circle at center, rgba(65, 0, 0, 0.6) 0%, rgba(0, 0, 0, 1) 100%)`,
-            }}
+            className="pt-24 min-h-screen bg-transparent text-muay-bone overflow-hidden"
         >
             {/* Header Section */}
             <section className="relative py-24 px-6 border-b border-muay-bone/10">
@@ -85,18 +82,18 @@ const About = () => {
                             <div className="w-full md:w-[45%] relative group pt-8 pl-8">
                                 <div className="absolute top-0 left-0 w-full h-full border-2 border-muay-bone/10 bg-muay-black z-0 transform -rotate-3 transition-transform duration-500 group-hover:-rotate-6"></div>
                                 <div className="absolute top-4 left-4 w-full h-full border border-muay-red/20 bg-muay-charcoal/50 z-10 transform rotate-2 transition-transform duration-500 group-hover:rotate-3"></div>
-                                <div className="relative z-20 overflow-hidden sepia-[.5] brightness-90 contrast-125 group-hover:sepia-0 group-hover:brightness-100 transition-all duration-700">
+                                <div className="relative z-20 overflow-hidden shadow-2xl transition-all duration-700">
                                     <img
-                                        src="/images/vintage-history.png"
-                                        alt="Vintage style Muay Thai fighters"
+                                        src="/images/premium-history-v2.png"
+                                        alt="Modern 8 STAR Facility"
                                         loading="lazy"
                                         decoding="async"
-                                        className="w-full h-auto object-cover grayscale"
+                                        className="w-full h-auto object-cover brightness-100 contrast-110"
                                         onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                     />
-                                    <div className="absolute inset-0 bg-muay-red/10 mix-blend-multiply pointer-events-none"></div>
-                                    {/* Scratch/Grain Overlay simulated with opacity */}
-                                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-40 mix-blend-overlay pointer-events-none"></div>
+                                    <div className="absolute inset-0 bg-muay-red/0 mix-blend-overlay pointer-events-none"></div>
+                                    {/* Clean overlay for modern look */}
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent pointer-events-none"></div>
                                 </div>
                                 <div className="absolute -bottom-6 -right-6 text-muay-red font-handwriting text-2xl -rotate-12 opacity-80">
                                     {t('about.image_tag')}
@@ -119,7 +116,7 @@ const About = () => {
                             <div className="order-2 md:order-1 relative">
                                 <div className="aspect-[4/5] relative overflow-hidden grayscale contrast-110 border-l-4 border-muay-red">
                                     <img
-                                        src="/images/ritual-respect.png"
+                                        src="/images/premium-philosophy-v2.png"
                                         alt="Respect and Tradition"
                                         loading="lazy"
                                         decoding="async"
@@ -150,60 +147,60 @@ const About = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="bg-muay-charcoal p-8 border border-muay-bone/10 sticky top-32"
+                        className="bg-black/90 p-8 border border-[#c4032f]/30 sticky top-32 shadow-[0_0_15px_rgba(196,3,47,0.1)]"
                     >
-                        <h3 className="font-display font-bold text-2xl uppercase mb-8 pb-4 border-b border-muay-bone/10">
+                        <h3 className="font-display font-bold text-2xl uppercase mb-8 pb-4 border-b border-[#fcf8ed]/10 text-[#fcf8ed]">
                             {t('about.facts_title')}
                         </h3>
 
                         <ul className="space-y-8">
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Clock size={16} /> {t('about.fact_founded_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_founded_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_founded_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Users size={16} /> {t('about.fact_founder_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_founder_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_founder_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Shield size={16} /> {t('about.fact_owner_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_owner_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_owner_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <MapPin size={16} /> {t('about.fact_location_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_location_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_location_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Users size={16} /> {t('about.fact_alumni_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_alumni_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_alumni_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Trophy size={16} /> {t('about.fact_awards_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_awards_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_awards_val')}</div>
                             </li>
 
                             <li className="group">
-                                <div className="flex items-center gap-3 mb-2 text-muay-red font-bold uppercase tracking-wider text-sm">
+                                <div className="flex items-center gap-3 mb-2 text-[#c4032f] font-bold uppercase tracking-wider text-sm">
                                     <Users size={16} /> {t('about.fact_style_label')}
                                 </div>
-                                <div className="text-muay-bone font-sans">{t('about.fact_style_val')}</div>
+                                <div className="text-[#fcf8ed] font-sans">{t('about.fact_style_val')}</div>
                             </li>
                         </ul>
                     </motion.div>
@@ -221,7 +218,7 @@ const About = () => {
                 {/* Background Image with Gradient */}
                 <div className="absolute inset-0 bg-muay-black">
                     <img
-                        src="/images/gym-atmosphere.png"
+                        src="/images/elite-excellence-about.png"
                         alt="Gym Atmosphere"
                         loading="lazy"
                         decoding="async"
@@ -232,25 +229,25 @@ const About = () => {
                     <div className="absolute inset-0 bg-gradient-to-r from-muay-black via-muay-black/90 to-transparent"></div>
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center min-h-[600px]">
+                <div id="elite-excellence" className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center min-h-[600px]">
                     <div className="max-w-2xl">
                         <div className="mb-6 border-l-4 border-muay-red pl-6">
                             <h4 className="text-muay-red font-sans font-semibold tracking-widest uppercase text-xs mb-2">
                                 {t('about.standard_sub')}
                             </h4>
-                            <h2 className="font-display font-bold text-4xl md:text-6xl text-white uppercase leading-tight">
+                            <h2 className="font-display font-bold text-4xl md:text-6xl text-[#fcf8ed] uppercase leading-tight">
                                 {t('about.toughness_1')} <br />
-                                <span className="text-muay-red">{t('about.toughness_2')}</span>
+                                <span className="text-[#fcf8ed]">{t('about.toughness_2')}</span>
                             </h2>
+                            <div className="w-full h-px bg-[#52affc] opacity-50 my-4"></div>
                         </div>
-
-                        <p className="font-sans text-gray-300 text-lg leading-relaxed mb-10 pl-7">
+                        <p className="font-sans text-[#fcf8ed] text-lg leading-relaxed mb-10 pl-7">
                             {t('about.standard_text')}
                         </p>
 
                         <div className="pl-7">
                             <Link to="/book">
-                                <button className="px-10 py-5 bg-muay-red text-white font-display font-bold text-xl uppercase tracking-widest hover:bg-white hover:text-muay-red transition-all shadow-lg hover:translate-x-1">
+                                <button className="px-10 py-5 bg-muay-red text-[#fcf8ed] font-display font-bold text-xl uppercase tracking-widest hover:bg-[#52affc] hover:text-[#fcf8ed] transition-all shadow-lg hover:translate-x-1">
                                     {t('about.cta')}
                                 </button>
                             </Link>
