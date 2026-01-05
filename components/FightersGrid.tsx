@@ -20,22 +20,22 @@ export const FightersGrid = React.memo(() => {
             name: 'GM CHANAI PONGSUPHA',
             nickname: t('fighters.chanai_title'),
             img: "/images/gm_chanai_pongsupha.png",
-            philosophyTitle: 'THE ROOT OF THE SYSTEM',
-            philosophyText: 'Founded in 1965, GM Chanai’s philosophy focuses on the traditional roots of Muay Thai—discipline, mental fortitude, and the warrior spirit.',
+            philosophyTitle: t('fighters.chanai_philosophy_title'),
+            philosophyText: t('fighters.chanai_philosophy_text'),
         },
         {
             name: 'THAKOON PONGSUPHA',
             nickname: 'THE HEAD COACH',
             img: "/images/thakoon_pongsupha.png",
-            philosophyTitle: 'ARCHITECT OF PRECISION',
-            philosophyText: 'Creator of the 8 STAR Elite System. His philosophy centers on technical efficiency—maximum result with minimum wasted energy.',
+            philosophyTitle: t('fighters.thakoon_philosophy_title'),
+            philosophyText: t('fighters.thakoon_philosophy_text'),
         },
         {
             name: 'KRU YOD',
             nickname: 'SENIOR TRAINER',
             img: "/images/kru_yod.png",
-            philosophyTitle: 'THE PRIVATE SPECIALIST',
-            philosophyText: 'Specializing in 1-on-1 technical refinement. His philosophy is built on high-repetition mastery and situation-based sparring IQ.',
+            philosophyTitle: t('fighters.yod_philosophy_title'),
+            philosophyText: t('fighters.yod_philosophy_text'),
         }
     ];
 
@@ -51,39 +51,39 @@ export const FightersGrid = React.memo(() => {
     const fightersWithStats = [
         {
             name: 'GM CHANAI PONGSUPHA',
-            nickname: 'THE FOUNDER',
+            nickname: t('fighters.chanai_title'),
             img: "/images/gm_chanai_pongsupha.png",
             stats: [
                 { label: 'EST.', value: '1965' },
                 { label: 'LINEAGE', value: 'SUAN MISKWAN' },
                 { label: 'LEGACY', value: 'THE ROOT' }
             ],
-            philosophyTitle: 'THE ROOT OF THE SYSTEM',
-            philosophyText: 'Founded in 1965, GM Chanai’s philosophy focuses on the traditional roots of Muay Thai—discipline, mental fortitude, and the warrior spirit.',
+            philosophyTitle: t('fighters.chanai_philosophy_title'),
+            philosophyText: t('fighters.chanai_philosophy_text'),
         },
         {
             name: 'THAKOON PONGSUPHA',
-            nickname: 'THE HEAD COACH',
+            nickname: t('fighters.thakoon_title'),
             img: "/images/thakoon_pongsupha.png",
             stats: [
                 { label: 'SYSTEM', value: '8 STAR ELITE' },
                 { label: 'FOCUS', value: 'PRECISION' },
                 { label: 'ROLE', value: 'THE ARCHITECT' }
             ],
-            philosophyTitle: 'ARCHITECT OF PRECISION',
-            philosophyText: 'Creator of the 8 STAR Elite System. His philosophy centers on technical efficiency—maximum result with minimum wasted energy.',
+            philosophyTitle: t('fighters.thakoon_philosophy_title'),
+            philosophyText: t('fighters.thakoon_philosophy_text'),
         },
         {
             name: 'KRU YOD',
-            nickname: 'SENIOR TRAINER',
+            nickname: t('fighters.yod_title'),
             img: "/images/kru_yod.png",
             stats: [
                 { label: 'EXP.', value: '200+ FIGHTS' },
                 { label: 'STYLE', value: 'MUAY KHAO' },
                 { label: 'SPIRIT', value: 'THE GRIND' }
             ],
-            philosophyTitle: 'THE PRIVATE SPECIALIST',
-            philosophyText: 'Specializing in 1-on-1 technical refinement. His philosophy is built on high-repetition mastery and situation-based sparring IQ.',
+            philosophyTitle: t('fighters.yod_philosophy_title'),
+            philosophyText: t('fighters.yod_philosophy_text'),
         }
     ];
 
@@ -113,6 +113,7 @@ export const FightersGrid = React.memo(() => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.2 }}
+                            style={{ willChange: 'transform, opacity' }}
                             className="group relative flex flex-col h-full bg-muay-charcoal border border-muay-bone/10 transition-transform duration-500 hover:scale-[1.02] hover:border-[#52affc]"
                         >
                             {/* Image Section */}
@@ -121,7 +122,7 @@ export const FightersGrid = React.memo(() => {
                                 <img
                                     src={fighter.img}
                                     alt={fighter.name}
-                                    loading="lazy"
+                                    loading="eager"
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-110"
                                     onError={(e) => { e.currentTarget.style.display = 'none'; }}

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export interface ProfileData {
     name: string;
@@ -17,6 +18,7 @@ interface ProfileModalProps {
 }
 
 export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose, fighter }) => {
+    const { t } = useLanguage();
     // Prevent body scroll when modal is open
     useEffect(() => {
         if (isOpen) {
@@ -67,7 +69,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose, fig
                             <div className="w-16 h-1 bg-[#c4032f] mb-6" />
 
                             <h3 className="font-display text-lg tracking-widest text-[#52affc] mb-2 uppercase">
-                                Technical Profile
+                                {t('profile_modal.technical_profile')}
                             </h3>
 
                             <h2 className="font-display text-3xl md:text-5xl text-[#fcf8ed] uppercase mb-8 leading-tight">

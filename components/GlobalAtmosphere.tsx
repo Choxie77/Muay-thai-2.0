@@ -5,7 +5,11 @@ export const GlobalAtmosphere = () => {
         <div
             id="global-atmosphere"
             className="fixed top-0 left-0 w-screen h-screen -z-[1] pointer-events-none"
-            style={{ willChange: 'transform' }}
+            style={{
+                willChange: 'transform',
+                backfaceVisibility: 'hidden',
+                transform: 'translateZ(0)'
+            }}
         >
             {/* Noise Texture */}
             <div

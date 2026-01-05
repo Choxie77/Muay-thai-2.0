@@ -35,7 +35,8 @@ export const DualSection = React.memo(() => {
                     style={{
                         transform: isInView ? "none" : "translateX(50px)",
                         opacity: isInView ? 1 : 0,
-                        transition: "all 0.8s cubic-bezier(0.17, 0.55, 0.55, 1) 0.2s"
+                        transition: "all 0.8s cubic-bezier(0.17, 0.55, 0.55, 1) 0.2s",
+                        willChange: 'transform, opacity'
                     }}
                 >
                     <div className="flex items-center gap-4 mb-6">
@@ -48,7 +49,7 @@ export const DualSection = React.memo(() => {
                     <p className="font-sans text-[#fcf8ed] text-lg leading-relaxed mb-8">
                         {t('history.description')}
                     </p>
-                    <Link to="/about#elite-excellence">
+                    <Link to="/book">
                         <button className="flex items-center gap-3 text-[#fcf8ed] font-display font-bold uppercase tracking-wider hover:text-[#52affc] transition-colors group">
                             {t('history.cta')} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
                         </button>

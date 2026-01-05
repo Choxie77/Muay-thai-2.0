@@ -66,7 +66,13 @@ export const translations = {
             official_highlights: "Official Highlights",
             chanai_title: "THE FOUNDER",
             thakoon_title: "THE HEAD COACH",
-            yod_title: "SENIOR TRAINER"
+            yod_title: "SENIOR TRAINER",
+            chanai_philosophy_title: "THE ROOT OF THE SYSTEM",
+            chanai_philosophy_text: "Founded in 1965, GM Chanai’s philosophy focuses on the traditional roots of Muay Thai—discipline, mental fortitude, and the warrior spirit.",
+            thakoon_philosophy_title: "ARCHITECT OF PRECISION",
+            thakoon_philosophy_text: "Creator of the 8 STAR Elite System. His philosophy centers on technical efficiency—maximum result with minimum wasted energy.",
+            yod_philosophy_title: "THE PRIVATE SPECIALIST",
+            yod_philosophy_text: "Specializing in 1-on-1 technical refinement. His philosophy is built on high-repetition mastery and situation-based sparring IQ."
         },
         faq: {
             title: "Plan Your Trip",
@@ -450,6 +456,25 @@ export const translations = {
             subtitle: "Community Highlights",
             title_1: "Live From",
             title_2: "The Camp"
+        },
+        booking_modal: {
+            checkout: "Checkout",
+            full_name: "Full Name",
+            email_address: "Email Address",
+            complete_booking: "Complete Booking",
+            instant_confirmation: "Instant Confirmation",
+            secure_checkout: "Secure Checkout",
+            confirmed: "Confirmed!",
+            success_message: "Success, {name}! Your spot is secured. Check your email for details.",
+            done: "Done"
+        },
+        profile_modal: {
+            technical_profile: "Technical Profile"
+        },
+        video_modal: {
+            official_highlights: "Official Highlights",
+            watch_now: "Watch Now",
+            back_to_list: "Back to List"
         }
     },
     RU: {
@@ -519,7 +544,13 @@ export const translations = {
             official_highlights: "Официальные моменты",
             chanai_title: "ОСНОВАТЕЛЬ",
             thakoon_title: "ГЛАВНЫЙ ТРЕНЕР",
-            yod_title: "СТАРШИЙ ТРЕНЕР"
+            yod_title: "СТАРШИЙ ТРЕНЕР",
+            chanai_philosophy_title: "КОРЕНЬ СИСТЕМЫ",
+            chanai_philosophy_text: "Основанная в 1965 году, философия Грандмастера Чаная фокусируется на традиционных корнях Муай Тай — дисциплине, силе духа и духе воина.",
+            thakoon_philosophy_title: "АРХИТЕКТОР ТОЧНОСТИ",
+            thakoon_philosophy_text: "Создатель элитной системы 8 STAR. Его философия сосредоточена на технической эффективности — максимальный результат с минимальными затратами энергии.",
+            yod_philosophy_title: "ПЕРСОНАЛЬНЫЙ СПЕЦИАЛИСТ",
+            yod_philosophy_text: "Специализируется на технической доработке 1-на-1. Его философия построена на мастерстве через множество повторений и ситуационном IQ в спарринге."
         },
         faq: {
             title: "Спланируйте поездку",
@@ -903,6 +934,25 @@ export const translations = {
             subtitle: "Из жизни сообщества",
             title_1: "Прямо из",
             title_2: "Лагеря"
+        },
+        booking_modal: {
+            checkout: "Оформление",
+            full_name: "Полное имя",
+            email_address: "Email адрес",
+            complete_booking: "Завершить бронирование",
+            instant_confirmation: "Мгновенное подтверждение",
+            secure_checkout: "Безопасная оплата",
+            confirmed: "Подтверждено!",
+            success_message: "Успешно, {name}! Ваше место забронировано. Проверьте почту.",
+            done: "Готово"
+        },
+        profile_modal: {
+            technical_profile: "Технический профиль"
+        },
+        video_modal: {
+            official_highlights: "Официальные хайлайты",
+            watch_now: "Смотреть сейчас",
+            back_to_list: "Назад к списку"
         }
     },
     CN: {
@@ -972,7 +1022,13 @@ export const translations = {
             official_highlights: "官方精彩集锦",
             chanai_title: "创始人",
             thakoon_title: "总教练",
-            yod_title: "高级教练"
+            yod_title: "高级教练",
+            chanai_philosophy_title: "系统的根源",
+            chanai_philosophy_text: "Chanai 宗师创立于 1965 年，其哲学专注于泰拳的传统根源——纪律、精神毅力和通过训练培养的战士精神。",
+            thakoon_philosophy_title: "精准的建筑师",
+            thakoon_philosophy_text: "8 STAR 精英系统的创造者。他的哲学以技术效率为中心——以最小的能量浪费获得最大的结果。",
+            yod_philosophy_title: "私人专家",
+            yod_philosophy_text: "专注于一对一的技术改进。他的哲学建立在高重复的精通和基于情境的实战智商之上。"
         },
         faq: {
             title: "规划行程",
@@ -1356,6 +1412,25 @@ export const translations = {
             subtitle: "社区精彩",
             title_1: "来自",
             title_2: "训练营现场"
+        },
+        booking_modal: {
+            checkout: "结账",
+            full_name: "全名",
+            email_address: "电子邮件地址",
+            complete_booking: "完成预订",
+            instant_confirmation: "即时确认",
+            secure_checkout: "安全结账",
+            confirmed: "已确认！",
+            success_message: "成功，{name}！您的名额已锁定。详情请查收邮件。",
+            done: "完成"
+        },
+        profile_modal: {
+            technical_profile: "技术资料"
+        },
+        video_modal: {
+            official_highlights: "官方集锦",
+            watch_now: "立即观看",
+            back_to_list: "返回列表"
         }
     },
     JP: {
@@ -1425,7 +1500,13 @@ export const translations = {
             official_highlights: "公式ハイライト",
             chanai_title: "創設者",
             thakoon_title: "ヘッドコーチ",
-            yod_title: "シニアトレーナー"
+            yod_title: "シニアトレーナー",
+            chanai_philosophy_title: "システムの根源",
+            chanai_philosophy_text: "1965年に設立されたチャナイ宗師の哲学は、規律、精神力、そして戦士の精神というムエタイの伝統的なルーツに焦点を当てています。",
+            thakoon_philosophy_title: "精密の建築家",
+            thakoon_philosophy_text: "8 STARエリートシステムの考案者。彼の哲学は技術的効率、つまり最小限のエネルギー浪費で最大限の結果を出すことに中心を置いています。",
+            yod_philosophy_title: "プライベートスペシャリスト",
+            yod_philosophy_text: "マンツーマンの技術改善を専門としています。彼の哲学は、高反復による習熟と状況に基づいたスパーリングIQの上に築かれています。"
         },
         faq: {
             title: "旅の計画",
@@ -1809,6 +1890,25 @@ export const translations = {
             subtitle: "コミュニティハイライト",
             title_1: "キャンプからの",
             title_2: "生中継"
+        },
+        booking_modal: {
+            checkout: "チェックアウト",
+            full_name: "氏名",
+            email_address: "メールアドレス",
+            complete_booking: "予約を完了する",
+            instant_confirmation: "即時確認",
+            secure_checkout: "安全な支払い",
+            confirmed: "確認されました！",
+            success_message: "成功です、{name}さん！場所が確保されました。詳細はメールをご確認ください。",
+            done: "完了"
+        },
+        profile_modal: {
+            technical_profile: "テクニカルプロフィール"
+        },
+        video_modal: {
+            official_highlights: "公式ハイライト",
+            watch_now: "今すぐ見る",
+            back_to_list: "リストに戻る"
         }
     },
     TH: {
@@ -1878,7 +1978,13 @@ export const translations = {
             official_highlights: "ไฮไลท์อย่างเป็นทางการ",
             chanai_title: "ผู้ก่อตั้ง",
             thakoon_title: "หัวหน้าผู้ฝึกสอน",
-            yod_title: "ครูมวยอาวุโส"
+            yod_title: "ครูมวยอาวุโส",
+            chanai_philosophy_title: "รากฐานของระบบ",
+            chanai_philosophy_text: "ก่อตั้งเมื่อปี 2508 ปรัชญาของปรมาจารย์ไฉนเน้นที่รากเหง้าดั้งเดิมของมวยไทย—ระเบียบวินัย ความอดทนทางจิตใจ และจิตวิญญาณนักสู้",
+            thakoon_philosophy_title: "สถาปนิกแห่งความแม่นยำ",
+            thakoon_philosophy_text: "ผู้สร้างระบบ 8 STAR Elite ปรัชญาของเขาเน้นประสิทธิภาพทางเทคนิค—ผลลัพธ์สูงสุดโดยใช้พลังงานสิ้นเปลืองน้อยที่สุด",
+            yod_philosophy_title: "ผู้เชี่ยวชาญส่วนตัว",
+            yod_philosophy_text: "เชี่ยวชาญในการขัดเกลาเทคนิคแบบตัวต่อตัว ปรัชญาของเขาสร้างขึ้นจากการทำซ้ำจนชำนาญและไอคิวการต่อสู้ตามสถานการณ์"
         },
         faq: {
             title: "วางแผนการเดินทาง",
@@ -2262,6 +2368,25 @@ export const translations = {
             subtitle: "ไฮไลท์จากชุมชน",
             title_1: "สดจาก",
             title_2: "ค่ายมวย"
+        },
+        booking_modal: {
+            checkout: "ชำระเงิน",
+            full_name: "ชื่อ-นามสกุล",
+            email_address: "อีเมล",
+            complete_booking: "ยืนยันการจอง",
+            instant_confirmation: "ยืนยันทันที",
+            secure_checkout: "ชำระเงินปลอดภัย",
+            confirmed: "ยืนยันแล้ว!",
+            success_message: "สำเร็จ, {name}! จองที่นั่งเรียบร้อยแล้ว ตรวจสอบรายละเอียดในอีเมล",
+            done: "เสร็จสิ้น"
+        },
+        profile_modal: {
+            technical_profile: "ประวัติเทคนิค"
+        },
+        video_modal: {
+            official_highlights: "ไฮไลท์อย่างเป็นทางการ",
+            watch_now: "ดูเลย",
+            back_to_list: "กลับหน้ารายการ"
         }
     }
 };

@@ -11,6 +11,7 @@ const LivingInBangkok = () => {
     return (
         <div
             className="min-h-screen bg-transparent pt-32 pb-24"
+            style={{ contentVisibility: 'auto', containIntrinsicSize: '1000px' }}
         >
             <div className="max-w-7xl mx-auto px-6">
                 {/* Hero Header */}

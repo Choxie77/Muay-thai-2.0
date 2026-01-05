@@ -139,34 +139,60 @@ export const Navbar = () => {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu (Side Drawer) */}
             <AnimatePresence>
                 {isMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="absolute top-full left-0 right-0 bg-muay-black border-b border-muay-red/20 p-6 flex flex-col gap-4 lg:hidden"
-                    >
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.label}
-                                to={item.to}
-                                className="font-display text-2xl font-bold text-muay-bone hover:text-muay-blue uppercase"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                {item.label}
-                            </Link>
-                        ))}
-
-                        <Link
-                            to="/book"
-                            className="font-display text-2xl font-bold text-muay-red hover:text-muay-blue uppercase"
+                    <>
+                        {/* Backdrop */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
                             onClick={() => setIsMenuOpen(false)}
+                        />
+
+                        {/* Drawer */}
+                        <motion.div
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "100%" }}
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="fixed top-0 right-0 bottom-0 w-[75%] max-w-sm z-50 bg-muay-black border-l border-white/10 shadow-2xl p-8 flex flex-col gap-8 lg:hidden"
                         >
-                            {t('nav.book')}
-                        </Link>
-                    </motion.div>
+                            <div className="flex justify-end">
+                                <button
+                                    className="text-muay-bone hover:text-muay-red transition-colors"
+                                    onClick={() => setIsMenuOpen(false)}
+                                >
+                                    <X size={32} />
+                                </button>
+                            </div>
+
+                            <div className="flex flex-col gap-6 mt-4">
+                                {navItems.map((item) => (
+                                    <Link
+                                        key={item.label}
+                                        to={item.to}
+                                        className="font-display text-2xl font-bold text-muay-bone hover:text-muay-blue uppercase tracking-wide transition-colors"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                ))}
+
+                                <Link to="/book" onClick={() => setIsMenuOpen(false)} className="mt-4">
+                                    <button className="w-full bg-muay-bone text-muay-black px-6 py-3 font-display font-bold text-lg uppercase tracking-wider hover:bg-muay-blue hover:text-white transition-all duration-300 skew-x-[-10deg]">
+                                        <span className="skew-x-[10deg] inline-block">{t('nav.book')}</span>
+                                    </button>
+                                </Link>
+                            </div>
+
+                            {/* Mobile Language Selector inside Drawer if needed, or keep in header. 
+                                Keeping simple list for now as requested. */}
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
         </nav>

@@ -26,7 +26,11 @@ export const FighterFAQ = React.memo(() => {
     ];
 
     return (
-        <section id="faq" className="py-24 bg-transparent relative overflow-hidden">
+        <section
+            id="faq"
+            className="py-24 bg-transparent relative overflow-hidden"
+            style={{ contentVisibility: 'auto', containIntrinsicSize: '1000px' }}
+        >
             {/* Background Texture */}
             <div className="absolute inset-0 opacity-5 pointer-events-none">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] mix-blend-overlay"></div>

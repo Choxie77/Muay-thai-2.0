@@ -98,7 +98,7 @@ export const PackagesSection = React.memo(() => {
         show: {
             opacity: 1,
             y: 0,
-            transition: { type: "spring", stiffness: 50, damping: 15 }
+            transition: { type: "spring" as const, stiffness: 50, damping: 15 }
         },
         exit: { opacity: 0, y: -20 }
     };
@@ -158,6 +158,7 @@ export const PackagesSection = React.memo(() => {
                                     key={pkg.id}
                                     variants={cardVariants}
                                     whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                                    style={{ willChange: 'transform' }}
                                     className={`relative p-8 lg:p-10 flex flex-col h-full transition-all duration-300 group rounded-xl ${pkg.highlight ? 'md:-mt-4 md:-mb-4 z-20 bg-muay-charcoal/95 border-2 border-muay-red shadow-[0_0_50px_rgba(220,0,0,0.2)]' : 'bg-muay-charcoal/70 border border-white/10 hover:border-muay-blue'}`}
                                 >
                                     <div className="relative z-10 h-full flex flex-col">

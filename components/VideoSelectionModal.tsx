@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, PlayCircle, ArrowLeft, Youtube } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export interface Highlight {
     title: string;
@@ -19,6 +20,7 @@ interface VideoSelectionModalProps {
 }
 
 export const VideoSelectionModal: React.FC<VideoSelectionModalProps> = ({ isOpen, onClose, champion }) => {
+    const { t } = useLanguage();
     const [selectedVideo, setSelectedVideo] = useState<Highlight | null>(null);
 
     // Reset internal state when modal closes
@@ -66,7 +68,7 @@ export const VideoSelectionModal: React.FC<VideoSelectionModalProps> = ({ isOpen
                                     {champion.name}
                                 </h3>
                                 <p className="font-sans text-muay-red text-xs uppercase tracking-widest mt-1">
-                                    Official Highlights
+                                    {t('video_modal.official_highlights')}
                                 </p>
                             </div>
                             <button
@@ -125,7 +127,7 @@ export const VideoSelectionModal: React.FC<VideoSelectionModalProps> = ({ isOpen
                                                                 {video.title}
                                                             </h4>
                                                             <div className="flex items-center gap-2 text-muay-dim text-xs uppercase tracking-wider group-hover:text-muay-bone/70">
-                                                                <Youtube size={14} /> Watch Now
+                                                                <Youtube size={14} /> {t('video_modal.watch_now')}
                                                             </div>
                                                         </div>
                                                     </button>
@@ -147,7 +149,7 @@ export const VideoSelectionModal: React.FC<VideoSelectionModalProps> = ({ isOpen
                                                 onClick={() => setSelectedVideo(null)}
                                                 className="flex items-center gap-2 text-muay-dim hover:text-white transition-colors font-sans text-sm uppercase tracking-wider font-bold"
                                             >
-                                                <ArrowLeft size={16} /> Back to List
+                                                <ArrowLeft size={16} /> {t('video_modal.back_to_list')}
                                             </button>
                                         </div>
                                         <div className="flex-1 bg-black relative aspect-video w-full">
