@@ -218,7 +218,7 @@ const About = () => {
                 {/* Background Image with Gradient */}
                 <div className="absolute inset-0 bg-muay-black">
                     <img
-                        src="/images/elite-excellence-about.png"
+                        src="/images/elite_performance_center_sathorn.png"
                         alt="Gym Atmosphere"
                         loading="lazy"
                         decoding="async"

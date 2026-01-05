@@ -15,7 +15,7 @@ export const DualSection = React.memo(() => {
             <div className="w-full md:w-1/2 relative h-[50vh] md:h-full overflow-hidden group">
                 <div className="absolute inset-0 bg-black/90 p-8 border border-[#c4032f]/30 shadow-[0_0_15px_rgba(196,3,47,0.1)] group-hover:bg-transparent transition-colors duration-700" />
                 <img
-                    src="/images/social-training.png"
+                    src="/images/elite_sathorn_gym_v2.png"
                     alt="Muay Thai Pad Work Black and White"
                     loading="lazy"
                     decoding="async"

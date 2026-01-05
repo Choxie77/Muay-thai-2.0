@@ -5,14 +5,14 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const socialImages = [
-    '/images/social-selfie.webp',
-    '/images/social-training.webp',
-    '/images/social-group.webp',
-    '/images/social-gym-class.webp',
-    '/images/social-selfie.webp',
-    '/images/social-training.webp',
-    '/images/social-group.webp',
-    '/images/sparring-kick.jpg',
+    '/images/instagram/ig-1.jpg',
+    '/images/instagram/ig-2.jpg',
+    '/images/instagram/ig-3.jpg',
+    '/images/instagram/ig-4.jpg',
+    '/images/instagram/ig-5.jpg',
+    '/images/instagram/ig-1.jpg',
+    '/images/instagram/ig-2.jpg',
+    '/images/instagram/ig-3.jpg',
 ];
 
 export const SocialProofSection = React.memo(() => {
@@ -53,7 +53,7 @@ export const SocialProofSection = React.memo(() => {
                     {socialImages.map((img, idx) => (
                         <a
                             key={idx}
-                            href="https://www.instagram.com/8star_muaytha"
+                            href="https://www.instagram.com/8star_muaythai"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] mx-1 overflow-hidden group cursor-pointer border border-muay-bone/10 block"
@@ -70,7 +70,7 @@ export const SocialProofSection = React.memo(() => {
                             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 backdrop-blur-[2px]">
                                 <Instagram className="text-white w-10 h-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" />
                                 <span className="font-display font-bold text-white text-xl tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                                    @8StarMuayThai
+                                    @8star_muaythai
                                 </span>
                             </div>
 

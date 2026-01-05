@@ -13,7 +13,7 @@ export const JourneyTimeline = React.memo(() => {
             title: t('timeline.step_1_title'),
             subtitle: t('timeline.step_1_sub'),
             description: t('timeline.step_1_desc'),
-            image: "/images/journey-foundation-v4.png"
+            image: "/images/journey_foundation_wide.png"
         },
         {
             month: "02",
@@ -27,7 +27,7 @@ export const JourneyTimeline = React.memo(() => {
             title: t('timeline.step_3_title'),
             subtitle: t('timeline.step_3_sub'),
             description: t('timeline.step_3_desc'),
-            image: "/images/journey-warrior-v3.png"
+            image: "/images/journey_peak_cinematic.png"
         }
     ];
     const containerRef = useRef<HTMLDivElement>(null);
