@@ -18,16 +18,15 @@ export const Hero = React.memo(() => {
                 style={{ y, scale, opacity, willChange: 'transform, opacity' }}
                 className="absolute inset-0 z-0"
             >
-                <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-muay-black/50 to-transparent z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-muay-black via-muay-black/80 md:via-muay-black/50 to-transparent z-10" />
                 <div className="absolute inset-0 bg-muay-red/20 mix-blend-overlay z-10" />
-                <img
-                    src="/images/hero-image.webp"
-                    alt="Muay Thai Fighter executing flying knee"
-                    loading="eager"
-                    fetchPriority="high"
-                    className="w-full h-full object-cover object-center md:object-right-top grayscale contrast-125 brightness-75 transition-[filter] duration-500"
-                    decoding="async"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                <div
+                    role="img"
+                    aria-label="Muay Thai Fighter executing flying knee"
+                    className="w-full h-full bg-cover bg-[85%_top] min-[617px]:bg-right-top bg-no-repeat transition-[filter] duration-500 contrast-125 brightness-75"
+                    style={{
+                        backgroundImage: `url('/images/New hero 1.png')`
+                    }}
                 />
             </motion.div>
 
@@ -68,7 +67,7 @@ export const Hero = React.memo(() => {
                     transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="flex flex-col md:flex-row gap-6 items-start md:items-center"
                 >
-                    <p className="font-sans text-muay-dim max-w-md text-lg leading-relaxed border-l-2 border-muay-red/50 pl-4">
+                    <p className="font-sans text-muay-bone/80 max-w-md text-lg leading-relaxed border-l-2 border-muay-red/50 pl-4">
                         {t('hero.description')}
                     </p>
 

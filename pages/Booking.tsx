@@ -476,7 +476,7 @@ const BookingPage = () => {
 
             <motion.div transition={{ type: "spring", stiffness: 300, damping: 30 }} className={`w-full max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 ${step < 3 ? 'lg:grid-cols-1 place-items-center' : 'lg:grid-cols-3'} gap-12 relative z-10`}>
                 {/* Currency Switcher - Grid Aligned */}
-                <div className="absolute top-0 right-6 z-30">
+                <div className="hidden lg:block absolute top-0 right-6 z-30">
                     <CurrencyDropdown
                         current={currency}
                         rates={exchangeRates}

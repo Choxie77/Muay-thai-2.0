@@ -241,7 +241,7 @@ const About = () => {
                             </h2>
                             <div className="w-full h-px bg-[#52affc] opacity-50 my-4"></div>
                         </div>
-                        <p className="font-sans text-[#fcf8ed] text-lg leading-relaxed mb-10 pl-7">
+                        <p className="font-sans text-[#fcf8ed]/80 text-lg leading-relaxed mb-10 pl-7">
                             {t('about.standard_text')}
                         </p>
 

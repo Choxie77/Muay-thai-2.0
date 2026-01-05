@@ -53,7 +53,7 @@ export const translations = {
             fights: "Fights",
             wins: "Wins",
             titles: "Title",
-            watch: "Watch Highlights",
+            watch: "View Philosophy",
             saksri_nick: "The Jade Tiger",
             saksri_title: "Lumpinee Champion",
             rungravee_nick: "Diamond Elbow",
@@ -63,7 +63,10 @@ export const translations = {
             saksri_name: "Malaipet 'The Diamond' Sasiprapa",
             rungravee_name: "Rungravee Sasiprapa",
             thongchai_name: "Nakrob Fairtex",
-            official_highlights: "Official Highlights"
+            official_highlights: "Official Highlights",
+            chanai_title: "THE FOUNDER",
+            thakoon_title: "THE HEAD COACH",
+            yod_title: "SENIOR TRAINER"
         },
         faq: {
             title: "Plan Your Trip",
@@ -513,7 +516,10 @@ export const translations = {
             saksri_name: "Малайпет 'Бриллиант' Sasiprapa",
             rungravee_name: "Рунгшави Sasiprapa",
             thongchai_name: "Накроб Фэйртекс",
-            official_highlights: "Официальные моменты"
+            official_highlights: "Официальные моменты",
+            chanai_title: "ОСНОВАТЕЛЬ",
+            thakoon_title: "ГЛАВНЫЙ ТРЕНЕР",
+            yod_title: "СТАРШИЙ ТРЕНЕР"
         },
         faq: {
             title: "Спланируйте поездку",
@@ -963,7 +969,10 @@ export const translations = {
             saksri_name: "Malaipet 'The Diamond' Sasiprapa",
             rungravee_name: "Rungravee Sasiprapa",
             thongchai_name: "Nakrob Fairtex",
-            official_highlights: "官方精彩集锦"
+            official_highlights: "官方精彩集锦",
+            chanai_title: "创始人",
+            thakoon_title: "总教练",
+            yod_title: "高级教练"
         },
         faq: {
             title: "规划行程",
@@ -1413,7 +1422,10 @@ export const translations = {
             saksri_name: "Malaipet 'The Diamond' Sasiprapa",
             rungravee_name: "Rungravee Sasiprapa",
             thongchai_name: "Nakrob Fairtex",
-            official_highlights: "公式ハイライト"
+            official_highlights: "公式ハイライト",
+            chanai_title: "創設者",
+            thakoon_title: "ヘッドコーチ",
+            yod_title: "シニアトレーナー"
         },
         faq: {
             title: "旅の計画",
@@ -1863,7 +1875,10 @@ export const translations = {
             saksri_name: "มาลัยเพชร ศศิประภา",
             rungravee_name: "รุ่งราวี ศศิประภา",
             thongchai_name: "นักรบ แฟร์เท็กซ์",
-            official_highlights: "ไฮไลท์อย่างเป็นทางการ"
+            official_highlights: "ไฮไลท์อย่างเป็นทางการ",
+            chanai_title: "ผู้ก่อตั้ง",
+            thakoon_title: "หัวหน้าผู้ฝึกสอน",
+            yod_title: "ครูมวยอาวุโส"
         },
         faq: {
             title: "วางแผนการเดินทาง",

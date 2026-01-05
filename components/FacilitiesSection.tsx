@@ -55,8 +55,8 @@ export const FacilitiesSection = React.memo(() => {
                             onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-8 z-20">
-                            <h3 className="font-display font-bold text-3xl md:text-4xl text-white uppercase mb-2">{t('facilities.room_title')}</h3>
-                            <p className="font-sans text-muay-dim text-lg">{t('facilities.room_desc')}</p>
+                            <h3 className="font-display font-bold text-3xl md:text-4xl text-gray-100 uppercase mb-2 drop-shadow-md">{t('facilities.room_title')}</h3>
+                            <p className="font-sans text-gray-300 text-lg drop-shadow-md">{t('facilities.room_desc')}</p>
                         </div>
                     </motion.div>
 
@@ -75,8 +75,8 @@ export const FacilitiesSection = React.memo(() => {
                             onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
-                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.fuel_title')}</h3>
-                            <p className="font-sans text-muay-dim">{t('facilities.fuel_desc')}</p>
+                            <h3 className="font-display font-bold text-2xl text-gray-100 uppercase mb-1 drop-shadow-md">{t('facilities.fuel_title')}</h3>
+                            <p className="font-sans text-gray-300 drop-shadow-md">{t('facilities.fuel_desc')}</p>
                         </div>
                     </motion.div>
 
@@ -95,8 +95,8 @@ export const FacilitiesSection = React.memo(() => {
                             onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div className="absolute bottom-0 left-0 p-6 z-20">
-                            <h3 className="font-display font-bold text-2xl text-white uppercase mb-1">{t('facilities.visa_title')}</h3>
-                            <p className="font-sans text-muay-dim">{t('facilities.visa_desc')}</p>
+                            <h3 className="font-display font-bold text-2xl text-gray-100 uppercase mb-1 drop-shadow-md">{t('facilities.visa_title')}</h3>
+                            <p className="font-sans text-gray-300 drop-shadow-md">{t('facilities.visa_desc')}</p>
                         </div>
                     </motion.div>
 
